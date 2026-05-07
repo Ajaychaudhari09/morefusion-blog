@@ -39,21 +39,6 @@ pnpm dev
 pnpm build
 ```
 
-## 🤖 Agent Skills (Antigravity + Codex CLI)
-
-This repo supports a project-local skill library in `morefusion-blog/.agents/skills/`.
-
-```powershell
-cd morefusion-blog
-.\scripts\setup-agent-skills.ps1
-```
-
-Reduced preset (optional):
-
-```powershell
-.\scripts\setup-agent-skills.ps1 -Reduced
-```
-
 ## 🌐 SEO & Performance
 
 - Chronological URL structure: `/blog/[year]/[month]/[day]/[slug]`
@@ -67,3 +52,6 @@ The project is pre-configured for **Netlify**.
 - Build Command: `pnpm build`
 - Publish Directory: `out`
 - Config: `netlify.toml`
+
+
+
