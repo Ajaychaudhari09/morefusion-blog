@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MoreFusion.in
 
-## Getting Started
+Futuristic, high-performance, blog-first website reimagining content delivery through advanced UI/UX and morphism design systems.
 
-First, run the development server:
+## 🚀 Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Styling**: Tailwind CSS 4.0
+- **Animations**: Framer Motion & GSAP
+- **3D**: Spline (Lazy loaded)
+- **Content**: MDX with Frontmatter
+- **Deployment**: Netlify (Static Export)
+
+## 🎨 Design System: Four Morphism
+
+1. **Glassmorphism**: Primary style for navigation and content cards.
+2. **Neumorphism**: Used for interactive elements and depth.
+3. **Liquid Morphism**: Accent animations and organic shapes.
+4. **Skeuomorphism**: Subtle realistic textures for quotes and metadata.
+
+## 📂 Project Structure
+
+- `/src/app`: Routing and page components.
+- `/src/components`: UI components (layout, blog, ui, animation).
+- `/src/content/blog`: MDX blog posts (chronological structure).
+- `/src/lib`: Utilities for SEO, data fetching, and search.
+- `/src/styles`: Global CSS and morphism definitions.
+
+## 🛠️ Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Install dependencies
+pnpm install
+
+# Run development server
 pnpm dev
-# or
-bun dev
+
+# Build for production (Static Export)
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🤖 Agent Skills (Antigravity + Codex CLI)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This repo supports a project-local skill library in `morefusion-blog/.agents/skills/`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```powershell
+cd morefusion-blog
+.\scripts\setup-agent-skills.ps1
+```
 
-## Learn More
+Reduced preset (optional):
 
-To learn more about Next.js, take a look at the following resources:
+```powershell
+.\scripts\setup-agent-skills.ps1 -Reduced
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🌐 SEO & Performance
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Chronological URL structure: `/blog/[year]/[month]/[day]/[slug]`
+- Optimized images with Next/Image
+- Dynamic Sitemap and Robots.txt
+- High Lighthouse scores target (>90)
 
-## Deploy on Vercel
+## 🚀 Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project is pre-configured for **Netlify**.
+- Build Command: `pnpm build`
+- Publish Directory: `out`
+- Config: `netlify.toml`

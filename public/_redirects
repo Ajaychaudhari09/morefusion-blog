@@ -1,0 +1,10 @@
+# Cloudflare Redirects
+# Syntax: /old-path /new-path [status]
+# Valid status codes: 200, 301, 302, 303, 307, 308
+
+# Block access to admin/editor routes - rewrite to error page
+/editor/*  /404.html  200
+/admin/*   /404.html  200
+
+# Handle 404 for all other unmatched routes
+/*  /404.html  200

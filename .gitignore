@@ -23,6 +23,9 @@
 # misc
 .DS_Store
 *.pem
+.vscode/
+.qodo/
+.pnpm-store/
 
 # debug
 npm-debug.log*
@@ -39,3 +42,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# agent and internal tools
+.agents/
+AGENTS.md
+CLAUDE.md
+.gemini/
+.next/
+node_modules/
+.env*
+*.log

@@ -1,0 +1,188 @@
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+
+const BLOG_PATH = path.join(process.cwd(), "src/content/blog");
+const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
+const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN;
+
+export interface Post {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  category: string;
+  tags: string[];
+  featured: boolean;
+  readingTime: number;
+  content: string;
+  image?: string;
+}
+
+export function toSlug(value: string) {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/['"]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+async function fetchFromStrapi(): Promise<Post[]> {
+  if (!STRAPI_URL) return [];
+  
+  try {
+    const response = await fetch(`${STRAPI_URL}/api/blogs?populate=*`, {
+      headers: STRAPI_TOKEN ? { Authorization: `Bearer ${STRAPI_TOKEN}` } : {},
+      next: { revalidate: 3600 }, 
+    });
+    
+    if (!response.ok) throw new Error("Strapi fetch failed");
+    
+    const { data } = await response.json();
+    if (!Array.isArray(data)) return [];
+    
+    return data.map((item: any) => {
+      // Strapi v5 is flat, v4 uses .attributes
+      const attr = item.attributes || item;
+      const category = attr.category || "General";
+      
+      // Handle image data structure in both v4 and v5
+      let image = attr.image?.url || attr.image?.data?.attributes?.url;
+      
+      return {
+        slug: `${toSlug(category)}/${attr.slug || toSlug(attr.title)}`,
+        title: attr.title,
+        excerpt: attr.excerpt || "",
+        date: attr.publishedAt || attr.createdAt || new Date().toISOString(),
+        category: category,
+        tags: attr.tags ? (Array.isArray(attr.tags) ? attr.tags : attr.tags.split(",").map((t: string) => t.trim())) : [],
+        featured: !!attr.featured,
+        readingTime: attr.readingTime || Math.ceil((attr.content || "").split(/\s+/).length / 200),
+        content: attr.content || "",
+        image: image ? (image.startsWith("http") ? image : `${STRAPI_URL}${image}`) : undefined,
+      };
+    });
+  } catch (error) {
+    console.error("Error fetching from Strapi:", error);
+    return [];
+  }
+}
+
+// In-memory cache for local development to prevent excessive file reading
+let postsCache: Post[] | null = null;
+
+export function getAllPosts(): Post[] {
+  // Return cached posts if available (use server restarts or HMR to clear cache if needed, 
+  // but for production it's generated once during build)
+  if (postsCache && process.env.NODE_ENV === "production") {
+    return postsCache;
+  }
+  
+  // In dev, we still want to cache it but maybe not forever if files change.
+  // For simplicity, we cache it per request lifecycle by not doing it globally 
+  // if we want live updates, but the file reading is too slow. 
+  // Let's use a simple global cache and rely on Next.js dev server restarts for content updates 
+  // if it's too slow, OR we just cache it fully.
+  if (postsCache) {
+      return postsCache;
+  }
+
+  // Synchronous local fetch
+  const getFilesRecursively = (dir: string): string[] => {
+    let results: string[] = [];
+    if (!fs.existsSync(dir)) return [];
+    
+    const list = fs.readdirSync(dir);
+    list.forEach((file) => {
+      const filePath = path.join(dir, file);
+      const stat = fs.statSync(filePath);
+      if (stat && stat.isDirectory()) {
+        results = results.concat(getFilesRecursively(filePath));
+      } else if (file.endsWith(".mdx") || file.endsWith(".md")) {
+        results.push(filePath);
+      }
+    });
+    return results;
+  };
+
+  const localPosts: Post[] = [];
+  if (fs.existsSync(BLOG_PATH)) {
+    const files = getFilesRecursively(BLOG_PATH);
+    files.forEach((filePath) => {
+      const fileContent = fs.readFileSync(filePath, "utf-8");
+      const { data, content } = matter(fileContent);
+      const relativePath = path.relative(BLOG_PATH, filePath).replace(/\\/g, "/");
+      const pathSegments = relativePath.split("/");
+      const category = (typeof data.category === "string" ? data.category : pathSegments.length > 1 ? pathSegments[0] : "general").toLowerCase();
+      const filename = pathSegments[pathSegments.length - 1].replace(/\.mdx?$/, "");
+      const rawSlug = typeof data.slug === "string" ? data.slug : filename;
+      const slug = `${toSlug(category)}/${toSlug(rawSlug)}`;
+
+      localPosts.push({
+        slug,
+        content,
+        tags: Array.isArray(data.tags) ? data.tags : [],
+        featured: Boolean(data.featured),
+        readingTime: typeof data.readingTime === "number" ? data.readingTime : Math.ceil(content.split(/\s+/).length / 200),
+        title: typeof data.title === "string" ? data.title : filename.replace(/-/g, " "),
+        excerpt: typeof data.excerpt === "string" ? data.excerpt : "",
+        date: typeof data.date === "string" ? data.date : new Date().toISOString(),
+        category: category.charAt(0).toUpperCase() + category.slice(1),
+        image: typeof data.image === "string" ? data.image : undefined,
+      } as Post);
+    });
+  }
+
+  const sortedPosts = localPosts.sort((a, b) => (new Date(b.date).getTime() - new Date(a.date).getTime()));
+  
+  // Cache the results
+  postsCache = sortedPosts;
+  
+  return sortedPosts;
+}
+
+// Helper to clear cache if needed
+export function clearPostsCache() {
+  postsCache = null;
+}
+
+// Async version for Strapi + Local
+export async function getAllPostsAsync(): Promise<Post[]> {
+  const strapiPosts = await fetchFromStrapi();
+  const localPosts = getAllPosts();
+  
+  // Combine and remove duplicates based on slug
+  const allPosts = [...strapiPosts, ...localPosts];
+  const uniquePosts = Array.from(new Map(allPosts.map(p => [p.slug, p])).values());
+  
+  return uniquePosts.sort((a, b) => (new Date(b.date).getTime() - new Date(a.date).getTime()));
+}
+
+export function getPostBySlug(slug: string): Post | null {
+  const posts = getAllPosts();
+  return posts.find((post) => post.slug === slug) || null;
+}
+
+export async function getPostBySlugAsync(slug: string): Promise<Post | null> {
+  const posts = await getAllPostsAsync();
+  return posts.find((post) => post.slug === slug) || null;
+}
+
+export function getCategories(): string[] {
+  const posts = getAllPosts();
+  const categories = posts.map((post) => post.category);
+  return Array.from(new Set(categories));
+}
+
+export function getPostsByCategory(category: string): Post[] {
+  const categoryLower = category.toLowerCase();
+  return getAllPosts().filter((post) => post.category.toLowerCase() === categoryLower);
+}
+
+export function getPostsByCategorySlug(categorySlug: string): Post[] {
+  const slugLower = categorySlug.toLowerCase();
+  return getAllPosts().filter((post) => toSlug(post.category).toLowerCase() === slugLower);
+}
+
