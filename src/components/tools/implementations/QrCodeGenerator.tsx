@@ -89,7 +89,7 @@ export default function QrCodeGenerator() {
         <div className="flex items-center justify-center">
           {qrUrl ? (
             <div className="text-center p-8 rounded-[3rem] bg-white border-2 border-slate-100 shadow-xl w-full animate-fade-in-up">
-              <div className="bg-slate-50 p-6 rounded-[2rem] mb-6 inline-block border border-slate-100 shadow-inner">
+              <div className="bg-slate-50 p-6 rounded-4xl mb-6 inline-block border border-slate-100 shadow-inner">
                 <img src={qrUrl} alt="QR Code" className="w-full max-w-[250px] aspect-square object-contain mx-auto" />
               </div>
               <button

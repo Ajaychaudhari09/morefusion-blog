@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  compress: true,
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error'] } : false,
+  },
   images: {
     unoptimized: false,
     formats: ['image/avif', 'image/webp'],
@@ -25,6 +30,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     workerThreads: true,
+    optimizePackageImports: ['lucide-react', 'sonner'],
   },
   // Security headers are handled in `proxy.ts` (Next.js 16 proxy convention)
 };

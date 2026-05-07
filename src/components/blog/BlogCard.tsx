@@ -19,7 +19,13 @@ function formatDate(date: string) {
   }).format(dateObj);
 }
 
-export default function BlogCard({ post }: { post: BlogCardPost }) {
+export default function BlogCard({
+  post,
+  priority,
+}: {
+  post: BlogCardPost;
+  priority?: boolean;
+}) {
   const categoryMapping: Record<string, string> = {
     ai: "AI Tools",
     coding: "Web Dev",
@@ -55,8 +61,10 @@ export default function BlogCard({ post }: { post: BlogCardPost }) {
             alt={post.title}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-110"
-            sizes="(max-w-768px) 100vw, (max-w-1200px) 50vw, 33vw"
-            loading="lazy"
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            quality={75}
+            priority={priority}
+            loading={priority ? "eager" : "lazy"}
           />
         ) : (
           <div className="absolute inset-0 bg-linear-to-br from-primary/10 via-secondary/10 to-accent/10" />
@@ -110,4 +118,3 @@ export default function BlogCard({ post }: { post: BlogCardPost }) {
     </article>
   );
 }
-

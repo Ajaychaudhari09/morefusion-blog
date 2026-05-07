@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+/* Google Fonts loaded via <link> in layout.tsx for non-blocking font loading */
 
 @import "tailwindcss";
 
@@ -18,7 +18,7 @@
   --color-text-secondary: #1e293b;
   --color-text-tertiary: #475569;
 
-  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-outfit), 'Inter', system-ui, -apple-system, sans-serif;
   
   --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
   --shadow-glow: 0 0 20px rgba(79, 70, 229, 0.2);
@@ -26,11 +26,11 @@
   --animate-float: float 6s ease-in-out infinite;
   --animate-morph: morph 8s ease-in-out infinite;
   --animate-glow: glow 4s ease-in-out infinite;
-  --animate-gradient-x: gradient-x 15s ease infinite;
+  --animate-gradient-x: gradient-x 20s ease infinite;
 
   @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
   }
 
   @keyframes morph {
@@ -40,8 +40,8 @@
   }
 
   @keyframes glow {
-    0%, 100% { opacity: 0.5; filter: blur(20px); }
-    50% { opacity: 0.8; filter: blur(40px); }
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.75; }
   }
 
   @keyframes gradient-x {
@@ -69,6 +69,11 @@
   }
 }
 
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 800px;
+}
+
 @utility glass {
   @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-premium;
 }
@@ -80,7 +85,8 @@
 @utility liquid-morphism {
   @apply bg-linear-to-br from-primary via-secondary to-accent bg-[length:200%_200%] animate-gradient-x;
   border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  animation: morph 8s ease-in-out infinite, gradient-x 15s ease infinite;
+  animation: morph 8s ease-in-out infinite, gradient-x 20s ease infinite;
+  will-change: transform;
 }
 
 @utility text-vibrant {
@@ -156,4 +162,16 @@
 
 ::-webkit-scrollbar-thumb {
   @apply bg-slate-200 rounded-full border-4 border-slate-50 hover:bg-primary transition-colors;
+}
+
+/* Reduce motion for accessibility & TBT */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -20,7 +20,7 @@ export default function MarkdownPreviewer() {
       .replace(/^- (.*$)/gm, '<li class="ml-4 list-disc mb-1">$1</li>')
       .replace(/\n\n/g, '<div class="mb-4"></div>')
       .replace(/\n/g, '<br />');
-    
+
     setPreview(html);
   }, [input]);
 
@@ -44,7 +44,7 @@ export default function MarkdownPreviewer() {
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            className="w-full grow p-8 rounded-[2rem] border-2 border-slate-100 focus:border-primary focus:ring-0 transition-all resize-none bg-slate-50 text-slate-900 font-mono text-sm shadow-inner"
+            className="w-full grow p-8 rounded-4xl border-2 border-slate-100 focus:border-primary focus:ring-0 transition-all resize-none bg-slate-50 text-slate-900 font-mono text-sm shadow-inner"
           />
         </div>
 
@@ -61,8 +61,8 @@ export default function MarkdownPreviewer() {
               Copy HTML
             </button>
           </div>
-          <div 
-            className="w-full grow p-8 rounded-[2rem] bg-white border-2 border-slate-100 overflow-y-auto prose prose-slate max-w-none shadow-sm"
+          <div
+            className="w-full grow p-8 rounded-4xl bg-white border-2 border-slate-100 overflow-y-auto prose prose-slate max-w-none shadow-sm"
             dangerouslySetInnerHTML={{ __html: preview }}
           />
         </div>

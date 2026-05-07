@@ -18,7 +18,7 @@ export default function Home() {
       <Hero />
 
       {/* Tools Preview Section - Reimagined */}
-      <section className="section-padding bg-background-secondary relative overflow-hidden">
+      <section className="section-padding bg-background-secondary relative overflow-hidden cv-auto">
         <div className="container-max">
           <div className="flex flex-col md:flex-row items-end justify-between mb-24 gap-8">
             <div className="space-y-6">
@@ -86,7 +86,7 @@ export default function Home() {
       </section>
 
       {/* Strategic Info Section */}
-      <section className="section-padding border-y border-slate-100 bg-white relative overflow-hidden">
+      <section className="section-padding border-y border-slate-100 bg-white relative overflow-hidden cv-auto">
         <div className="container-max">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {[
@@ -120,7 +120,7 @@ export default function Home() {
       </section>
 
       {/* Tech Insights Section - Fixed Visibility */}
-      <section className="section-padding bg-slate-50 border-t border-slate-100">
+      <section className="section-padding bg-slate-50 border-t border-slate-100 cv-auto">
         <div className="container-max">
           <div className="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
             <div className="space-y-4">
@@ -134,16 +134,16 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {posts.map((post) => (
-              <BlogCard key={post.slug} post={post} />
+            {posts.map((post, idx) => (
+              <BlogCard key={post.slug} post={post} priority={idx === 0} />
             ))}
           </div>
         </div>
       </section>
 
       {/* Professional Newsletter Section - Maximum Impact */}
-      <section className="section-padding relative overflow-hidden bg-slate-950 text-white md:rounded-[4rem] mx-0 md:mx-6 mb-12 shadow-2xl shadow-primary/20">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/30 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 animate-glow" />
+      <section className="section-padding relative overflow-hidden bg-slate-950 text-white md:rounded-[4rem] mx-0 md:mx-6 mb-12 shadow-2xl shadow-primary/20 cv-auto">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/30 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 animate-glow" style={{willChange: 'opacity'}} />
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4" />
         
         <div className="container-max relative z-10">
@@ -173,7 +173,7 @@ export default function Home() {
       </section>
 
       {/* Final CTA - Minimalist & Bold */}
-      <section className="section-padding bg-white text-center pt-0">
+      <section className="section-padding bg-white text-center pt-0 cv-auto">
         <div className="container-max">
           <div className="bg-slate-50 border border-slate-100 p-12 md:p-32 rounded-[3rem] md:rounded-[5rem] space-y-12 relative overflow-hidden group">
             <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
@@ -197,4 +197,3 @@ export default function Home() {
     </main>
   );
 }
-

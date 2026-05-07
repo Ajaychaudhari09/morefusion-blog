@@ -29,6 +29,33 @@ export function toSlug(value: string) {
     .replace(/^-|-$/g, "");
 }
 
+function optimizeRemoteImageUrl(imageUrl: string): string {
+  try {
+    const url = new URL(imageUrl);
+
+    // Unsplash: cap origin download size + enable compression/format.
+    if (url.hostname === "images.unsplash.com" || url.hostname === "plus.unsplash.com") {
+      if (!url.searchParams.has("auto")) url.searchParams.set("auto", "format");
+      if (!url.searchParams.has("fit")) url.searchParams.set("fit", "crop");
+      if (!url.searchParams.has("q")) url.searchParams.set("q", "75");
+      if (!url.searchParams.has("w")) url.searchParams.set("w", "1600");
+      return url.toString();
+    }
+
+    // Pexels commonly supports width + compression params.
+    if (url.hostname === "images.pexels.com") {
+      if (!url.searchParams.has("auto")) url.searchParams.set("auto", "compress");
+      if (!url.searchParams.has("cs")) url.searchParams.set("cs", "tinysrgb");
+      if (!url.searchParams.has("w")) url.searchParams.set("w", "1600");
+      return url.toString();
+    }
+
+    return imageUrl;
+  } catch {
+    return imageUrl;
+  }
+}
+
 async function fetchFromStrapi(): Promise<Post[]> {
   if (!STRAPI_URL) return [];
   
@@ -51,6 +78,10 @@ async function fetchFromStrapi(): Promise<Post[]> {
       // Handle image data structure in both v4 and v5
       let image = attr.image?.url || attr.image?.data?.attributes?.url;
       
+      const optimizedImage = image
+        ? optimizeRemoteImageUrl(image.startsWith("http") ? image : `${STRAPI_URL}${image}`)
+        : undefined;
+
       return {
         slug: `${toSlug(category)}/${attr.slug || toSlug(attr.title)}`,
         title: attr.title,
@@ -61,7 +92,7 @@ async function fetchFromStrapi(): Promise<Post[]> {
         featured: !!attr.featured,
         readingTime: attr.readingTime || Math.ceil((attr.content || "").split(/\s+/).length / 200),
         content: attr.content || "",
-        image: image ? (image.startsWith("http") ? image : `${STRAPI_URL}${image}`) : undefined,
+        image: optimizedImage,
       };
     });
   } catch (error) {
@@ -130,7 +161,7 @@ export function getAllPosts(): Post[] {
         excerpt: typeof data.excerpt === "string" ? data.excerpt : "",
         date: typeof data.date === "string" ? data.date : new Date().toISOString(),
         category: category.charAt(0).toUpperCase() + category.slice(1),
-        image: typeof data.image === "string" ? data.image : undefined,
+        image: typeof data.image === "string" ? optimizeRemoteImageUrl(data.image) : undefined,
       } as Post);
     });
   }
@@ -185,4 +216,3 @@ export function getPostsByCategorySlug(categorySlug: string): Post[] {
   const slugLower = categorySlug.toLowerCase();
   return getAllPosts().filter((post) => toSlug(post.category).toLowerCase() === slugLower);
 }
-

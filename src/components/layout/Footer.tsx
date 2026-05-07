@@ -53,7 +53,6 @@ export default function Footer() {
                 <li key={item}>
                   <Link 
                     href={`/${item === "Home" ? "" : item.toLowerCase()}`} 
-                    prefetch={false}
                     className="text-white/60 hover:text-primary transition-colors text-sm font-medium flex items-center gap-2 group"
                   >
                     <span className="w-0 h-0.5 bg-primary group-hover:w-3 transition-all" />
@@ -76,7 +75,6 @@ export default function Footer() {
                 <li key={item.slug}>
                   <Link 
                     href={`/tools/${item.slug}`} 
-                    prefetch={false}
                     className="text-white/60 hover:text-secondary transition-colors text-sm font-medium flex items-center gap-2 group"
                   >
                     <span className="w-0 h-0.5 bg-secondary group-hover:w-3 transition-all" />
@@ -110,7 +108,6 @@ export default function Footer() {
               <Link 
                 key={link.label} 
                 href={link.href} 
-                prefetch={false}
                 className="text-white/30 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest"
               >
                 {link.label}
@@ -122,4 +119,3 @@ export default function Footer() {
     </footer>
   );
 }
-

@@ -6,8 +6,8 @@ import { GlassCard, LiquidButton } from "@/components/ui/MorphicComponents";
 export default function Hero() {
   return (
     <section className="relative pt-40 pb-32 px-6 overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4 -z-10 animate-glow" />
+      {/* Background Glows - opacity only, no filter animation to prevent CLS */}
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4 -z-10 animate-glow" style={{willChange: 'opacity'}} />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4 -z-10" />
 
       <div className="container-max relative z-10">
@@ -45,7 +45,7 @@ export default function Hero() {
 
           {/* Visual Side (Interactive Floating UI) */}
           <div className="relative hidden lg:block">
-            <div className="relative z-10 animate-float">
+            <div className="relative z-10 animate-float" style={{willChange: 'transform'}}>
               <GlassCard className="w-[400px] p-10 vibrant">
                 <div className="space-y-6">
                   <div className="flex items-center gap-4">
@@ -70,13 +70,13 @@ export default function Hero() {
             </div>
 
             {/* Floating Elements */}
-            <div className="absolute -top-12 -right-12 animate-float [animation-delay:1s]">
+            <div className="absolute -top-12 -right-12 animate-float [animation-delay:1s]" style={{willChange: 'transform'}}>
               <GlassCard className="p-6 rounded-3xl">
                 <Icons.trendingUp className="w-8 h-8 text-secondary" />
               </GlassCard>
             </div>
             
-            <div className="absolute -bottom-12 -left-12 animate-float [animation-delay:2s]">
+            <div className="absolute -bottom-12 -left-12 animate-float [animation-delay:2s]" style={{willChange: 'transform'}}>
               <GlassCard className="p-6 rounded-3xl">
                 <Icons.shieldCheck className="w-8 h-8 text-success" />
               </GlassCard>

@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "sonner";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "900"],
+  display: "swap",
+  variable: "--font-outfit",
+  preload: true,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://morefusion.in'),
@@ -14,6 +23,14 @@ export const metadata: Metadata = {
   description: "Explore the latest in AI tools, automated workflows, productivity hacks, and modern coding practices. A high-performance blog-first experience.",
   keywords: ["AI tools", "Workflows", "Productivity", "Automation", "Coding", "Technology blogs", "Next.js", "Modern UI", "Web Dev", "Fitness Tech", "Pop Culture"],
   authors: [{ name: "MoreFusion Team" }],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
+  alternates: {
+    canonical: 'https://morefusion.in',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico' },
@@ -53,8 +70,42 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={outfit.variable}>
       <head>
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="preconnect" href="https://plus.unsplash.com" />
+        <link rel="preconnect" href="https://images.pexels.com" />
+        {/* JSON-LD Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "MoreFusion",
+              "url": "https://morefusion.in",
+              "description": "Explore the latest in AI tools, automated workflows, productivity hacks, and modern coding practices.",
+              "potentialAction": {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://morefusion.in/search?q={search_term_string}"
+                },
+                "query-input": "required name=search_term_string"
+              },
+              "publisher": {
+                "@type": "Organization",
+                "name": "MoreFusion",
+                "url": "https://morefusion.in",
+                "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://morefusion.in/logo.png"
+                }
+              }
+            })
+          }}
+        />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=G-Q0VJWXHFLM`}
           strategy="afterInteractive"
