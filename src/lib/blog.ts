@@ -17,6 +17,7 @@ export interface Post {
   readingTime: number;
   content: string;
   image?: string;
+  summary?: string[];
 }
 
 export function toSlug(value: string) {
@@ -29,7 +30,17 @@ export function toSlug(value: string) {
     .replace(/^-|-$/g, "");
 }
 
-function optimizeRemoteImageUrl(imageUrl: string): string {
+function optimizeRemoteImageUrl(imageUrl: string): string | undefined {
+  // Block absolute local file paths - they crash next/image
+  if (
+    imageUrl.startsWith('file:///') ||
+    /^[A-Za-z]:\\/.test(imageUrl) ||
+    imageUrl.startsWith('C:/') ||
+    imageUrl.startsWith('/Users/')
+  ) {
+    return undefined;
+  }
+
   try {
     const url = new URL(imageUrl);
 
@@ -52,9 +63,11 @@ function optimizeRemoteImageUrl(imageUrl: string): string {
 
     return imageUrl;
   } catch {
+    // Relative paths like /blog/image.png - pass through as-is
     return imageUrl;
   }
 }
+
 
 async function fetchFromStrapi(): Promise<Post[]> {
   if (!STRAPI_URL) return [];
@@ -162,6 +175,7 @@ export function getAllPosts(): Post[] {
         date: typeof data.date === "string" ? data.date : new Date().toISOString(),
         category: category.charAt(0).toUpperCase() + category.slice(1),
         image: typeof data.image === "string" ? optimizeRemoteImageUrl(data.image) : undefined,
+        summary: Array.isArray(data.summary) ? data.summary : undefined,
       } as Post);
     });
   }

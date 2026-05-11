@@ -5,7 +5,7 @@ import { getAllPostsAsync, getCategories, toSlug } from "@/lib/blog";
 
 export default async function BlogArchive() {
   const posts = await getAllPostsAsync();
-  const categories = getCategories(); // Categories can remain sync from local for now, or we can make it async too
+  const categories = getCategories();
 
   return (
     <main className="pt-40 pb-24 px-6 min-h-screen bg-background-primary relative overflow-hidden">
@@ -22,7 +22,7 @@ export default async function BlogArchive() {
           <h1 className="text-6xl md:text-8xl font-black mb-10 tracking-tighter leading-none">
             Digital <span className="text-gradient">Chronicles</span>
           </h1>
-          
+
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-10 border-b border-slate-200">
             <div className="flex flex-wrap gap-4">
               <Link
@@ -40,11 +40,11 @@ export default async function BlogArchive() {
                   health: "Fitness Tech",
                   news: "Tech News",
                   shopping: "Gadgets",
-                  general: "General"
+                  general: "General",
                 };
                 const slug = toSlug(category);
                 const display = categoryMapping[slug] || category;
-                
+
                 return (
                   <Link
                     key={category}
@@ -56,18 +56,31 @@ export default async function BlogArchive() {
                 );
               })}
             </div>
-            
-            <div className="flex items-center gap-3">
+
+            {/* View toggle buttons — suppressHydrationWarning prevents browser-extension fdprocessedid mismatch */}
+            <div className="flex items-center gap-3" suppressHydrationWarning>
               <div className="flex glassmorphism p-1.5 rounded-2xl">
-                <button className="w-10 h-10 flex items-center justify-center text-primary bg-white/50 rounded-xl shadow-sm">
+                <button
+                  suppressHydrationWarning
+                  aria-label="Grid view"
+                  className="w-10 h-10 flex items-center justify-center text-primary bg-white/50 rounded-xl shadow-sm"
+                >
                   <Icons.grid className="w-5 h-5" />
                 </button>
-                <button className="w-10 h-10 flex items-center justify-center text-text-tertiary hover:text-primary transition-colors">
+                <button
+                  suppressHydrationWarning
+                  aria-label="List view"
+                  className="w-10 h-10 flex items-center justify-center text-text-tertiary hover:text-primary transition-colors"
+                >
                   <Icons.list className="w-5 h-5" />
                 </button>
               </div>
               <div className="w-px h-8 bg-slate-200/50 mx-2" />
-              <button className="w-12 h-12 glassmorphism flex items-center justify-center text-text-secondary hover:text-primary hover:scale-110 transition-all">
+              <button
+                suppressHydrationWarning
+                aria-label="Filter"
+                className="w-12 h-12 glassmorphism flex items-center justify-center text-text-secondary hover:text-primary hover:scale-110 transition-all"
+              >
                 <Icons.filter className="w-5 h-5" />
               </button>
             </div>
@@ -80,13 +93,36 @@ export default async function BlogArchive() {
           ))}
         </div>
 
-        {/* Pagination */}
-        <div className="flex justify-center items-center gap-4">
-          <button className="w-14 h-14 liquid-morphism flex items-center justify-center font-black text-white shadow-lg shadow-primary/20">1</button>
-          <button className="w-14 h-14 glassmorphism flex items-center justify-center font-black text-text-secondary hover:text-primary transition-all">2</button>
-          <button className="w-14 h-14 glassmorphism flex items-center justify-center font-black text-text-secondary hover:text-primary transition-all">3</button>
+        {/* Pagination — suppressHydrationWarning prevents browser-extension attribute mismatches */}
+        <div className="flex justify-center items-center gap-4" suppressHydrationWarning>
+          <button
+            suppressHydrationWarning
+            aria-label="Page 1"
+            aria-current="page"
+            className="w-14 h-14 liquid-morphism flex items-center justify-center font-black text-white shadow-lg shadow-primary/20"
+          >
+            1
+          </button>
+          <button
+            suppressHydrationWarning
+            aria-label="Page 2"
+            className="w-14 h-14 glassmorphism flex items-center justify-center font-black text-text-secondary hover:text-primary transition-all"
+          >
+            2
+          </button>
+          <button
+            suppressHydrationWarning
+            aria-label="Page 3"
+            className="w-14 h-14 glassmorphism flex items-center justify-center font-black text-text-secondary hover:text-primary transition-all"
+          >
+            3
+          </button>
           <div className="w-8 h-px bg-slate-200/50 mx-2" />
-          <button className="w-14 h-14 glassmorphism flex items-center justify-center text-text-secondary hover:text-primary hover:scale-110 transition-all">
+          <button
+            suppressHydrationWarning
+            aria-label="Next page"
+            className="w-14 h-14 glassmorphism flex items-center justify-center text-text-secondary hover:text-primary hover:scale-110 transition-all"
+          >
             <Icons.arrowRight className="w-6 h-6" />
           </button>
         </div>

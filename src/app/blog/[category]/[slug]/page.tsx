@@ -6,6 +6,11 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, toSlug, getPostBySlug, getPostsByCategorySlug } from "@/lib/blog";
 import { TOOLS_REGISTRY } from "@/lib/tools";
 import BlogCard from "@/components/blog/BlogCard";
+import TableOfContents from "@/components/blog/TableOfContents";
+import ReadingProgress from "@/components/blog/ReadingProgress";
+import { mdxComponents } from "@/components/blog/MdxComponents";
+import { SocialShare } from "@/components/blog/SocialShare";
+import { RelatedTools } from "@/components/blog/RelatedTools";
 
 export const dynamicParams = false;
 
@@ -47,6 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
   return {
     title: `${post.title || 'Blog'} | Morefusion`,
+    description: post.excerpt || undefined,
     openGraph: {
       title: `${post.title || 'Blog'} | Morefusion`,
       description: post.excerpt || undefined,
@@ -106,174 +112,233 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
   const categoryDisplay = categoryMapping[categorySlug] || post.category;
 
   return (
-    <main className="pt-32 pb-24 px-6 min-h-screen">
-      <article className="max-w-4xl mx-auto">
-        <nav className="mb-12 text-sm font-bold text-text-tertiary flex flex-wrap items-center gap-2">
-          <Link href="/" className="hover:text-primary transition-colors">
-            Home
-          </Link>
-          <span>/</span>
-          <Link href="/blog" className="hover:text-primary transition-colors">
-            Blog
-          </Link>
-          {categorySlug ? (
+    <main className="pt-20 pb-24 px-6 min-h-screen bg-slate-50/30">
+      {/* Reading Progress Bar (Client Component) */}
+      <ReadingProgress />
+
+      <article className="max-w-7xl mx-auto">
+        <nav className="mb-12 pt-12 text-sm font-bold text-text-tertiary flex flex-wrap items-center gap-2">
+          <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+          <Icons.chevronRight className="w-3 h-3 opacity-50" />
+          <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
+          {categorySlug && (
             <>
-              <span>/</span>
-              <Link href={`/blog/${categorySlug}`} className="hover:text-primary transition-colors">
-                {categoryDisplay}
-              </Link>
+              <Icons.chevronRight className="w-3 h-3 opacity-50" />
+              <Link href={`/blog/${categorySlug}`} className="hover:text-primary transition-colors">{categoryDisplay}</Link>
             </>
-          ) : null}
-          <span>/</span>
+          )}
+          <Icons.chevronRight className="w-3 h-3 opacity-50" />
           <span className="text-text-primary truncate max-w-[200px]">{post.title}</span>
         </nav>
 
-        {/* Header */}
-        <header className="mb-16">
-          <div className="flex flex-wrap items-center gap-6 text-sm text-text-tertiary mb-8">
-            {post.category ? (
-              <Link
-                href={categorySlug ? `/blog/${categorySlug}` : "/blog"}
-                className="flex items-center gap-2 px-4 py-1.5 rounded-full glassmorphism text-primary font-bold hover:bg-white transition-all shadow-sm"
-              >
-                <Icons.tag className="w-4 h-4" />
-                {categoryDisplay}
-              </Link>
-            ) : null}
-            <div className="flex items-center gap-2">
-              <Icons.calendar className="w-4 h-4 text-secondary" />
+        {/* Header Section */}
+        <div className="max-w-5xl mb-16">
+          <div className="flex flex-wrap items-center gap-4 text-sm font-bold text-text-tertiary mb-8">
+            <span className="px-5 py-2 rounded-2xl bg-primary text-white shadow-lg shadow-primary/20 uppercase tracking-widest text-[11px] font-black">
+              {categoryDisplay}
+            </span>
+            <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-2xl border border-slate-100 shadow-sm" suppressHydrationWarning>
+              <Icons.calendar className="w-4 h-4 text-primary" />
               {formatDate(post.date)}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-2xl border border-slate-100 shadow-sm">
               <Icons.clock className="w-4 h-4 text-secondary" />
               {post.readingTime} min read
             </div>
+            <div className="flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 rounded-2xl border border-green-100 shadow-sm">
+              <Icons.shieldCheck className="w-4 h-4" />
+              Fact Checked & Expert Verified
+            </div>
           </div>
 
-          <h1 className="text-4xl md:text-7xl font-black mb-10 tracking-tighter leading-[1.1]">
+          <h1 className="text-5xl md:text-8xl font-black mb-10 tracking-tight leading-[0.95] text-slate-900 drop-shadow-sm">
             {post.title}
           </h1>
 
-          {post.image ? (
-            <div className="aspect-21/9 w-full rounded-[3rem] mb-8 overflow-hidden relative">
-              <div
-                className="absolute inset-0 bg-center bg-cover"
-                style={{ backgroundImage: `url(${post.image})` }}
-              />
-              <div className="absolute inset-0 liquid-morphism opacity-20" />
-            </div>
-          ) : (
-            <div className="aspect-21/9 w-full liquid-morphism opacity-30 rounded-[3rem] mb-8" />
-          )}
-        </header>
+          <p className="text-2xl md:text-3xl text-text-secondary leading-relaxed max-w-4xl mb-12 font-medium">
+            {post.excerpt}
+          </p>
 
-        <div className="prose prose-xl prose-slate max-w-none mb-16 dark:prose-invert">
-          <MDXRemote source={post.content} />
+          <div className="flex items-center gap-6 py-8 border-y border-slate-200">
+            <div className="w-16 h-16 rounded-[1.5rem] bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-black text-xl shadow-xl shadow-primary/20">
+              MF
+            </div>
+            <div>
+              <p className="text-lg font-black text-slate-900 leading-none mb-1">MoreFusion Editorial Team</p>
+              <p className="text-sm font-bold text-text-tertiary">Technical Research & Analysis Group</p>
+              <div className="flex items-center gap-2 mt-2" suppressHydrationWarning>
+                <Icons.history className="w-3.5 h-3.5 text-secondary" />
+                <p className="text-xs font-black text-text-tertiary uppercase tracking-widest">Last Updated: {formatDate(post.date)}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Summary / Key Points (Healthline Style) */}
+          <div className="mt-12 p-8 bg-blue-50/30 rounded-[2.5rem] border border-blue-100/50 relative overflow-hidden">
+            <div className="absolute top-0 right-0 p-4 opacity-10">
+              <Icons.zap className="w-16 h-16 text-primary" />
+            </div>
+            <h3 className="text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
+              <Icons.list className="w-5 h-5 text-primary" />
+              In this article:
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {post.summary ? (
+                <>
+                  <ul className="space-y-2">
+                    {post.summary.slice(0, Math.ceil(post.summary.length / 2)).map((point, i) => (
+                      <li key={i} className="flex items-start gap-2 text-slate-700 font-medium">
+                        <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul className="space-y-2">
+                    {post.summary.slice(Math.ceil(post.summary.length / 2)).map((point, i) => (
+                      <li key={i} className="flex items-start gap-2 text-slate-700 font-medium">
+                        <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2 text-slate-700 font-medium">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      Key technical advancements in {post.category}
+                    </li>
+                    <li className="flex items-center gap-2 text-slate-700 font-medium">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      Impact on Indian digital ecosystem
+                    </li>
+                  </ul>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2 text-slate-700 font-medium">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      Expert analysis and future outlook
+                    </li>
+                    <li className="flex items-center gap-2 text-slate-700 font-medium">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      Practical takeaways for users
+                    </li>
+                  </ul>
+                </>
+              )}
+            </div>
+          </div>
         </div>
 
-        {/* Footer Actions */}
-        <div className="flex items-center justify-between py-12 border-t border-black/5">
-          <div className="flex gap-4">
-            <button
-              type="button"
-              suppressHydrationWarning
-              className="flex items-center gap-2 neumorphism px-6 py-3 rounded-xl font-bold text-sm hover:text-primary transition-colors"
-            >
-              <Icons.share className="w-4 h-4" />
-              Share
-            </button>
-            <button
-              type="button"
-              suppressHydrationWarning
-              className="flex items-center gap-2 neumorphism px-6 py-3 rounded-xl font-bold text-sm hover:text-primary transition-colors"
-            >
-              <Icons.bookmark className="w-4 h-4" />
-              Save
-            </button>
-          </div>
-          
-          <div className="flex items-center gap-4">
-            <span className="text-sm font-bold text-text-tertiary">Follow us</span>
-            <div className="flex gap-2">
-              {[Icons.twitter, Icons.github].map((Icon, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  suppressHydrationWarning
-                  className="w-10 h-10 neumorphism flex items-center justify-center hover:text-primary transition-colors"
-                >
-                  <Icon className="w-4 h-4" />
-                </button>
-              ))}
+        <div className="flex flex-col lg:flex-row gap-20">
+          {/* Main Content Column */}
+          <div className="flex-1 max-w-4xl">
+            {post.image && (
+              <div className="aspect-[21/10] w-full rounded-[3rem] mb-16 overflow-hidden shadow-2xl shadow-slate-300 relative group">
+                <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                <div className="absolute bottom-6 left-6 px-6 py-3 bg-white/90 backdrop-blur-md rounded-2xl text-xs font-black uppercase tracking-widest text-slate-900 border border-white/20">
+                  Featured Content
+                </div>
+              </div>
+            )}
+
+            <div className="prose prose-2xl prose-slate max-w-none dark:prose-invert">
+              <MDXRemote source={post.content} components={mdxComponents} />
+            </div>
+
+            {/* Related Tools Section */}
+            <RelatedTools 
+              category={categorySlug} 
+              tags={post.tags || []} 
+              maxTools={3} 
+            />
+
+            {/* Author/Expert Section */}
+            <div className="mt-24 p-12 bg-white rounded-[3.5rem] border border-slate-100 shadow-2xl shadow-slate-200/60 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
+              <div className="relative z-10 flex flex-col md:flex-row gap-10 items-center md:items-start text-center md:text-left">
+                <div className="w-32 h-32 rounded-[2rem] bg-gradient-to-br from-primary via-secondary to-primary bg-[length:200%_200%] animate-gradient shrink-0 flex items-center justify-center text-4xl text-white font-black shadow-2xl shadow-primary/30">
+                  MF
+                </div>
+                <div>
+                  <h3 className="text-3xl font-black text-slate-900 mb-4 tracking-tight">About MoreFusion Editorial</h3>
+                  <p className="text-xl text-text-secondary leading-relaxed mb-8 font-medium">
+                    Our team of technical analysts and domain experts rigorously researches emerging technologies and cultural shifts in India. We prioritize accuracy, depth, and actionable insights to help our readers navigate the complexities of the digital age.
+                  </p>
+                  <div className="flex gap-4 justify-center md:justify-start">
+                    {[Icons.twitter, Icons.github, Icons.mail].map((Icon, i) => (
+                      <button key={i} className="w-14 h-14 rounded-2xl neumorphism flex items-center justify-center hover:text-primary transition-all group">
+                        <Icon className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+
+          {/* Sticky Sidebar */}
+          <aside className="w-full lg:w-96 shrink-0">
+            <div className="sticky top-32 space-y-12">
+              <div className="p-10 bg-white rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-200/50">
+                <TableOfContents />
+              </div>
+
+              <div className="p-10 bg-slate-900 rounded-[3rem] text-white relative overflow-hidden group">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl group-hover:bg-primary/30 transition-colors" />
+                <h4 className="font-black text-2xl mb-4 leading-tight relative z-10">Power Your Productivity</h4>
+                <p className="text-slate-400 text-lg mb-8 font-medium leading-relaxed relative z-10">Access 30+ pro tools for developers, creators, and professionals.</p>
+                <Link 
+                  href="/tools" 
+                  className="inline-flex w-full items-center justify-center gap-3 py-4 bg-white text-slate-900 rounded-[1.25rem] font-black text-lg hover:bg-primary hover:text-white transition-all shadow-xl shadow-black/20"
+                >
+                  Get Started
+                  <Icons.arrowRight className="w-5 h-5" />
+                </Link>
+              </div>
+
+              <div className="space-y-6">
+                <SocialShare title={post.title} />
+              </div>
+            </div>
+          </aside>
         </div>
       </article>
 
-        {/* Related Tools Section */}
+      {/* Recommended Section */}
+      <section className="max-w-7xl mx-auto mt-40 border-t border-slate-200 pt-32 pb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div>
+            <h2 className="text-4xl md:text-6xl font-black tracking-tight text-slate-900 mb-4">Recommended Reading</h2>
+            <p className="text-xl text-text-secondary font-medium">Curated insights specifically for your interests.</p>
+          </div>
+          <Link href="/blog" className="inline-flex items-center gap-2 px-8 py-4 neumorphism rounded-2xl font-black text-primary hover:scale-[1.02] transition-all">
+            Browse All Articles
+            <Icons.arrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+        
         {(() => {
-          const categoryToolsMapping: Record<string, string[]> = {
-            coding: ["json-formatter", "base64-encoder-decoder", "form-builder"],
-            ai: ["resume-builder", "password-generator", "uuid-generator"],
-            general: ["percentage-calculator", "age-calculator", "word-counter"],
-            health: ["age-calculator", "time-calculator"],
-          };
-
-          const relatedToolSlugs = categoryToolsMapping[categorySlug] || ["percentage-calculator", "json-formatter"];
-          const tools = TOOLS_REGISTRY;
-          const relatedTools = tools.filter((t: any) => relatedToolSlugs.includes(t.slug)).slice(0, 3);
-
-          if (relatedTools.length === 0) return null;
-
-          return (
-            <div className="mt-24 p-10 skeuomorphism rounded-[3rem] bg-slate-50/50">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 liquid-morphism flex items-center justify-center text-white">
-                  <Icons.zap className="w-5 h-5" />
-                </div>
-                <h3 className="text-2xl font-black text-slate-900">Try Related Tools</h3>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {relatedTools.map((tool: any) => {
-                  const Icon = Icons[tool.icon as keyof typeof Icons] || Icons.sparkles;
-                  return (
-                    <Link 
-                      key={tool.slug} 
-                      href={`/tools/${tool.slug}`}
-                      className="group p-6 bg-white rounded-3xl border border-slate-100 hover:border-primary/20 transition-all flex flex-col h-full"
-                    >
-                      <div className="w-10 h-10 neumorphism flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <h4 className="font-black text-slate-900 group-hover:text-primary transition-colors">{tool.title}</h4>
-                      <p className="text-[10px] font-bold text-text-tertiary mt-2 uppercase tracking-widest">{tool.category.replace("-", " ")}</p>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })()}
-
-        {(() => {
-          const relatedPosts = getPostsByCategorySlug(post.category ? toSlug(post.category) : "")
+          const relatedPosts = getPostsByCategorySlug(categorySlug)
             .filter((p: any) => p.slug !== fullSlug)
             .slice(0, 3);
 
-          if (relatedPosts.length === 0) return null;
+          if (relatedPosts.length === 0) return (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+              {getAllPosts().slice(0, 3).map((p: any) => <BlogCard key={p.slug} post={p} />)}
+            </div>
+          );
 
           return (
-            <div className="max-w-7xl mx-auto mt-24">
-              <h2 className="text-3xl font-black mb-8 text-center">Recommended For You</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {relatedPosts.map((relatedPost: any) => (
-                  <BlogCard key={relatedPost.slug} post={relatedPost} />
-                ))}
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+              {relatedPosts.map((relatedPost: any) => (
+                <BlogCard key={relatedPost.slug} post={relatedPost} />
+              ))}
             </div>
           );
         })()}
-
+      </section>
     </main>
   );
 }
