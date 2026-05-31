@@ -20,12 +20,12 @@ export default function Home() {
   const featuredTools = TOOLS_REGISTRY.slice(0, 4);
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       {/* State-of-the-art Hero */}
       <Hero />
 
       {/* Tools Preview Section - Reimagined */}
-      <section className="section-padding bg-background-secondary relative overflow-hidden cv-auto">
+      <section className="section-padding bg-background-secondary relative overflow-hidden">
         <div className="container-max">
           <div className="flex flex-col md:flex-row items-end justify-between mb-24 gap-8">
             <div className="space-y-6">
@@ -93,8 +93,12 @@ export default function Home() {
       </section>
 
       {/* Strategic Info Section */}
-      <section className="section-padding border-y border-slate-100 bg-white relative overflow-hidden cv-auto">
+      <section className="section-padding border-y border-slate-100 bg-white relative overflow-hidden">
         <div className="container-max">
+          <div className="text-center mb-20 space-y-4">
+            <span className="text-primary font-black uppercase tracking-[0.3em] text-xs">Core Pillars</span>
+            <h2 className="text-4xl md:text-6xl font-black text-slate-950 tracking-tighter">Engineered for Your Digital Leverage</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {[
               { 
@@ -126,8 +130,73 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Detailed Technical Content for SEO & User Value */}
+      <section className="section-padding bg-white relative overflow-hidden border-b border-slate-100">
+        <div className="container-max">
+          <div className="max-w-4xl mx-auto space-y-12">
+            <div className="space-y-6">
+              <span className="text-secondary font-black uppercase tracking-[0.3em] text-xs">Core Mission</span>
+              <h2 className="text-4xl md:text-6xl font-black text-slate-950 tracking-tighter leading-[1.0]">
+                Merging Advanced Artificial Intelligence with Modern Engineering.
+              </h2>
+            </div>
+            
+            <div className="prose prose-xl prose-slate max-w-none text-text-secondary space-y-8 font-medium leading-relaxed">
+              <p>
+                Welcome to <strong>MoreFusion</strong>, the premier hub for developers, creators, and productivity enthusiasts seeking to master the frontier of artificial intelligence. In an era dominated by rapid digital transformation, we bridge the gap between complex engineering concepts and practical daily applications. Whether you are looking to streamline your coding process, deploy highly optimized web architectures, or build autonomous agents, our deep technical insights are written to provide unparalleled clarity.
+              </p>
+              
+              <p>
+                Our platform hosts a suite of state-of-the-art browser-based developer utilities and converters. Because we prioritize performance and user privacy above all else, all tools run entirely client-side. This means your data never leaves your machine, ensuring a secure environment to process logs, build professional resumes, format complex JSON payloads, or generate cryptographically secure passwords.
+              </p>
+
+              <h3 className="text-2xl font-black text-slate-950 pt-4">Why Follow the MoreFusion Tech Blog?</h3>
+              
+              <p>
+                Staying competitive in modern software development requires continuous learning. The MoreFusion blog is carefully curated by expert engineers to cover critical domains:
+              </p>
+
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 list-none pl-0">
+                <li className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
+                  <h4 className="font-black text-slate-950 flex items-center gap-2">
+                    <Icons.zap className="w-5 h-5 text-primary" />
+                    AI Tooling & Automation
+                  </h4>
+                  <p className="text-sm">Master automated workflows, custom prompt engineering, and the integration of open-source LLMs into your personal and professional stack.</p>
+                </li>
+                <li className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
+                  <h4 className="font-black text-slate-950 flex items-center gap-2">
+                    <Icons.cpu className="w-5 h-5 text-secondary" />
+                    High-Performance Coding
+                  </h4>
+                  <p className="text-sm">Dive deep into Next.js, modern React practices, clean Tailwind configurations, and performance optimization techniques for production-ready apps.</p>
+                </li>
+                <li className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
+                  <h4 className="font-black text-slate-950 flex items-center gap-2">
+                    <Icons.shieldCheck className="w-5 h-5 text-success" />
+                    Privacy & Secure Standards
+                  </h4>
+                  <p className="text-sm">Learn best practices in cybersecurity, safe local data handling, client-side encryption, and clean database interactions.</p>
+                </li>
+                <li className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
+                  <h4 className="font-black text-slate-950 flex items-center gap-2">
+                    <Icons.sparkles className="w-5 h-5 text-accent" />
+                    Productivity Hacks
+                  </h4>
+                  <p className="text-sm">Unlock maximum leverage with customized keyboard layouts, terminal workflows, and automated script setups to bypass repetitive tasks.</p>
+                </li>
+              </ul>
+
+              <p>
+                We collaborate with international developers and open-source contributors to maintain high standards of technical verification. By presenting actionable code blocks, deep-dive architectural diagrams, and performance benchmarks, we ensure our readers walk away with practical, implementable knowledge. Feel free to explore our <Link href="https://nextjs.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-bold">Next.js solutions</Link>, build high-performance web systems using <Link href="https://react.dev" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline font-bold">React architectures</Link>, read our <Link href="/blog" className="text-primary hover:underline font-bold">latest insights</Link>, or contact our engineering team to share feedback.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Tech Insights Section - Fixed Visibility */}
-      <section className="section-padding bg-slate-50 border-t border-slate-100 cv-auto">
+      <section className="section-padding bg-slate-50 border-t border-slate-100">
         <div className="container-max">
           <div className="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
             <div className="space-y-4">
@@ -149,7 +218,7 @@ export default function Home() {
       </section>
 
       {/* Professional Newsletter Section - Maximum Impact */}
-      <section className="section-padding relative overflow-hidden bg-slate-950 text-white md:rounded-[4rem] mx-0 md:mx-6 mb-12 shadow-2xl shadow-primary/20 cv-auto">
+      <section className="section-padding relative overflow-hidden bg-slate-950 text-white md:rounded-[4rem] mx-0 md:mx-6 mb-12 shadow-2xl shadow-primary/20">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/30 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 animate-glow" style={{willChange: 'opacity'}} />
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4" />
         
@@ -180,7 +249,7 @@ export default function Home() {
       </section>
 
       {/* Final CTA - Minimalist & Bold */}
-      <section className="section-padding bg-white text-center pt-0 cv-auto">
+      <section className="section-padding bg-white text-center pt-0">
         <div className="container-max">
           <div className="bg-slate-50 border border-slate-100 p-12 md:p-32 rounded-[3rem] md:rounded-[5rem] space-y-12 relative overflow-hidden group">
             <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
@@ -201,6 +270,6 @@ export default function Home() {
       </section>
 
 
-    </main>
+    </div>
   );
 }

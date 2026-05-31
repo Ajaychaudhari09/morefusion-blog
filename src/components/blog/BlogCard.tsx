@@ -108,7 +108,10 @@ export default function BlogCard({
             href={`/blog/${post.slug}`}
             className="inline-flex items-center justify-between w-full p-4 glassmorphism rounded-2xl group/btn hover:bg-primary/5 transition-all duration-300"
           >
-            <span className="font-bold text-sm group-hover/btn:text-primary">Read Full Story</span>
+            <span className="font-bold text-sm group-hover/btn:text-primary">
+              Read Full Story
+              <span className="sr-only"> about {post.title}</span>
+            </span>
             <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white group-hover/btn:scale-110 group-hover/btn:rotate-45 transition-all shadow-lg shadow-primary/30">
               <Icons.arrowRight className="w-5 h-5" />
             </div>

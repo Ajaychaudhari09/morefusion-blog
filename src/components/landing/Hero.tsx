@@ -19,16 +19,14 @@ export default function Hero() {
               Empowering 100k+ Digital Creators
             </div>
 
-            <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-slate-950">
-              Professional <br />
-              <span className="text-vibrant">AI Tools</span>.<br />
-              No Limits.
+            <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-slate-950 animate-fade-in">
+              MoreFusion <br />
+              <span className="text-vibrant">Advanced AI</span> <br />
+              & Tech Blog.
             </h1>
 
-            <p className="text-xl md:text-2xl text-text-secondary font-bold leading-tight max-w-2xl mx-auto lg:mx-0">
-              The world's most versatile free tools platform. 
-              From <span className="text-slate-900 underline decoration-primary/30">Career Growth</span> to 
-              <span className="text-slate-900 underline decoration-secondary/30"> AI Workflows</span>.
+            <p className="text-xl md:text-2xl text-text-secondary font-bold leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Explore the latest in advanced AI tools, automated workflows, productivity hacks, and modern coding practices. A high-performance, blog-first experience for creators.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6">
