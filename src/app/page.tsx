@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Icons } from "@/lib/icons";
 import Hero from "@/components/landing/Hero";
@@ -7,6 +8,12 @@ import BlogCard from "@/components/blog/BlogCard";
 import { TOOLS_REGISTRY } from "@/lib/tools";
 import NewsletterForm from "@/components/features/NewsletterForm";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://morefusion.in",
+  },
+};
 
 export default function Home() {
   const posts = getAllPosts().slice(0, 3);

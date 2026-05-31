@@ -17,6 +17,8 @@ export async function generateStaticParams() {
   }));
 }
 
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
   const { slug } = await params;
   const tool = getToolBySlug(slug);
@@ -27,13 +29,19 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     };
   }
 
+  const url = `https://morefusion.in/tools/${slug}`;
+
   return {
     title: tool.seo.title,
     description: tool.seo.description,
     keywords: tool.seo.keywords,
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
       title: tool.seo.title,
       description: tool.seo.description,
+      url: url,
       type: "website",
     },
     twitter: {
@@ -59,9 +67,39 @@ export default async function ToolPage({ params }: ToolPageProps) {
     post.tags.some(tag => tool.tags.includes(tag))
   ).slice(0, 4);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": tool.title,
+    "description": tool.description,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "features": tool.shortDescription,
+    "publisher": {
+      "@type": "Organization",
+      "name": "MoreFusion",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://morefusion.in/logo.png"
+      }
+    }
+  };
+
   return (
-    <ToolLayout tool={tool as any} relatedPosts={relatedPosts}>
-      <ToolRenderer slug={slug} />
-    </ToolLayout>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ToolLayout tool={tool as any} relatedPosts={relatedPosts}>
+        <ToolRenderer slug={slug} />
+      </ToolLayout>
+    </>
   );
 }

@@ -23,22 +23,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const categories = getCategories();
-  const categoryUrls = categories.flatMap((category) => {
+  const categoryUrls = categories.map((category) => {
     const slug = toSlug(category);
-    return [
-      {
-        url: `${baseUrl}/blog/${slug}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly" as const,
-        priority: 0.7,
-      },
-      {
-        url: `${baseUrl}/category/${slug}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly" as const,
-        priority: 0.6,
-      },
-    ];
+    return {
+      url: `${baseUrl}/blog/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    };
   });
 
   const routes = [
@@ -51,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/terms",
     "/privacy",
+    "/pdf-tools/jpg-to-pdf",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

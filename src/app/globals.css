@@ -18,7 +18,7 @@
   --color-text-secondary: #1e293b;
   --color-text-tertiary: #475569;
 
-  --font-sans: var(--font-outfit), 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
   
   --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
   --shadow-glow: 0 0 20px rgba(79, 70, 229, 0.2);

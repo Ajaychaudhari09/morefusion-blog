@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "sonner";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "900"],
-  display: "swap",
-  variable: "--font-outfit",
-  preload: true,
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://morefusion.in'),
@@ -27,9 +18,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
-  },
-  alternates: {
-    canonical: 'https://morefusion.in',
   },
   icons: {
     icon: [
@@ -70,8 +58,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={outfit.variable}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className="font-sans">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="preconnect" href="https://plus.unsplash.com" />

@@ -111,8 +111,40 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
   };
   const categoryDisplay = categoryMapping[categorySlug] || post.category;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": post.title,
+    "image": post.image ? [post.image.startsWith("http") ? post.image : `https://morefusion.in${post.image}`] : ["https://morefusion.in/default-og-image.jpg"],
+    "datePublished": post.date ? new Date(post.date).toISOString() : new Date().toISOString(),
+    "dateModified": post.date ? new Date(post.date).toISOString() : new Date().toISOString(),
+    "author": {
+      "@type": "Organization",
+      "name": "MoreFusion Editorial Team",
+      "url": "https://morefusion.in"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MoreFusion",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://morefusion.in/logo.png"
+      }
+    },
+    "description": post.excerpt,
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://morefusion.in/blog/${category}/${postSlug}`
+    }
+  };
+
   return (
     <main className="pt-20 pb-24 px-6 min-h-screen bg-slate-50/30">
+      {/* JSON-LD Article Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Reading Progress Bar (Client Component) */}
       <ReadingProgress />
 

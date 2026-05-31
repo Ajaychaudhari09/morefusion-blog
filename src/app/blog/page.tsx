@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Icons } from "@/lib/icons";
 import BlogCard from "@/components/blog/BlogCard";
 import { getAllPostsAsync, getCategories, toSlug } from "@/lib/blog";
+
+export const metadata: Metadata = {
+  title: "Blog & Insights | MoreFusion",
+  description: "Stay updated with the latest in AI, automated workflows, development, and productivity. Read our high-performance blog posts.",
+  alternates: {
+    canonical: "https://morefusion.in/blog",
+  },
+};
 
 export default async function BlogArchive() {
   const posts = await getAllPostsAsync();

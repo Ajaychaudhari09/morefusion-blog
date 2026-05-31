@@ -6,6 +6,9 @@ import { Icons } from "@/lib/icons";
 export const metadata: Metadata = {
   title: "Privacy Policy | MoreFusion",
   description: "Learn how MoreFusion protects your data with client-side processing and zero-tracking policy.",
+  alternates: {
+    canonical: "https://morefusion.in/privacy",
+  },
 };
 
 export default function PrivacyPage() {

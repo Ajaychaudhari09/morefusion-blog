@@ -7,6 +7,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Tools & Utilities | MoreFusion",
   description: "Explore our collection of free, high-performance tools for developers, calculators, and career growth.",
+  alternates: {
+    canonical: "https://morefusion.in/tools",
+  },
 };
 
 const categoryInfo = [

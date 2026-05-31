@@ -7,6 +7,9 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About MoreFusion | Reimagining Digital Utilities",
   description: "MoreFusion is a collection of high-fidelity, privacy-focused web tools designed for the modern creator.",
+  alternates: {
+    canonical: "https://morefusion.in/about",
+  },
 };
 
 export default function AboutPage() {
