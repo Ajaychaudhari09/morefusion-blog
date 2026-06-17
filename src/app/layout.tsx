@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "sonner";
 import AdSenseScript from "@/components/shared/AdSenseScript";
 import { Suspense } from "react";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "900"],
-  display: "swap",
-  variable: "--font-outfit",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://morefusion.in"),
@@ -102,7 +94,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`font-sans ${outfit.variable}`}
+      className="font-sans"
       data-scroll-behavior="smooth"
     >
       <head>
@@ -121,7 +113,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://images.pexels.com" crossOrigin="anonymous" />
       </head>
       <body
-        className={`${outfit.className} bg-background-primary text-text-primary antialiased selection:bg-primary/20 selection:text-primary`}
+        className="bg-background-primary text-text-primary antialiased selection:bg-primary/20 selection:text-primary"
         suppressHydrationWarning
       >
         {/* JSON-LD Structured Data — WebSite + Organization */}
