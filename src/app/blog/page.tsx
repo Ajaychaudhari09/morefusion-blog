@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Icons } from "@/lib/icons";
 import BlogCard from "@/components/blog/BlogCard";
 import { getAllPostsAsync, getCategories, toSlug } from "@/lib/blog";
+import { cn } from "@/lib/utils";
+
 
 export const metadata: Metadata = {
   title: "Blog & Insights | MoreFusion",
@@ -12,16 +14,25 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function BlogArchive() {
+interface Props {
+  searchParams: Promise<{ page?: string }>;
+}
+
+export default async function BlogArchive({ searchParams }: Props) {
+  const resolvedSearchParams = await searchParams;
+  const currentPage = Number(resolvedSearchParams.page) || 1;
   const posts = await getAllPostsAsync();
   const categories = getCategories();
 
+  const POSTS_PER_PAGE = 9;
+  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
+  const page = Math.min(Math.max(1, currentPage), totalPages || 1);
+  const startIndex = (page - 1) * POSTS_PER_PAGE;
+  const paginatedPosts = posts.slice(startIndex, startIndex + POSTS_PER_PAGE);
+
+
   return (
     <main className="pt-40 pb-24 px-6 min-h-screen bg-background-primary relative overflow-hidden">
-      {/* Decorative background elements */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] -z-10 animate-morph" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[120px] -z-10 animate-morph [animation-delay:2s]" />
-
       <div className="max-w-7xl mx-auto">
         <header className="mb-20">
           <div className="flex items-center gap-2 text-primary font-black uppercase tracking-widest text-xs mb-6 px-4 py-2 glassmorphism w-fit rounded-full animate-float">
@@ -97,44 +108,58 @@ export default async function BlogArchive() {
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-20">
-          {posts.map((post) => (
+          {paginatedPosts.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}
         </div>
 
-        {/* Pagination — suppressHydrationWarning prevents browser-extension attribute mismatches */}
-        <div className="flex justify-center items-center gap-4" suppressHydrationWarning>
-          <button
-            suppressHydrationWarning
-            aria-label="Page 1"
-            aria-current="page"
-            className="w-14 h-14 liquid-morphism flex items-center justify-center font-black text-white shadow-lg shadow-primary/20"
-          >
-            1
-          </button>
-          <button
-            suppressHydrationWarning
-            aria-label="Page 2"
-            className="w-14 h-14 glassmorphism flex items-center justify-center font-black text-text-secondary hover:text-primary transition-all"
-          >
-            2
-          </button>
-          <button
-            suppressHydrationWarning
-            aria-label="Page 3"
-            className="w-14 h-14 glassmorphism flex items-center justify-center font-black text-text-secondary hover:text-primary transition-all"
-          >
-            3
-          </button>
-          <div className="w-8 h-px bg-slate-200/50 mx-2" />
-          <button
-            suppressHydrationWarning
-            aria-label="Next page"
-            className="w-14 h-14 glassmorphism flex items-center justify-center text-text-secondary hover:text-primary hover:scale-110 transition-all"
-          >
-            <Icons.arrowRight className="w-6 h-6" />
-          </button>
-        </div>
+        {/* Dynamic Pagination — suppressHydrationWarning prevents browser-extension attribute mismatches */}
+        {totalPages > 1 && (
+          <div className="flex justify-center items-center gap-4 mt-12" suppressHydrationWarning>
+            {/* Previous Page Link */}
+            {page > 1 && (
+              <Link
+                href={`/blog?page=${page - 1}`}
+                aria-label="Previous page"
+                className="w-14 h-14 glassmorphism flex items-center justify-center text-text-secondary hover:text-primary hover:scale-110 transition-all"
+              >
+                <Icons.arrowRight className="w-6 h-6 rotate-180" />
+              </Link>
+            )}
+            
+            {/* Page Numbers */}
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
+              const isCurrent = pageNum === page;
+              return (
+                <Link
+                  key={pageNum}
+                  href={`/blog?page=${pageNum}`}
+                  aria-label={`Page ${pageNum}`}
+                  aria-current={isCurrent ? "page" : undefined}
+                  className={cn(
+                    "w-14 h-14 flex items-center justify-center font-black rounded-2xl transition-all",
+                    isCurrent 
+                      ? "liquid-morphism text-white shadow-lg shadow-primary/20" 
+                      : "glassmorphism text-text-secondary hover:text-primary"
+                  )}
+                >
+                  {pageNum}
+                </Link>
+              );
+            })}
+
+            {/* Next Page Link */}
+            {page < totalPages && (
+              <Link
+                href={`/blog?page=${page + 1}`}
+                aria-label="Next page"
+                className="w-14 h-14 glassmorphism flex items-center justify-center text-text-secondary hover:text-primary hover:scale-110 transition-all"
+              >
+                <Icons.arrowRight className="w-6 h-6" />
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </main>
   );

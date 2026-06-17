@@ -1,8 +1,6 @@
 export type ToolCategory = 
   | 'calculator' 
   | 'developer' 
-  | 'resume' 
-  | 'utility' 
   | 'generator' 
   | 'formatter' 
   | 'converter' 
@@ -554,12 +552,10 @@ export const TOOLS_REGISTRY: Tool[] = [
   }
 ];
 
-// Re-exporting with manual definition to avoid potential build issues with reduce in some environments
+// TOOLS_BY_CATEGORY — only includes categories that have actual tools
 export const TOOLS_BY_CATEGORY: Record<string, Tool[]> = {
   calculator: TOOLS_REGISTRY.filter(t => t.category === 'calculator'),
   developer: TOOLS_REGISTRY.filter(t => t.category === 'developer'),
-  resume: TOOLS_REGISTRY.filter(t => t.category === 'resume'),
-  utility: TOOLS_REGISTRY.filter(t => t.category === 'utility'),
   generator: TOOLS_REGISTRY.filter(t => t.category === 'generator'),
   formatter: TOOLS_REGISTRY.filter(t => t.category === 'formatter'),
   converter: TOOLS_REGISTRY.filter(t => t.category === 'converter'),

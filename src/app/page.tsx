@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Icons } from "@/lib/icons";
 import Hero from "@/components/landing/Hero";
 import { getAllPosts } from "@/lib/blog";
@@ -187,9 +188,38 @@ export default function Home() {
                 </li>
               </ul>
 
-              <p>
-                We collaborate with international developers and open-source contributors to maintain high standards of technical verification. By presenting actionable code blocks, deep-dive architectural diagrams, and performance benchmarks, we ensure our readers walk away with practical, implementable knowledge. Feel free to explore our <Link href="https://nextjs.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-bold">Next.js solutions</Link>, build high-performance web systems using <Link href="https://react.dev" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline font-bold">React architectures</Link>, read our <Link href="/blog" className="text-primary hover:underline font-bold">latest insights</Link>, or contact our engineering team to share feedback.
-              </p>
+              <div className="not-prose mt-16 p-8 md:p-12 rounded-[2.5rem] bg-slate-50/80 border border-slate-100 shadow-xs flex flex-col md:flex-row gap-10 items-center">
+                <div className="relative w-40 h-40 md:w-48 md:h-48 shrink-0 rounded-[2rem] overflow-hidden border-4 border-white shadow-lg">
+                  <img
+                    src="/assets/founder.jpg"
+                    alt="Ajay Chaudhari - Founder of MoreFusion"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="space-y-4">
+                  <div className="space-y-1">
+                    <span className="text-xs font-black uppercase tracking-widest text-primary">Meet the Founder</span>
+                    <h3 className="text-2xl md:text-3xl font-black text-slate-950">Ajay Chaudhari</h3>
+                    <p className="text-sm font-bold text-text-tertiary">Lead Engineer & Creator of MoreFusion</p>
+                  </div>
+                  
+                  <p className="text-base text-text-secondary leading-relaxed font-medium">
+                    Dedicated to building modern, privacy-first web utilities and sharing expert technical insights to help developers and creators scale their digital workflows.
+                  </p>
+
+                  <div className="pt-2">
+                    <Link
+                      href="https://instagram.com/ajaychaudhari09"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:text-primary hover:border-primary hover:scale-105 transition-all shadow-xs"
+                    >
+                      <Icons.instagram className="w-4 h-4 text-pink-600 animate-pulse" />
+                      @ajaychaudhari09
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -232,7 +262,7 @@ export default function Home() {
                 Stay ahead of <br />
                 <span className="text-vibrant">The Curve.</span>
               </h2>
-              <p className="text-xl md:text-2xl text-white/60 font-medium leading-relaxed">
+              <p className="text-xl md:text-2xl text-white/80 font-medium leading-relaxed">
                 Join 100k+ creators receiving weekly deep dives into <span className="text-white font-bold">AI tools</span>, 
                 <span className="text-white font-bold">automated workflows</span>, and <span className="text-white font-bold">professional growth strategies</span>.
               </p>
@@ -259,10 +289,15 @@ export default function Home() {
               Always free. Always private. Always yours.
             </p>
             <div className="flex justify-center pt-6">
-              <Link href="/tools">
-                <LiquidButton className="h-20 px-16 text-xl rounded-3xl shadow-2xl shadow-primary/30">
+              <Link
+                href="/tools"
+                className="relative group h-20 px-16 text-xl rounded-3xl flex items-center justify-center font-black text-white overflow-hidden transition-all duration-300 active:scale-95 shadow-2xl shadow-primary/30"
+              >
+                <div className="absolute inset-0 bg-linear-to-br from-primary via-primary/80 to-accent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-20 transition-opacity" />
+                <span className="relative z-10 flex items-center justify-center gap-2 drop-shadow-md">
                   Launch All Tools <Icons.zap className="w-6 h-6 ml-2 group-hover:scale-125 transition-transform" />
-                </LiquidButton>
+                </span>
               </Link>
             </div>
           </div>

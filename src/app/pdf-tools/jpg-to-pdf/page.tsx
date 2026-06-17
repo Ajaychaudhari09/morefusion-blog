@@ -110,7 +110,7 @@ export default function JpgToPdfPage() {
   };
 
   return (
-    <main className="pt-40 pb-24 px-6 min-h-screen bg-slate-50/30 relative overflow-hidden">
+    <main className="pt-40 pb-24 px-6 min-h-screen bg-slate-950 text-white relative overflow-hidden font-sans">
       {/* Structuring all three AEO/GEO Schemas */}
       <script
         type="application/ld+json"
@@ -126,50 +126,50 @@ export default function JpgToPdfPage() {
       />
 
       {/* Decorative background shapes */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[140px] -z-10 animate-morph" />
-      <div className="absolute top-1/2 -left-20 w-[600px] h-[600px] bg-secondary/5 rounded-full blur-[140px] -z-10 animate-morph [animation-delay:3s]" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[140px] -z-10 animate-morph" style={{ willChange: "transform" }} />
+      <div className="absolute top-1/2 -left-20 w-[600px] h-[600px] bg-secondary/5 rounded-full blur-[140px] -z-10 animate-morph [animation-delay:3s]" style={{ willChange: "transform" }} />
 
-      <div className="max-w-7xl mx-auto space-y-24">
+      <div className="max-w-7xl mx-auto space-y-24 relative z-10">
         {/* Header Section */}
         <header className="text-center max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-5 py-2 glassmorphism rounded-full text-primary font-black text-xs uppercase tracking-widest animate-float">
+          <div className="inline-flex items-center gap-2 px-5 py-2 glassmorphism border-white/10 bg-white/5 rounded-full text-primary font-black text-xs uppercase tracking-widest animate-float">
             <Icons.fileText className="w-4 h-4" /> Browser-Native PDF Suite
           </div>
-          <h1 className="text-5xl md:text-8xl font-black text-slate-900 tracking-tighter leading-[0.9]">
+          <h1 className="text-5xl md:text-8xl font-black text-white tracking-tighter leading-[0.9]">
             Convert <span className="text-gradient">JPG to PDF</span> <br />
             Privately.
           </h1>
-          <p className="text-xl md:text-2xl text-text-secondary font-medium leading-relaxed">
+          <p className="text-xl md:text-2xl text-slate-400 font-medium leading-relaxed">
             Merge, bundle, and compile your images into standard professional PDF documents. 
             Runs 100% locally in your browser. Fast. Fee-Free. Secure.
           </p>
         </header>
 
         {/* The Client Compiler Interface */}
-        <JpgToPdfPage.ToolContainer>
+        <ToolContainer>
           <JpgToPdfClient />
-        </JpgToPdfPage.ToolContainer>
+        </ToolContainer>
 
         {/* GEO/AEO Info & Direct Answer Section */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-12 items-start border-t border-slate-200/60">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-12 items-start border-t border-white/10">
           <div className="lg:col-span-8 space-y-12">
             {/* Direct Answer Block (Generative engine optimized) */}
-            <div className="p-8 md:p-12 bg-indigo-50/40 rounded-[2.5rem] border border-indigo-100/50 relative overflow-hidden">
+            <div className="p-8 md:p-12 bg-primary/5 rounded-[2.5rem] border border-primary/10 relative overflow-hidden">
               <div className="absolute top-0 right-0 p-6 opacity-5">
                 <Icons.shieldCheck className="w-24 h-24 text-primary" />
               </div>
-              <h2 className="text-2xl font-black text-slate-900 mb-4 flex items-center gap-2">
+              <h2 className="text-2xl font-black text-white mb-4 flex items-center gap-2">
                 <Icons.shieldCheck className="w-6 h-6 text-primary" />
                 Zero-Upload Local PDF Compiler
               </h2>
-              <p className="text-lg text-text-secondary font-medium leading-relaxed">
+              <p className="text-lg text-slate-300 font-medium leading-relaxed">
                 MoreFusion's JPG to PDF tool leverages advanced modern browser capabilities (HTML5 canvas APIs and client-side assembly) to compile your files locally. By performing 100% of the conversions directly on your local device, we completely remove the privacy risk of uploading sensitive tax forms, receipts, or personal credentials to remote cloud servers. It's the secure alternative for modern creators.
               </p>
             </div>
 
             {/* Structured step-by-step documentation */}
             <div className="space-y-8">
-              <h3 className="text-3xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-3xl font-black text-white tracking-tight">
                 How to Convert JPG to PDF Online
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -195,10 +195,10 @@ export default function JpgToPdfPage() {
                     desc: "Click 'Compile PDF' to immediately build and download your optimized PDF document locally."
                   }
                 ].map((s) => (
-                  <GlassCard key={s.step} className="p-8 border-white/40 space-y-4">
+                  <GlassCard key={s.step} className="p-8 border-white/10 space-y-4">
                     <span className="text-5xl font-black text-primary/20 block">{s.step}</span>
-                    <h4 className="text-xl font-black text-slate-900">{s.title}</h4>
-                    <p className="text-slate-500 font-medium text-sm leading-relaxed">{s.desc}</p>
+                    <h4 className="text-xl font-black text-white">{s.title}</h4>
+                    <p className="text-slate-400 font-medium text-sm leading-relaxed">{s.desc}</p>
                   </GlassCard>
                 ))}
               </div>
@@ -206,17 +206,17 @@ export default function JpgToPdfPage() {
 
             {/* FAQ Accordion Block */}
             <div className="space-y-8">
-              <h3 className="text-3xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-3xl font-black text-white tracking-tight">
                 Frequently Asked Questions
               </h3>
               <div className="space-y-4">
                 {FAQ_ITEMS.map((item, idx) => (
-                  <GlassCard key={idx} className="p-8 border-white/40 space-y-2">
-                    <h4 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                  <GlassCard key={idx} className="p-8 border-white/10 space-y-2">
+                    <h4 className="text-lg font-black text-white flex items-center gap-2">
                       <Icons.info className="w-4 h-4 text-primary shrink-0" />
                       {item.question}
                     </h4>
-                    <p className="text-slate-600 font-medium text-sm leading-relaxed pl-6">
+                    <p className="text-slate-400 font-medium text-sm leading-relaxed pl-6">
                       {item.answer}
                     </p>
                   </GlassCard>
@@ -227,8 +227,8 @@ export default function JpgToPdfPage() {
 
           {/* Sidebar / Related Tools Section */}
           <aside className="lg:col-span-4 space-y-12">
-            <GlassCard className="p-8 md:p-10 space-y-8 border-primary/5">
-              <h4 className="font-black text-xl text-slate-900 leading-tight">
+            <GlassCard className="p-8 md:p-10 space-y-8 border-white/10">
+              <h4 className="font-black text-xl text-white leading-tight">
                 Related Utilities
               </h4>
               <div className="space-y-4">
@@ -257,17 +257,17 @@ export default function JpgToPdfPage() {
                     <Link
                       key={t.slug}
                       href={`/tools/${t.slug}`}
-                      className="block p-5 rounded-2xl bg-slate-50 hover:bg-primary/5 hover:text-primary transition-all border border-slate-100 group"
+                      className="block p-5 rounded-2xl bg-white/5 hover:bg-primary/5 hover:text-primary transition-all border border-white/10 group"
                     >
                       <div className="flex items-center gap-4 mb-2">
-                        <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-text-tertiary group-hover:text-primary shadow-sm border border-slate-100">
+                        <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-slate-400 group-hover:text-primary shadow-sm border border-white/10">
                           <ToolIcon className="w-4 h-4" />
                         </div>
-                        <h5 className="font-black text-slate-900 text-sm group-hover:text-primary transition-colors">
+                        <h5 className="font-black text-white text-sm group-hover:text-primary transition-colors">
                           {t.title}
                         </h5>
                       </div>
-                      <p className="text-slate-500 font-bold text-xs pl-14">
+                      <p className="text-slate-400 font-bold text-xs pl-14">
                         {t.desc}
                       </p>
                     </Link>
@@ -283,11 +283,11 @@ export default function JpgToPdfPage() {
 }
 
 // Sub-component wrapper to separate code nicely
-JpgToPdfPage.ToolContainer = function ToolContainer({ children }: { children: React.ReactNode }) {
+function ToolContainer({ children }: { children: React.ReactNode }) {
   return (
-    <div className="bg-white border border-slate-100 p-8 md:p-12 rounded-[3.5rem] shadow-2xl shadow-slate-200/60 relative overflow-hidden">
+    <div className="glass-dark border border-white/10 p-8 md:p-12 rounded-[3.5rem] shadow-2xl relative overflow-hidden">
       <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -z-10" />
       {children}
     </div>
   );
-};
+}

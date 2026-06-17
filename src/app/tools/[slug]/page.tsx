@@ -6,18 +6,21 @@ import ToolRenderer from "@/components/tools/ToolRenderer";
 import { getAllPosts } from "@/lib/blog";
 
 interface ToolPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
+  if (process.env.NODE_ENV === "development") {
+    return [];
+  }
   return TOOLS_REGISTRY.map((tool) => ({
     slug: tool.slug,
   }));
 }
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -97,7 +100,36 @@ export default async function ToolPage({ params }: ToolPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ToolLayout tool={tool as any} relatedPosts={relatedPosts}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://morefusion.in"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Tools",
+                "item": "https://morefusion.in/tools"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": tool.title,
+                "item": `https://morefusion.in/tools/${slug}`
+              }
+            ]
+          })
+        }}
+      />
+      <ToolLayout tool={tool} relatedPosts={relatedPosts}>
         <ToolRenderer slug={slug} />
       </ToolLayout>
     </>

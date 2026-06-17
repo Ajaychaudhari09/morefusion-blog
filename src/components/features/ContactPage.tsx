@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 export default function ContactPage() {
     const [submitted, setSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [error, setError] = useState<string | null>(null);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -20,10 +21,10 @@ export default function ContactPage() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setError(null);
         
         // Spam protection
         if (formData.honeypot) {
-            console.warn("Spam detected");
             setSubmitted(true);
             return;
         }
@@ -45,10 +46,13 @@ export default function ContactPage() {
             if (res.ok) {
                 setSubmitted(true);
                 setFormData({ name: "", email: "", subject: "", message: "", honeypot: "" });
-                setTimeout(() => setSubmitted(false), 5000);
+                setTimeout(() => setSubmitted(false), 6000);
+            } else {
+                const data = await res.json().catch(() => ({}));
+                setError(data.error || 'Failed to send your message. Please try again or email us directly.');
             }
-        } catch (error) {
-            console.error('Failed to send message:', error);
+        } catch {
+            setError('Connection error. Please check your internet connection and try again, or email us at newsletter@morefusion.in');
         } finally {
             setIsSubmitting(false);
         }
@@ -92,34 +96,19 @@ export default function ContactPage() {
                                 </div>
                             </div>
                         </GlassCard>
-
-                        <GlassCard className="p-8 group hover:border-secondary/30 transition-colors">
+                        <GlassCard className="p-8 space-y-6">
                             <div className="flex items-center gap-6">
-                                <div className="w-14 h-14 glass rounded-2xl flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
-                                    <Icons.github className="w-6 h-6" />
+                                <div className="w-14 h-14 glass rounded-2xl flex items-center justify-center text-secondary">
+                                    <Icons.clock className="w-6 h-6 text-primary" />
                                 </div>
                                 <div>
-                                    <h3 className="text-sm font-black uppercase tracking-widest text-text-tertiary mb-1">Open Source</h3>
-                                    <p className="text-lg font-bold text-slate-900">github.com/morefusion</p>
+                                    <h3 className="text-sm font-black uppercase tracking-widest text-text-tertiary mb-1">Response Time</h3>
+                                    <p className="text-lg font-bold text-slate-900">24-48 Hours</p>
                                 </div>
-                            </div>
-                        </GlassCard>
-
-                        <GlassCard className="p-10 space-y-8">
-                            <h3 className="text-2xl font-black tracking-tighter">Connect with us</h3>
-                            <div className="flex gap-4">
-                                {[Icons.twitter, Icons.github, Icons.linkedin].map((Icon, i) => (
-                                    <button 
-                                        key={i}
-                                        className="w-14 h-14 glass rounded-2xl flex items-center justify-center text-slate-600 hover:text-primary hover:scale-110 transition-all shadow-sm"
-                                    >
-                                        <Icon className="w-6 h-6" />
-                                    </button>
-                                ))}
                             </div>
                             <div className="pt-6 border-t border-slate-100">
                                 <p className="text-sm text-text-secondary font-medium leading-relaxed">
-                                    Expect a response within 24-48 hours. Our team is globally distributed but always connected.
+                                    Our support team is active Monday through Friday. All inquiries, tool requests, and bug reports will be processed by our engineering queue in the order received.
                                 </p>
                             </div>
                         </GlassCard>
@@ -203,6 +192,13 @@ export default function ContactPage() {
                                     />
                                 </div>
 
+                                {/* Error state banner */}
+                                {error && (
+                                    <div role="alert" className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-700 text-sm font-medium flex items-start gap-3">
+                                        <Icons.alertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                                        <span>{error}</span>
+                                    </div>
+                                )}
                                 <LiquidButton type="submit" disabled={isSubmitting} className="w-full h-16 rounded-2xl text-lg tracking-tight">
                                     {isSubmitting ? (
                                         'TRANSMITTING...'

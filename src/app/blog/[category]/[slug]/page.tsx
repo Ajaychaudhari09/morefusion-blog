@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Icons } from "@/lib/icons";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -12,7 +13,7 @@ import { mdxComponents } from "@/components/blog/MdxComponents";
 import { SocialShare } from "@/components/blog/SocialShare";
 import { RelatedTools } from "@/components/blog/RelatedTools";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 function formatDate(date: string) {
   const dateObj = new Date(date);
@@ -27,6 +28,9 @@ function formatDate(date: string) {
 
 // Generate static params for all existing blog posts from content/blog
 export async function generateStaticParams() {
+  if (process.env.NODE_ENV === "development") {
+    return [];
+  }
   const posts = getAllPosts();
   return posts.map((post) => {
     const segments = post.slug.split("/");
@@ -80,6 +84,11 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
 
   const { getPostBySlug } = await import("@/lib/blog");
   const post = getPostBySlug(fullSlug);
+
+  const popularTools = TOOLS_REGISTRY.slice(0, 3);
+  const trendingArticles = getAllPosts()
+    .filter(p => p.slug !== fullSlug)
+    .slice(0, 3);
 
   if (!post) {
     return (
@@ -145,6 +154,46 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {/* JSON-LD BreadcrumbList Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://morefusion.in"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://morefusion.in/blog"
+              },
+              ...(categorySlug ? [{
+                "@type": "ListItem",
+                "position": 3,
+                "name": categoryDisplay,
+                "item": `https://morefusion.in/blog/${categorySlug}`
+              }, {
+                "@type": "ListItem",
+                "position": 4,
+                "name": post.title,
+                "item": `https://morefusion.in/blog/${category}/${postSlug}`
+              }] : [{
+                "@type": "ListItem",
+                "position": 3,
+                "name": post.title,
+                "item": `https://morefusion.in/blog/${category}/${postSlug}`
+              }])
+            ]
+          })
+        }}
+      />
       {/* Reading Progress Bar (Client Component) */}
       <ReadingProgress />
 
@@ -183,11 +232,11 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
             </div>
           </div>
 
-          <h1 className="text-5xl md:text-8xl font-black mb-10 tracking-tight leading-[0.95] text-slate-900 drop-shadow-sm">
+          <h1 className="text-4xl md:text-7xl lg:text-8xl font-black mb-10 tracking-tight leading-[0.95] text-slate-900 drop-shadow-sm">
             {post.title}
           </h1>
 
-          <p className="text-2xl md:text-3xl text-text-secondary leading-relaxed max-w-4xl mb-12 font-medium">
+          <p className="text-lg md:text-2xl lg:text-3xl text-text-secondary leading-relaxed max-w-4xl mb-12 font-medium">
             {post.excerpt}
           </p>
 
@@ -206,7 +255,7 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
           </div>
 
           {/* Quick Summary / Key Points (Healthline Style) */}
-          <div className="mt-12 p-8 bg-blue-50/30 rounded-[2.5rem] border border-blue-100/50 relative overflow-hidden">
+          <div className="mt-12 p-6 md:p-8 bg-blue-50/30 rounded-[2.5rem] border border-blue-100/50 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-4 opacity-10">
               <Icons.zap className="w-16 h-16 text-primary" />
             </div>
@@ -267,7 +316,14 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
           <div className="flex-1 max-w-4xl">
             {post.image && (
               <div className="aspect-[21/10] w-full rounded-[3rem] mb-16 overflow-hidden shadow-2xl shadow-slate-300 relative group">
-                <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                 <div className="absolute bottom-6 left-6 px-6 py-3 bg-white/90 backdrop-blur-md rounded-2xl text-xs font-black uppercase tracking-widest text-slate-900 border border-white/20">
                   Featured Content
@@ -275,7 +331,7 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
               </div>
             )}
 
-            <div className="prose prose-2xl prose-slate max-w-none dark:prose-invert">
+            <div className="prose prose-base md:prose-lg lg:prose-xl prose-slate max-w-none dark:prose-invert">
               <MDXRemote source={post.content} components={mdxComponents} />
             </div>
 
@@ -287,7 +343,7 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
             />
 
             {/* Author/Expert Section */}
-            <div className="mt-24 p-12 bg-white rounded-[3.5rem] border border-slate-100 shadow-2xl shadow-slate-200/60 relative overflow-hidden">
+            <div className="mt-24 p-6 md:p-12 bg-white rounded-[3.5rem] border border-slate-100 shadow-2xl shadow-slate-200/60 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
               <div className="relative z-10 flex flex-col md:flex-row gap-10 items-center md:items-start text-center md:text-left">
                 <div className="w-32 h-32 rounded-[2rem] bg-gradient-to-br from-primary via-secondary to-primary bg-[length:200%_200%] animate-gradient shrink-0 flex items-center justify-center text-4xl text-white font-black shadow-2xl shadow-primary/30">
@@ -299,11 +355,13 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
                     Our team of technical analysts and domain experts rigorously researches emerging technologies and cultural shifts in India. We prioritize accuracy, depth, and actionable insights to help our readers navigate the complexities of the digital age.
                   </p>
                   <div className="flex gap-4 justify-center md:justify-start">
-                    {[Icons.twitter, Icons.github, Icons.mail].map((Icon, i) => (
-                      <button key={i} className="w-14 h-14 rounded-2xl neumorphism flex items-center justify-center hover:text-primary transition-all group">
-                        <Icon className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                      </button>
-                    ))}
+                    <a
+                      href="mailto:newsletter@morefusion.in"
+                      aria-label="Email MoreFusion Editorial"
+                      className="w-14 h-14 rounded-2xl neumorphism flex items-center justify-center hover:text-primary transition-all group"
+                    >
+                      <Icons.mail className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                    </a>
                   </div>
                 </div>
               </div>
@@ -328,6 +386,55 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
                   Get Started
                   <Icons.arrowRight className="w-5 h-5" />
                 </Link>
+              </div>
+
+              {/* Popular Tools Widget */}
+              <div className="p-10 bg-white rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-200/50 space-y-6">
+                <h4 className="font-black text-xl text-slate-900 flex items-center gap-2">
+                  <Icons.zap className="w-5 h-5 text-primary animate-pulse" /> Popular Tools
+                </h4>
+                <div className="flex flex-col gap-4">
+                  {popularTools.map((t) => {
+                    const ToolIcon = Icons[t.icon as keyof typeof Icons] || Icons.sparkles;
+                    return (
+                      <Link 
+                        key={t.slug} 
+                        href={`/tools/${t.slug}`} 
+                        className="flex items-center gap-4 group/item hover:bg-slate-50 p-2 rounded-xl transition-all"
+                      >
+                        <div className="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center text-primary group-hover/item:bg-primary group-hover/item:text-white transition-colors shrink-0">
+                          <ToolIcon className="w-5 h-5" />
+                        </div>
+                        <span className="font-bold text-sm text-text-secondary group-hover/item:text-primary transition-colors">
+                          {t.title}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Trending Articles Widget */}
+              <div className="p-10 bg-white rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-200/50 space-y-6">
+                <h4 className="font-black text-xl text-slate-900 flex items-center gap-2">
+                  <Icons.trendingUp className="w-5 h-5 text-secondary" /> Trending Articles
+                </h4>
+                <div className="flex flex-col gap-4">
+                  {trendingArticles.map((trendingPost) => (
+                    <Link 
+                      key={trendingPost.slug} 
+                      href={`/blog/${trendingPost.slug}`} 
+                      className="group/article block border-b border-slate-100 last:border-0 pb-3 last:pb-0"
+                    >
+                      <span className="text-[10px] font-black uppercase text-primary tracking-widest block mb-1">
+                        {trendingPost.category}
+                      </span>
+                      <span className="font-bold text-sm text-slate-900 group-hover/article:text-primary transition-colors line-clamp-2 leading-snug">
+                        {trendingPost.title}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               </div>
 
               <div className="space-y-6">

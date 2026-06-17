@@ -64,6 +64,7 @@ export default function NewsletterForm({ variant = "default", className }: Newsl
             type="email"
             placeholder="Enter your email"
             className="w-full px-5 py-4 rounded-2xl bg-white/10 border border-white/10 focus:bg-white/20 focus:border-primary/50 focus:outline-none focus:ring-4 focus:ring-primary/20 transition-all text-sm pr-28 text-white placeholder:text-white/40"
+            aria-label="Email address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required

@@ -5,6 +5,8 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "sonner";
+import AdSenseScript from "@/components/shared/AdSenseScript";
+import { Suspense } from "react";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -14,13 +16,26 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://morefusion.in'),
+  metadataBase: new URL("https://morefusion.in"),
   title: {
     default: "MoreFusion | Advanced AI & Tech Blog",
-    template: "%s | MoreFusion"
+    template: "%s | MoreFusion",
   },
-  description: "Explore the latest in AI tools, automated workflows, productivity hacks, and modern coding practices. A high-performance blog-first experience.",
-  keywords: ["AI tools", "Workflows", "Productivity", "Automation", "Coding", "Technology blogs", "Next.js", "Modern UI", "Web Dev", "Fitness Tech", "Pop Culture"],
+  description:
+    "Explore the latest in AI tools, automated workflows, productivity hacks, and modern coding practices. A high-performance blog-first experience.",
+  keywords: [
+    "AI tools",
+    "Workflows",
+    "Productivity",
+    "Automation",
+    "Coding",
+    "Technology blogs",
+    "Next.js",
+    "Modern UI",
+    "Web Dev",
+    "Fitness Tech",
+    "Pop Culture",
+  ],
   authors: [{ name: "MoreFusion Team" }],
   robots: {
     index: true,
@@ -29,13 +44,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: "/favicon.ico" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png' },
-    ],
+    apple: [{ url: "/apple-touch-icon.png" }],
   },
   openGraph: {
     title: "MoreFusion | Advanced AI & Tech Blog",
@@ -46,18 +59,38 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo.png",
+        url: "https://morefusion.in/logo.png",
         width: 800,
         height: 600,
-      }
-    ]
+        alt: "MoreFusion - Advanced AI & Tech Blog",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "MoreFusion | Advanced AI & Tech Blog",
     description: "Discover futuristic insights on AI tools, workflows, and modern technology.",
-    images: ["/logo.png"],
-  }
+    images: ["https://morefusion.in/logo.png"],
+  },
+  alternates: {
+    canonical: "https://morefusion.in",
+    languages: {
+      en: "https://morefusion.in",
+      "x-default": "https://morefusion.in",
+    },
+  },
+  other: {
+    "google-adsense-account": "ca-pub-2175549685919871",
+    // GEO meta tags — helps search engines understand global reach
+    "geo.region": "IN",
+    "geo.country": "India",
+    distribution: "global",
+    coverage: "Worldwide",
+    rating: "general",
+    "revisit-after": "3 days",
+    language: "English",
+    target: "all",
+  },
 };
 
 export default function RootLayout({
@@ -66,59 +99,95 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`font-sans ${outfit.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`font-sans ${outfit.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <head>
+        {/* hreflang for international SEO */}
+        <link rel="alternate" href="https://morefusion.in" hrefLang="en" />
+        <link rel="alternate" href="https://morefusion.in" hrefLang="x-default" />
+        {/* DNS prefetch for performance */}
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link rel="dns-prefetch" href="https://adservice.google.com" />
+        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+        {/* Preconnect for critical third parties */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://images.unsplash.com" />
-        <link rel="preconnect" href="https://plus.unsplash.com" />
-        <link rel="preconnect" href="https://images.pexels.com" />
-        {/* JSON-LD Structured Data */}
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://plus.unsplash.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://images.pexels.com" crossOrigin="anonymous" />
+      </head>
+      <body
+        className={`${outfit.className} bg-background-primary text-text-primary antialiased selection:bg-primary/20 selection:text-primary`}
+        suppressHydrationWarning
+      >
+        {/* JSON-LD Structured Data — WebSite + Organization */}
         <script
           type="application/ld+json"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "name": "MoreFusion",
-              "url": "https://morefusion.in",
-              "description": "Explore the latest in AI tools, automated workflows, productivity hacks, and modern coding practices.",
-              "potentialAction": {
+              name: "MoreFusion",
+              url: "https://morefusion.in",
+              inLanguage: "en-US",
+              description:
+                "Explore the latest in AI tools, automated workflows, productivity hacks, and modern coding practices.",
+              potentialAction: {
                 "@type": "SearchAction",
-                "target": {
+                target: {
                   "@type": "EntryPoint",
-                  "urlTemplate": "https://morefusion.in/search?q={search_term_string}"
+                  urlTemplate:
+                    "https://morefusion.in/search?q={search_term_string}",
                 },
-                "query-input": "required name=search_term_string"
+                "query-input": "required name=search_term_string",
               },
-              "publisher": {
+              publisher: {
                 "@type": "Organization",
-                "name": "MoreFusion",
-                "url": "https://morefusion.in",
-                "logo": {
+                name: "MoreFusion",
+                url: "https://morefusion.in",
+                logo: {
                   "@type": "ImageObject",
-                  "url": "https://morefusion.in/logo.png"
-                }
-              }
-            })
+                  url: "https://morefusion.in/logo.png",
+                  width: 800,
+                  height: 600,
+                },
+                sameAs: ["https://morefusion.in/about"],
+              },
+            }),
           }}
         />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=G-Q0VJWXHFLM`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-Q0VJWXHFLM');
-          `}
-        </Script>
-      </head>
-      <body className={`${outfit.className} bg-background-primary text-text-primary antialiased selection:bg-primary/20 selection:text-primary`} suppressHydrationWarning>
+        <AdSenseScript />
+        {process.env.NODE_ENV !== "development" && (
+          <>
+            <Script
+              src="https://www.googletagmanager.com/gtag/js?id=G-Q0VJWXHFLM"
+              strategy="lazyOnload"
+            />
+            <Script id="google-analytics" strategy="lazyOnload">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-Q0VJWXHFLM', { page_path: window.location.pathname });
+              `}
+            </Script>
+          </>
+        )}
+        {/* Skip link for keyboard accessibility */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:font-bold"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main>
-          {children}
+        <main id="main-content">
+          <Suspense>{children}</Suspense>
         </main>
         <Footer />
         <Toaster position="top-right" richColors />

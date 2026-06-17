@@ -2,6 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 import { GlassCard } from "@/components/ui/MorphicComponents";
 import { Icons } from "@/lib/icons";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | MoreFusion",
@@ -36,9 +37,9 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-6">
-            <h2 className="text-3xl font-black text-slate-900">2. No Tracking & No Cookies</h2>
+            <h2 className="text-3xl font-black text-slate-900">2. Cookies & Analytics</h2>
             <p className="text-slate-600 leading-relaxed text-lg font-medium">
-              We do not use intrusive tracking cookies, third-party analytics (like Google Analytics), or any tools that identify you personally. Your visit to MoreFusion is anonymous by default.
+              We use standard cookies and performance monitoring tools (such as Google Analytics) to understand how visitors interact with our website. This data helps us improve site performance and user experience. All analytics data is aggregated and processed anonymously.
             </p>
           </section>
 
@@ -50,15 +51,28 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-6 border-t border-slate-100 pt-12">
-            <h2 className="text-3xl font-black text-slate-900">4. AdSense & Third Parties</h2>
-            <p className="text-slate-600 leading-relaxed text-lg font-medium">
-              To keep our tools free, we may display Google AdSense advertisements. Google may use cookies to serve ads based on your prior visits to this or other websites. You can opt-out of personalized advertising by visiting Google Ad Settings.
-            </p>
+            <h2 className="text-3xl font-black text-slate-900">4. Google AdSense & Advertising Policy</h2>
+            <div className="text-slate-600 leading-relaxed text-lg font-medium space-y-4">
+              <p>
+                To keep our tools free, we use Google AdSense to serve advertisements on our platform. Google, as a third-party vendor, uses cookies to serve ads on our site.
+              </p>
+              <p>
+                Google's use of advertising cookies enables it and its partners to serve ads to our users based on their visits to our site and/or other sites on the Internet.
+              </p>
+              <p>
+                Users may opt out of personalized advertising by visiting <a href="https://settings.google.com/ads" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-bold">Google Ads Settings</a>. Alternatively, users can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-bold">www.aboutads.info</a>.
+              </p>
+            </div>
           </section>
         </GlassCard>
 
-        <footer className="text-center text-text-tertiary font-bold text-sm">
-          Last Updated: May 2026 • MoreFusion Digital Solutions
+        <footer className="text-center text-text-tertiary font-bold text-sm space-y-4">
+          <p>Last Updated: June 2026 · MoreFusion Digital Solutions</p>
+          <div className="flex flex-wrap justify-center gap-6 pt-2">
+            <Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link>
+            <Link href="/disclaimer" className="hover:text-primary transition-colors">Disclaimer</Link>
+            <Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link>
+          </div>
         </footer>
       </div>
     </main>

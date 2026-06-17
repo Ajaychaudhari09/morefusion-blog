@@ -36,7 +36,7 @@ export default function ToolsPage() {
             <span>Power Up Your Workflow</span>
           </div>
           
-          <h1 className="text-5xl md:text-8xl font-black mb-8 tracking-tighter leading-[0.9] text-slate-950">
+          <h1 className="text-4xl sm:text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-[0.9] text-slate-950">
             Smart <span className="text-gradient">Tools</span> for <br />
             Modern Creators.
           </h1>

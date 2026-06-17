@@ -19,7 +19,7 @@ export default function Hero() {
               Empowering 100k+ Digital Creators
             </div>
 
-            <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-slate-950 animate-fade-in">
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-slate-950 animate-fade-in">
               MoreFusion <br />
               <span className="text-vibrant">Advanced AI</span> <br />
               & Tech Blog.
@@ -30,10 +30,15 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6">
-              <Link href="/tools">
-                <LiquidButton className="min-w-[240px] h-16 text-lg rounded-2xl">
+              <Link
+                href="/tools"
+                className="relative group min-w-[240px] h-16 text-lg rounded-2xl flex items-center justify-center font-black text-white overflow-hidden transition-all duration-300 active:scale-95 shadow-md"
+              >
+                <div className="absolute inset-0 bg-linear-to-br from-primary via-primary/80 to-accent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-20 transition-opacity" />
+                <span className="relative z-10 flex items-center justify-center gap-2 drop-shadow-md">
                   Launch Platform <Icons.zap className="w-5 h-5" />
-                </LiquidButton>
+                </span>
               </Link>
               <Link href="/blog" className="px-8 py-4 font-black text-slate-900 border-2 border-slate-900 rounded-2xl hover:bg-slate-900 hover:text-white transition-all active:scale-95">
                 Read Insights

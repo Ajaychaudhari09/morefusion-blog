@@ -31,11 +31,11 @@ export const mdxComponents = {
     </li>
   ),
   blockquote: (props: any) => (
-    <div className="my-12 p-10 bg-slate-50 rounded-[2.5rem] border-2 border-slate-100 relative overflow-hidden group">
-      <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-        <Icons.quote className="w-24 h-24" />
+    <div className="my-8 md:my-12 p-6 md:p-10 bg-slate-50 rounded-[2.5rem] border-2 border-slate-100 relative overflow-hidden group">
+      <div className="absolute top-0 right-0 p-6 md:p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+        <Icons.quote className="w-16 h-16 md:w-24 md:h-24" />
       </div>
-      <blockquote {...props} className="relative z-10 text-xl md:text-2xl font-bold italic text-slate-800 leading-relaxed" />
+      <blockquote {...props} className="relative z-10 text-lg md:text-2xl font-bold italic text-slate-800 leading-relaxed" />
     </div>
   ),
   // Override img to sanitize absolute/local file paths which crash next/image
@@ -61,35 +61,35 @@ export const mdxComponents = {
   },
   // Custom Callouts
   Note: ({ children }: { children: React.ReactNode }) => (
-    <div className="my-10 p-8 bg-blue-50/50 rounded-3xl border border-blue-100 flex gap-6 items-start shadow-sm shadow-blue-100/50">
-      <div className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 shrink-0">
-        <Icons.info className="w-6 h-6" />
+    <div className="my-6 md:my-10 p-5 md:p-8 bg-blue-50/50 rounded-3xl border border-blue-100 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start shadow-sm shadow-blue-100/50">
+      <div className="w-10 h-10 md:w-12 md:h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 shrink-0">
+        <Icons.info className="w-5 h-5 md:w-6 md:h-6" />
       </div>
       <div>
-        <p className="text-sm font-black text-blue-900 uppercase tracking-widest mb-1">Note</p>
-        <div className="text-blue-800 font-medium leading-relaxed">{children}</div>
+        <p className="text-xs font-black text-blue-900 uppercase tracking-widest mb-1">Note</p>
+        <div className="text-blue-800 text-sm md:text-base font-medium leading-relaxed">{children}</div>
       </div>
     </div>
   ),
   ProTip: ({ children }: { children: React.ReactNode }) => (
-    <div className="my-10 p-8 bg-amber-50/50 rounded-3xl border border-amber-100 flex gap-6 items-start shadow-sm shadow-amber-100/50">
-      <div className="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-600 shrink-0">
-        <Icons.zap className="w-6 h-6" />
+    <div className="my-6 md:my-10 p-5 md:p-8 bg-amber-50/50 rounded-3xl border border-amber-100 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start shadow-sm shadow-amber-100/50">
+      <div className="w-10 h-10 md:w-12 md:h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-600 shrink-0">
+        <Icons.zap className="w-5 h-5 md:w-6 md:h-6" />
       </div>
       <div>
-        <p className="text-sm font-black text-amber-900 uppercase tracking-widest mb-1">Pro Tip</p>
-        <div className="text-amber-800 font-medium leading-relaxed">{children}</div>
+        <p className="text-xs font-black text-amber-900 uppercase tracking-widest mb-1">Pro Tip</p>
+        <div className="text-amber-800 text-sm md:text-base font-medium leading-relaxed">{children}</div>
       </div>
     </div>
   ),
   KeyTakeaway: ({ children }: { children: React.ReactNode }) => (
-    <div className="my-10 p-8 bg-green-50/50 rounded-3xl border border-green-100 flex gap-6 items-start shadow-sm shadow-green-100/50">
-      <div className="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 shrink-0">
-        <Icons.checkCircle className="w-6 h-6" />
+    <div className="my-6 md:my-10 p-5 md:p-8 bg-green-50/50 rounded-3xl border border-green-100 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start shadow-sm shadow-green-100/50">
+      <div className="w-10 h-10 md:w-12 md:h-12 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 shrink-0">
+        <Icons.checkCircle className="w-5 h-5 md:w-6 md:h-6" />
       </div>
       <div>
-        <p className="text-sm font-black text-green-900 uppercase tracking-widest mb-1">Key Takeaway</p>
-        <div className="text-green-800 font-medium leading-relaxed">{children}</div>
+        <p className="text-xs font-black text-green-900 uppercase tracking-widest mb-1">Key Takeaway</p>
+        <div className="text-green-800 text-sm md:text-base font-medium leading-relaxed">{children}</div>
       </div>
     </div>
   ),
