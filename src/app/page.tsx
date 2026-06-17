@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Icons } from "@/lib/icons";
 import Hero from "@/components/landing/Hero";
 import { getAllPosts } from "@/lib/blog";
-import { GlassCard, LiquidButton } from "@/components/ui/MorphicComponents";
+import { GlassCard } from "@/components/ui/MorphicComponents";
 import BlogCard from "@/components/blog/BlogCard";
 import { TOOLS_REGISTRY } from "@/lib/tools";
 import NewsletterForm from "@/components/features/NewsletterForm";
@@ -190,10 +190,12 @@ export default function Home() {
 
               <div className="not-prose mt-16 p-8 md:p-12 rounded-[2.5rem] bg-slate-50/80 border border-slate-100 shadow-xs flex flex-col md:flex-row gap-10 items-center">
                 <div className="relative w-40 h-40 md:w-48 md:h-48 shrink-0 rounded-[2rem] overflow-hidden border-4 border-white shadow-lg">
-                  <img
+                  <Image
                     src="/assets/founder.jpg"
                     alt="Ajay Chaudhari - Founder of MoreFusion"
-                    className="w-full h-full object-cover"
+                    fill
+                    sizes="(max-width: 768px) 160px, 192px"
+                    className="object-cover"
                   />
                 </div>
                 <div className="space-y-4">

@@ -45,7 +45,7 @@ export default function TableOfContents() {
   return (
     <div className="space-y-4">
       <h4 className="text-sm font-black uppercase tracking-widest text-text-tertiary">Table of Contents</h4>
-      <nav className="flex flex-col gap-2">
+      <nav aria-label="Table of contents" className="flex flex-col gap-2">
         {toc.map((item) => (
           <a
             key={item.id}

@@ -4,7 +4,7 @@ import { Icons } from "@/lib/icons";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
-import { getAllPosts, toSlug, getPostBySlug, getPostsByCategorySlug } from "@/lib/blog";
+import { getAllPosts, toSlug, getPostsByCategorySlug } from "@/lib/blog";
 import { TOOLS_REGISTRY } from "@/lib/tools";
 import BlogCard from "@/components/blog/BlogCard";
 import TableOfContents from "@/components/blog/TableOfContents";

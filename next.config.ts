@@ -36,18 +36,40 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "sonner"],
   },
   async headers() {
+    const isDev = process.env.NODE_ENV !== "production";
+    const scriptSrc = [
+      "'self'",
+      "'unsafe-inline'",
+      isDev ? "'unsafe-eval'" : "",
+      "https://www.googletagmanager.com",
+      "https://www.google-analytics.com",
+      "https://pagead2.googlesyndication.com",
+      "https://adservice.google.com",
+      "https://adservice.google.co.in",
+      "https://googleads.g.doubleclick.net",
+      "https://tpc.googlesyndication.com",
+      "https://ep1.adtrafficquality.google",
+      "https://ep2.adtrafficquality.google",
+      "https://cdnjs.cloudflare.com",
+      "https://unpkg.com",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
     const cspHeader = `
       default-src 'self';
-      script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://*.adtrafficquality.google;
-      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-      img-src 'self' blob: data: https://www.googletagmanager.com https://www.google-analytics.com https://images.unsplash.com https://plus.unsplash.com https://images.pexels.com https://morefusion.in https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://googleads.g.doubleclick.net https://tpc.googlesyndication.com;
-      font-src 'self' https://fonts.gstatic.com;
-      connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://*.adtrafficquality.google;
-      frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com;
+      script-src ${scriptSrc};
+      style-src 'self' 'unsafe-inline';
+      img-src 'self' blob: data: https://images.unsplash.com https://plus.unsplash.com https://images.pexels.com https://morefusion.in https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com;
+      font-src 'self' data:;
+      connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.google.com https://*.adtrafficquality.google;
+      frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.google.com https://*.doubleclick.net;
+      worker-src 'self' blob: https://cdnjs.cloudflare.com;
       media-src 'self';
       object-src 'none';
       base-uri 'self';
       form-action 'self';
+      frame-ancestors 'self';
       upgrade-insecure-requests;
     `
       .replace(/\s{2,}/g, " ")
@@ -65,8 +87,7 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "origin-when-cross-origin" },
-          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-          { key: "Cross-Origin-Resource-Policy", value: "same-site" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
           { key: "Content-Security-Policy", value: cspHeader },
           {
             key: "Permissions-Policy",

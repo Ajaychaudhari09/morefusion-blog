@@ -22,7 +22,7 @@ export default function Footer() {
                 MoreFusion
               </span>
             </Link>
-            <p className="text-white/50 text-sm leading-relaxed max-w-sm">
+            <p className="text-white/70 text-sm leading-relaxed max-w-sm">
               High-performance, privacy-first browser tools and AI insights for
               developers, creators, and productivity enthusiasts worldwide.
             </p>
@@ -54,7 +54,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-white/60 hover:text-primary transition-colors text-sm font-medium flex items-center gap-2 group"
+                    className="text-white/80 hover:text-primary transition-colors text-sm font-medium flex items-center gap-2 group"
                   >
                     <span className="w-0 h-0.5 bg-primary group-hover:w-3 transition-all" />
                     {item.label}
@@ -80,7 +80,7 @@ export default function Footer() {
                 <li key={item.slug}>
                   <Link
                     href={`/tools/${item.slug}`}
-                    className="text-white/60 hover:text-secondary transition-colors text-sm font-medium flex items-center gap-2 group"
+                    className="text-white/80 hover:text-secondary transition-colors text-sm font-medium flex items-center gap-2 group"
                   >
                     <span className="w-0 h-0.5 bg-secondary group-hover:w-3 transition-all" />
                     {item.name}
@@ -96,7 +96,7 @@ export default function Footer() {
               <h4 className="text-white font-black uppercase tracking-[0.2em] text-[10px] mb-4">
                 Newsletter
               </h4>
-              <p className="text-white/50 text-sm mb-6">
+              <p className="text-white/70 text-sm mb-6">
                 Get the latest AI tools, tutorials, and tech insights delivered
                 weekly — free.
               </p>
@@ -107,7 +107,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-white/30 text-[10px] font-black uppercase tracking-widest">
+          <p className="text-white/60 text-[10px] font-black uppercase tracking-widest">
             © {new Date().getFullYear()} MoreFusion. All rights reserved.
           </p>
           <div className="flex flex-wrap justify-center gap-6">
@@ -119,7 +119,7 @@ export default function Footer() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-white/30 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest"
+                className="text-white/70 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest"
               >
                 {link.label}
               </Link>

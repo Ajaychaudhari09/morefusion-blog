@@ -1,6 +1,10 @@
 {
     "name": "MoreFusion",
     "short_name": "MoreFusion",
+    "description": "AI tools, privacy-first utilities, and technical blogs built for modern creators.",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",
@@ -15,5 +19,21 @@
     ],
     "theme_color": "#ffffff",
     "background_color": "#ffffff",
-    "display": "standalone"
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "categories": ["productivity", "developer tools", "technology"],
+    "shortcuts": [
+        {
+            "name": "Search",
+            "url": "/search"
+        },
+        {
+            "name": "Tools",
+            "url": "/tools"
+        },
+        {
+            "name": "Blog",
+            "url": "/blog"
+        }
+    ]
 }

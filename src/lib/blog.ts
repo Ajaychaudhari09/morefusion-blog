@@ -44,12 +44,16 @@ function optimizeRemoteImageUrl(imageUrl: string): string | undefined {
   try {
     const url = new URL(imageUrl);
 
+    if (url.hostname === "morefusion.in") {
+      return `${url.pathname}${url.search}`;
+    }
+
     // Unsplash: cap origin download size + enable compression/format.
     if (url.hostname === "images.unsplash.com" || url.hostname === "plus.unsplash.com") {
       if (!url.searchParams.has("auto")) url.searchParams.set("auto", "format");
       if (!url.searchParams.has("fit")) url.searchParams.set("fit", "crop");
-      if (!url.searchParams.has("q")) url.searchParams.set("q", "75");
-      if (!url.searchParams.has("w")) url.searchParams.set("w", "1600");
+      if (!url.searchParams.has("q")) url.searchParams.set("q", "70");
+      if (!url.searchParams.has("w")) url.searchParams.set("w", "1200");
       return url.toString();
     }
 
@@ -57,7 +61,7 @@ function optimizeRemoteImageUrl(imageUrl: string): string | undefined {
     if (url.hostname === "images.pexels.com") {
       if (!url.searchParams.has("auto")) url.searchParams.set("auto", "compress");
       if (!url.searchParams.has("cs")) url.searchParams.set("cs", "tinysrgb");
-      if (!url.searchParams.has("w")) url.searchParams.set("w", "1600");
+      if (!url.searchParams.has("w")) url.searchParams.set("w", "1200");
       return url.toString();
     }
 

@@ -44,6 +44,6 @@
   Cache-Control: no-cache, no-store, must-revalidate
 
 # Baseline security headers
-/*
-  X-Content-Type-Options: nosniff
-  X-Frame-Options: DENY
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /

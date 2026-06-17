@@ -55,7 +55,11 @@ export const mdxComponents = {
         {...props}
         src={safeSrc}
         alt={props.alt || ''}
-        className="w-full rounded-2xl my-8 object-cover shadow-lg"
+        width={props.width || 1600}
+        height={props.height || 900}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-auto rounded-2xl my-8 object-cover shadow-lg"
       />
     );
   },

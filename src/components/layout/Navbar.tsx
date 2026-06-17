@@ -34,18 +34,14 @@ const toolCategories = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const pathname = usePathname();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    setIsOpen(false);
+    setIsDropdownOpen(false);
+  }, [pathname]);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -71,10 +67,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled ? "nav-scrolled" : "nav-default"
-      )}
+      className="fixed top-0 left-0 right-0 z-50 nav-scrolled"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between px-6 py-2 rounded-2xl transition-all duration-300">

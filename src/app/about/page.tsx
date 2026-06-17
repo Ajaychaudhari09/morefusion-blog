@@ -69,9 +69,9 @@ export default function AboutPage() {
                   </LiquidButton>
                 </Link>
                 <Link href="/contact">
-                  <button className="h-16 px-10 rounded-2xl text-lg font-black bg-white/10 hover:bg-white/20 transition-all border border-white/10">
+                  <span className="inline-flex h-16 px-10 rounded-2xl text-lg font-black bg-white/10 hover:bg-white/20 transition-all border border-white/10 items-center">
                     Get in Touch
-                  </button>
+                  </span>
                 </Link>
               </div>
             </div>

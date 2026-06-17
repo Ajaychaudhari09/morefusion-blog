@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "sonner";
-import AdSenseScript from "@/components/shared/AdSenseScript";
-import { Suspense } from "react";
+import ServiceWorkerRegistration from "@/components/shared/ServiceWorkerRegistration";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://morefusion.in"),
+  applicationName: "MoreFusion",
   title: {
     default: "MoreFusion | Advanced AI & Tech Blog",
     template: "%s | MoreFusion",
@@ -29,6 +29,15 @@ export const metadata: Metadata = {
     "Pop Culture",
   ],
   authors: [{ name: "MoreFusion Team" }],
+  creator: "MoreFusion Team",
+  publisher: "MoreFusion",
+  category: "technology",
+  manifest: "/site.webmanifest",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   robots: {
     index: true,
     follow: true,
@@ -85,6 +94,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -105,9 +119,9 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://adservice.google.com" />
-        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
         {/* Preconnect for critical third parties */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://plus.unsplash.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://images.pexels.com" crossOrigin="anonymous" />
@@ -153,7 +167,14 @@ export default function RootLayout({
             }),
           }}
         />
-        <AdSenseScript />
+        <ServiceWorkerRegistration />
+        {process.env.NODE_ENV !== "development" && (
+          <Script
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2175549685919871"
+            strategy="lazyOnload"
+            crossOrigin="anonymous"
+          />
+        )}
         {process.env.NODE_ENV !== "development" && (
           <>
             <Script
@@ -178,9 +199,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Navbar />
-        <main id="main-content">
-          <Suspense>{children}</Suspense>
-        </main>
+        <div id="main-content">{children}</div>
         <Footer />
         <Toaster position="top-right" richColors />
       </body>

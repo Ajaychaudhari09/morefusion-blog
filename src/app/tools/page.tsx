@@ -1,7 +1,8 @@
 import React from "react";
+import Link from "next/link";
 import { Icons } from "@/lib/icons";
 import ToolCard from "@/components/tools/ToolCard";
-import { TOOLS_REGISTRY, TOOLS_BY_CATEGORY } from "@/lib/tools";
+import { TOOLS_BY_CATEGORY } from "@/lib/tools";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -113,10 +114,10 @@ export default function ToolsPage() {
               for a new tool, feel free to reach out to us!
             </p>
             
-            <button className="btn-primary inline-flex h-20 px-16 text-xl rounded-3xl">
+            <Link href="/contact" className="btn-primary inline-flex h-20 px-16 text-xl rounded-3xl">
               Request a Tool
               <Icons.arrowRight className="w-6 h-6" />
-            </button>
+            </Link>
           </div>
         </section>
       </div>

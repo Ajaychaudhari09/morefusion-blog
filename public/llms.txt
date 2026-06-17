@@ -3,16 +3,24 @@
 > Free AI tools, calculators, and tech guides to boost your workflow.
 
 ## Tools
-- [BMI Calculator](/bmi-calculator): Calculate Body Mass Index.
-- [Resume Maker](/resume-maker): Build ATS-friendly resumes.
-- [EMI Calculator](/emi-calculator): Calculate loan EMIs.
-- [PDF Tools](/tools/pdf-tools): Merge, split, compress, and convert PDFs.
-- [Image Tools](/tools/image-tools): Convert and optimize images.
+- [Tools Directory](/tools): Browse all interactive utilities.
+- [Age Calculator](/tools/age-calculator): Calculate exact age and date differences.
+- [JSON Formatter](/tools/json-formatter): Format and validate JSON instantly.
+- [Password Generator](/tools/password-generator): Create strong passwords locally.
+- [Resume Builder](/tools/resume-builder): Build ATS-friendly resumes in the browser.
+- [PDF Tools](/pdf-tools): Access JPG to PDF, PDF to JPG, and merge tools.
 
 ## Blog
-- Tech guides, AI tool reviews, and productivity tips.
-- [Latest Posts](/blog)
+- [Latest Posts](/blog): Explore the newest technical articles.
+- [AI Category](/blog/ai): AI tools and workflow coverage.
+- [Coding Category](/blog/coding): Web development and engineering deep dives.
+- [News Category](/blog/news): Technology and India-focused news analysis.
+
+## Discovery
+- [Search](/search): Search across tools, posts, and categories.
+- [Sitemap](/sitemap.xml): Crawlable index of routes.
+- [Robots](/robots.txt): Crawl directives.
 
 ## Contact
-- Email: newsletter@morefusion.in
 - [Contact Page](/contact)
+- Email: newsletter@morefusion.in

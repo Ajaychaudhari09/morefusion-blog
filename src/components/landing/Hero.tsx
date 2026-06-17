@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Icons } from "@/lib/icons";
-import { GlassCard, LiquidButton } from "@/components/ui/MorphicComponents";
+import { GlassCard } from "@/components/ui/MorphicComponents";
 
 export default function Hero() {
   return (
