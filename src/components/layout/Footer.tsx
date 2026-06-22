@@ -7,8 +7,8 @@ export default function Footer() {
   return (
     <footer className="bg-slate-950 pt-24 pb-12 px-6 relative overflow-hidden">
       {/* Background Accents */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -translate-y-1/2" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] translate-y-1/2" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none select-none" aria-hidden="true" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] translate-y-1/2 pointer-events-none select-none" aria-hidden="true" />
 
       <div className="container-max relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-20">
@@ -22,7 +22,7 @@ export default function Footer() {
                 MoreFusion
               </span>
             </Link>
-            <p className="text-white/70 text-sm leading-relaxed max-w-sm">
+            <p className="text-slate-300 text-sm leading-relaxed max-w-sm">
               High-performance, privacy-first browser tools and AI insights for
               developers, creators, and productivity enthusiasts worldwide.
             </p>
@@ -39,9 +39,9 @@ export default function Footer() {
 
           {/* Navigation Column */}
           <div className="md:col-span-2">
-            <h4 className="text-white font-black uppercase tracking-[0.2em] text-[10px] mb-8">
+            <h3 className="text-white font-black uppercase tracking-[0.2em] text-[10px] mb-8">
               Navigation
-            </h4>
+            </h3>
             <ul className="space-y-4">
               {[
                 { label: "Home", href: "/" },
@@ -66,9 +66,9 @@ export default function Footer() {
 
           {/* Popular Tools Column */}
           <div className="md:col-span-2">
-            <h4 className="text-white font-black uppercase tracking-[0.2em] text-[10px] mb-8">
+            <h3 className="text-white font-black uppercase tracking-[0.2em] text-[10px] mb-8">
               Popular Tools
-            </h4>
+            </h3>
             <ul className="space-y-4">
               {[
                 { name: "AI Resume Builder", slug: "resume-builder" },
@@ -93,10 +93,10 @@ export default function Footer() {
           {/* Newsletter Column */}
           <div className="md:col-span-4 space-y-8">
             <div>
-              <h4 className="text-white font-black uppercase tracking-[0.2em] text-[10px] mb-4">
+              <h3 className="text-white font-black uppercase tracking-[0.2em] text-[10px] mb-4">
                 Newsletter
-              </h4>
-              <p className="text-white/70 text-sm mb-6">
+              </h3>
+              <p className="text-slate-300 text-sm mb-6">
                 Get the latest AI tools, tutorials, and tech insights delivered
                 weekly — free.
               </p>
@@ -107,7 +107,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-white/60 text-[10px] font-black uppercase tracking-widest">
+          <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest">
             © {new Date().getFullYear()} MoreFusion. All rights reserved.
           </p>
           <div className="flex flex-wrap justify-center gap-6">
@@ -115,11 +115,12 @@ export default function Footer() {
               { label: "Privacy Policy", href: "/privacy" },
               { label: "Terms of Service", href: "/terms" },
               { label: "Disclaimer", href: "/disclaimer" },
+              { label: "Cookie Policy", href: "/cookie-policy" },
             ].map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-white/70 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest"
+                className="text-slate-300 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest"
               >
                 {link.label}
               </Link>

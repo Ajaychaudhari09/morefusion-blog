@@ -377,7 +377,7 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
 
               <div className="p-10 bg-slate-900 rounded-[3rem] text-white relative overflow-hidden group">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl group-hover:bg-primary/30 transition-colors" />
-                <h4 className="font-black text-2xl mb-4 leading-tight relative z-10">Power Your Productivity</h4>
+                <h3 className="font-black text-2xl mb-4 leading-tight relative z-10">Power Your Productivity</h3>
                 <p className="text-slate-400 text-lg mb-8 font-medium leading-relaxed relative z-10">Access 30+ pro tools for developers, creators, and professionals.</p>
                 <Link 
                   href="/tools" 
@@ -390,9 +390,9 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
 
               {/* Popular Tools Widget */}
               <div className="p-10 bg-white rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-200/50 space-y-6">
-                <h4 className="font-black text-xl text-slate-900 flex items-center gap-2">
+                <h3 className="font-black text-xl text-slate-900 flex items-center gap-2">
                   <Icons.zap className="w-5 h-5 text-primary animate-pulse" /> Popular Tools
-                </h4>
+                </h3>
                 <div className="flex flex-col gap-4">
                   {popularTools.map((t) => {
                     const ToolIcon = Icons[t.icon as keyof typeof Icons] || Icons.sparkles;
@@ -416,9 +416,9 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
 
               {/* Trending Articles Widget */}
               <div className="p-10 bg-white rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-200/50 space-y-6">
-                <h4 className="font-black text-xl text-slate-900 flex items-center gap-2">
+                <h3 className="font-black text-xl text-slate-900 flex items-center gap-2">
                   <Icons.trendingUp className="w-5 h-5 text-secondary" /> Trending Articles
-                </h4>
+                </h3>
                 <div className="flex flex-col gap-4">
                   {trendingArticles.map((trendingPost) => (
                     <Link 

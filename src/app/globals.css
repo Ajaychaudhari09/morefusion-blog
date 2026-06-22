@@ -4,8 +4,11 @@
 
 @theme {
   --color-primary: hsl(221, 95%, 55%);
+  --color-primary-dark: hsl(221, 95%, 42%);
   --color-secondary: hsl(350, 95%, 55%);
+  --color-secondary-dark: hsl(350, 95%, 42%);
   --color-accent: hsl(270, 95%, 65%);
+  --color-accent-dark: hsl(270, 95%, 48%);
   --color-success: hsl(142, 70%, 45%);
   --color-warning: hsl(35, 90%, 50%);
   --color-danger: hsl(0, 90%, 55%);

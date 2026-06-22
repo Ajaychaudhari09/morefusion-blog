@@ -63,7 +63,7 @@ const nextConfig: NextConfig = {
       img-src 'self' blob: data: https://images.unsplash.com https://plus.unsplash.com https://images.pexels.com https://morefusion.in https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com;
       font-src 'self' data:;
       connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.google.com https://*.adtrafficquality.google;
-      frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.google.com https://*.doubleclick.net;
+      frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.google.com https://*.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google;
       worker-src 'self' blob: https://cdnjs.cloudflare.com;
       media-src 'self';
       object-src 'none';

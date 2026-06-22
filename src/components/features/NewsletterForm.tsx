@@ -174,7 +174,7 @@ export default function NewsletterForm({ variant = "default", className }: Newsl
           "No spam",
           "One-click unsubscribe"
         ].map((item, i) => (
-          <span key={i} className="flex items-center gap-2 text-[10px] text-white/40 uppercase font-black tracking-[0.2em]">
+          <span key={i} className="flex items-center gap-2 text-[10px] text-white/75 uppercase font-black tracking-[0.2em]">
             <span className="w-1 h-1 rounded-full bg-primary" />
             {item}
           </span>

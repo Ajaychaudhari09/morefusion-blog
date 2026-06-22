@@ -32,7 +32,7 @@ export default function Home() {
             <div className="space-y-6">
               <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
                 <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                <span className="text-primary font-black uppercase tracking-[0.2em] text-[10px]">Essential Collection</span>
+                <span className="text-primary-dark font-black uppercase tracking-[0.2em] text-[10px]">Essential Collection</span>
               </div>
               <h2 className="text-5xl md:text-8xl font-black text-slate-950 tracking-tighter leading-[0.9]">
                 Powerful <br />
@@ -79,7 +79,7 @@ export default function Home() {
                     
                     <div className={cn(
                       "flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-500",
-                      isEven ? "text-primary" : "text-slate-400 group-hover:text-secondary"
+                      isEven ? "text-primary-dark" : "text-slate-600 group-hover:text-secondary-dark"
                     )}>
                       <span className="w-8 h-[1px] bg-current opacity-30" />
                       Launch Tool
@@ -97,7 +97,7 @@ export default function Home() {
       <section className="section-padding border-y border-slate-100 bg-white relative overflow-hidden">
         <div className="container-max">
           <div className="text-center mb-20 space-y-4">
-            <span className="text-primary font-black uppercase tracking-[0.3em] text-xs">Core Pillars</span>
+            <span className="text-primary-dark font-black uppercase tracking-[0.3em] text-xs">Core Pillars</span>
             <h2 className="text-4xl md:text-6xl font-black text-slate-950 tracking-tighter">Engineered for Your Digital Leverage</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -136,7 +136,7 @@ export default function Home() {
         <div className="container-max">
           <div className="max-w-4xl mx-auto space-y-12">
             <div className="space-y-6">
-              <span className="text-secondary font-black uppercase tracking-[0.3em] text-xs">Core Mission</span>
+              <span className="text-secondary-dark font-black uppercase tracking-[0.3em] text-xs">Core Mission</span>
               <h2 className="text-4xl md:text-6xl font-black text-slate-950 tracking-tighter leading-[1.0]">
                 Merging Advanced Artificial Intelligence with Modern Engineering.
               </h2>
@@ -159,31 +159,31 @@ export default function Home() {
 
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 list-none pl-0">
                 <li className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
-                  <h4 className="font-black text-slate-950 flex items-center gap-2">
+                  <h3 className="font-black text-slate-950 flex items-center gap-2">
                     <Icons.zap className="w-5 h-5 text-primary" />
                     AI Tooling & Automation
-                  </h4>
+                  </h3>
                   <p className="text-sm">Master automated workflows, custom prompt engineering, and the integration of open-source LLMs into your personal and professional stack.</p>
                 </li>
                 <li className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
-                  <h4 className="font-black text-slate-950 flex items-center gap-2">
+                  <h3 className="font-black text-slate-950 flex items-center gap-2">
                     <Icons.cpu className="w-5 h-5 text-secondary" />
                     High-Performance Coding
-                  </h4>
+                  </h3>
                   <p className="text-sm">Dive deep into Next.js, modern React practices, clean Tailwind configurations, and performance optimization techniques for production-ready apps.</p>
                 </li>
                 <li className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
-                  <h4 className="font-black text-slate-950 flex items-center gap-2">
+                  <h3 className="font-black text-slate-950 flex items-center gap-2">
                     <Icons.shieldCheck className="w-5 h-5 text-success" />
                     Privacy & Secure Standards
-                  </h4>
+                  </h3>
                   <p className="text-sm">Learn best practices in cybersecurity, safe local data handling, client-side encryption, and clean database interactions.</p>
                 </li>
                 <li className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
-                  <h4 className="font-black text-slate-950 flex items-center gap-2">
+                  <h3 className="font-black text-slate-950 flex items-center gap-2">
                     <Icons.sparkles className="w-5 h-5 text-accent" />
                     Productivity Hacks
-                  </h4>
+                  </h3>
                   <p className="text-sm">Unlock maximum leverage with customized keyboard layouts, terminal workflows, and automated script setups to bypass repetitive tasks.</p>
                 </li>
               </ul>
@@ -200,7 +200,7 @@ export default function Home() {
                 </div>
                 <div className="space-y-4">
                   <div className="space-y-1">
-                    <span className="text-xs font-black uppercase tracking-widest text-primary">Meet the Founder</span>
+                    <span className="text-xs font-black uppercase tracking-widest text-primary-dark">Meet the Founder</span>
                     <h3 className="text-2xl md:text-3xl font-black text-slate-950">Ajay Chaudhari</h3>
                     <p className="text-sm font-bold text-text-tertiary">Lead Engineer & Creator of MoreFusion</p>
                   </div>
@@ -232,7 +232,7 @@ export default function Home() {
         <div className="container-max">
           <div className="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
             <div className="space-y-4">
-              <span className="text-primary font-black uppercase tracking-[0.3em] text-xs">Deep Dives</span>
+              <span className="text-primary-dark font-black uppercase tracking-[0.3em] text-xs">Deep Dives</span>
               <h2 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tighter">Tech Insights</h2>
               <p className="text-lg md:text-xl text-text-tertiary font-bold">Latest Articles & Reviews</p>
             </div>
@@ -251,13 +251,13 @@ export default function Home() {
 
       {/* Professional Newsletter Section - Maximum Impact */}
       <section className="section-padding relative overflow-hidden bg-slate-950 text-white md:rounded-[4rem] mx-0 md:mx-6 mb-12 shadow-2xl shadow-primary/20">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/30 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 animate-glow" style={{willChange: 'opacity'}} />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/30 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 animate-glow pointer-events-none select-none" aria-hidden="true" style={{willChange: 'opacity'}} />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4 pointer-events-none select-none" aria-hidden="true" />
         
         <div className="container-max relative z-10">
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div className="space-y-10 text-center lg:text-left">
-              <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/5 border border-white/10 text-primary font-black text-xs uppercase tracking-[0.3em]">
+              <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/5 border border-white/10 text-white font-black text-xs uppercase tracking-[0.3em]">
                 <Icons.mail className="w-4 h-4" /> Weekly Deep Dives
               </div>
               <h2 className="text-5xl md:text-8xl font-black tracking-tighter leading-[0.85]">

@@ -7,8 +7,8 @@ export default function Hero() {
   return (
     <section className="relative pt-40 pb-32 px-6 overflow-hidden">
       {/* Background Glows - opacity only, no filter animation to prevent CLS */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4 -z-10 animate-glow" style={{willChange: 'opacity'}} />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4 -z-10" />
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4 -z-10 animate-glow pointer-events-none select-none" aria-hidden="true" style={{willChange: 'opacity'}} />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4 -z-10 pointer-events-none select-none" aria-hidden="true" />
 
       <div className="container-max relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -85,7 +85,7 @@ export default function Hero() {
               </GlassCard>
             </div>
 
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full liquid-morphism opacity-5 -z-10 blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full liquid-morphism opacity-5 -z-10 blur-3xl pointer-events-none select-none" aria-hidden="true" />
           </div>
         </div>
       </div>
