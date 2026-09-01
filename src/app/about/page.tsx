@@ -120,7 +120,7 @@ export default function AboutPage() {
 
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
                 <Link
-                  href="https://github.com/ajay-chaudhari"
+                  href="https://github.com/Ajaychaudhari09"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition-all shadow-md"

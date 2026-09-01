@@ -226,7 +226,7 @@ export default function Home() {
 
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
                   <Link
-                    href="https://github.com/ajay-chaudhari"
+                    href="https://github.com/Ajaychaudhari09"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-all shadow-xs"
