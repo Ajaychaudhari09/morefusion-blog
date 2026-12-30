@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Icons } from '@/lib/icons';
-import { Button } from '@/components/ui/button';
+
 import { toast } from 'sonner';
 
 interface SocialShareProps {
@@ -11,7 +11,7 @@ interface SocialShareProps {
 }
 
 export function SocialShare({ title, url }: SocialShareProps) {
-  const [currentUrl, setCurrentUrl] = useState('');
+  const [currentUrl, setCurrentUrl] = useState(url || '');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -47,31 +47,26 @@ export function SocialShare({ title, url }: SocialShareProps) {
   ];
 
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Share Article</p>
-      <div className="flex lg:flex-col gap-2">
+    <div className="article-share" role="group" aria-label="Share article">
         {shareLinks.map((link) => (
-          <Button
+          <button
+            type="button"
             key={link.name}
-            variant="outline"
-            size="icon"
-            className={`w-10 h-10 rounded-xl border-slate-200 transition-all duration-300 ${link.color}`}
-            onClick={() => window.open(link.href, '_blank', 'width=600,height=400')}
+            className="article-icon-button"
+            onClick={() => window.open(link.href, '_blank', 'noopener,noreferrer,width=600,height=400')}
             title={`Share on ${link.name}`} aria-label={`Share on ${link.name}`}
           >
             <link.icon className="w-4 h-4" />
-          </Button>
+          </button>
         ))}
-        <Button
-          variant="outline"
-          size="icon"
-          className="w-10 h-10 rounded-xl border-slate-200 hover:bg-blue-50 hover:text-blue-600 transition-all duration-300"
+        <button
+          type="button"
+          className="article-icon-button"
           onClick={handleCopy}
           title="Copy Link" aria-label="Copy article link"
         >
           {copied ? <Icons.check className="w-4 h-4 text-green-600" /> : <Icons.copy className="w-4 h-4" />}
-        </Button>
-      </div>
+        </button>
     </div>
   );
 }

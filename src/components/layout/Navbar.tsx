@@ -6,19 +6,21 @@ import { usePathname } from "next/navigation";
 import { Icons } from "@/lib/icons";
 
 const mainLinks = [
-  { label: "Journal", href: "/blog", Icon: Icons.fileText },
+  { label: "Journal", href: "/blog", Icon: Icons.bookOpen },
+  { label: "Movies", href: "/blog/film", Icon: Icons.film },
+  { label: "OTT", href: "/blog/drama", Icon: Icons.video },
   { label: "Comics", href: "/comics", Icon: Icons.layers },
   { label: "Tools", href: "/tools", Icon: Icons.tool },
-  { label: "PDF", href: "/pdf-tools", Icon: Icons.sparkles },
+  { label: "PDF", href: "/pdf-tools", Icon: Icons.fileText },
 ];
 const moreLinks = [
-  {label:"Projects",href:"/projects",Icon:Icons.box},
-  {label:"Store",href:"/store",Icon:Icons.shoppingCart},
-  {label:"About",href:"/about",Icon:Icons.info},
-  {label:"Contact",href:"/contact",Icon:Icons.mail},
-  {label:"Support",href:"/faq",Icon:Icons.bookOpen},
-  {label:"Account",href:"/account",Icon:Icons.user},
-  {label:"Studio",href:"/admin",Icon:Icons.edit},
+  {label:"Projects",href:"/projects",Icon:Icons.box,detail:"What we build"},
+  {label:"Store",href:"/store",Icon:Icons.shoppingCart,detail:"Digital resources"},
+  {label:"About",href:"/about",Icon:Icons.info,detail:"Meet MoreFusion"},
+  {label:"Contact",href:"/contact",Icon:Icons.mail,detail:"Send feedback"},
+  {label:"Support",href:"/faq",Icon:Icons.bookOpen,detail:"Find help"},
+  {label:"Account",href:"/account",Icon:Icons.user,detail:"Your library"},
+  {label:"Studio",href:"/admin",Icon:Icons.edit,detail:"Editorial workspace"},
 ];
 
 export default function Navbar() {
@@ -49,8 +51,8 @@ export default function Navbar() {
 
         <div className="site-sections">
           {mainLinks.map(({ label, href, Icon }) => {
-            const isActive =
-              pathname === href || pathname.startsWith(href + "/");
+            const matches = pathname === href || pathname.startsWith(href + "/");
+            const isActive = matches && (href !== "/blog" || !["/blog/film","/blog/drama"].some(section => pathname === section || pathname.startsWith(section + "/")));
             return (
               <Link
                 key={href}
@@ -59,7 +61,7 @@ export default function Navbar() {
                 className="nav-link-pill"
                 aria-current={isActive ? "page" : undefined}
               >
-                <Icon size={15} className="nav-icon" aria-hidden="true" />
+                <span className="nav-symbol"><Icon size={18} className="nav-icon" aria-hidden="true" /></span>
                 <span>{label}</span>
               </Link>
             );
@@ -72,7 +74,7 @@ export default function Navbar() {
             className="nav-icon-btn"
             aria-label="Search MoreFusion"
           >
-            <Icons.search size={17} className="nav-icon" aria-hidden="true" />
+            <Icons.search size={19} className="nav-icon" aria-hidden="true" />
             <span className="nav-search-label">Search</span>
           </Link>
           <details
@@ -85,12 +87,13 @@ export default function Navbar() {
             }}
           >
             <summary className="nav-menu-trigger" aria-label="More navigation options">
-              <Icons.menu size={16} className="nav-icon" aria-hidden="true" />
-              <span>More</span>
+              <Icons.grid size={19} className="nav-icon" aria-hidden="true" />
+              <span>More</span><Icons.chevronDown size={14} className="nav-more-arrow" aria-hidden="true"/>
             </summary>
             <div className="site-menu">
+              <p className="nav-menu-heading">Explore MoreFusion</p>
               <div className="site-menu-secondary">
-              {moreLinks.map(({label, href, Icon}) => (
+              {moreLinks.map(({label, href, Icon, detail}) => (
                 <Link
                   key={href}
                   href={href}
@@ -99,12 +102,12 @@ export default function Navbar() {
                     if (menu.current) menu.current.open = false;
                   }}
                 >
-                  <Icon size={15} aria-hidden="true" /> <span>{label}</span>
+                  <span className="nav-menu-symbol"><Icon size={19} aria-hidden="true" /></span><span className="nav-menu-copy"><strong>{label}</strong><small>{detail}</small></span>
                 </Link>
               ))}
               </div>
               <label>
-                Appearance
+                <span className="nav-appearance"><Icons.settings size={17} aria-hidden="true"/> Appearance</span>
                 <select
                   defaultValue="system"
                   ref={(node) => {

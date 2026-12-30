@@ -12,7 +12,7 @@ import ArticleMarkdown from "@/components/platform/ArticleMarkdown";
 import BlogCard from "@/components/blog/BlogCard";
 import "@/components/blog/journal.css";
 import TableOfContents from "@/components/blog/TableOfContents";
-import ReadingProgress from "@/components/blog/ReadingProgress";
+import { Icons, TopicIcon } from "@/lib/icons";
 import { mdxComponents } from "@/components/blog/MdxComponents";
 import { SocialShare } from "@/components/blog/SocialShare";
 import { RelatedTools } from "@/components/blog/RelatedTools";
@@ -145,20 +145,21 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
   return (
     <main className="edition reading-page journal-reading">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd,breadcrumbs]).replace(/</g, "\\u003c") }} />
-      <ReadingProgress />
       <article>
-        <nav aria-label="Breadcrumb" className="edition-topics">
-          <Link href="/blog">Journal</Link>
-          <Link href={`/blog/${categorySlug}`}>{categoryDisplay}</Link>
+        <nav aria-label="Breadcrumb" className="article-breadcrumb">
+          <Link href="/blog"><Icons.bookOpen size={16} aria-hidden="true"/> Journal</Link>
+          <Icons.chevronRight size={14} aria-hidden="true"/>
+          <Link href={`/blog/${categorySlug}`}><TopicIcon topic={categorySlug}/> {categoryDisplay}</Link>
         </nav>
         <header>
           <h1 className="reading-title">{post.title}</h1>
           <p className="reading-deck">{post.excerpt}</p>
           <div className="reading-byline-bar">
-            <div className="edition-meta">
-              Written by <strong>{post.author ?? "MoreFusion Editorial"}</strong> ·{" "}
-              <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime} min read
-              {post.updatedAt && <> · Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time></>}
+            <div className="edition-meta article-author-meta">
+              <span><Icons.user size={14} aria-hidden="true"/> <strong>{post.author ?? "MoreFusion Editorial"}</strong></span>
+              <span><Icons.calendar size={14} aria-hidden="true"/><time dateTime={post.date}>{formatDate(post.date)}</time></span>
+              <span><Icons.clock size={14} aria-hidden="true"/>{post.readingTime} min read</span>
+              {post.updatedAt && <span>Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time></span>}
             </div>
             <div className="reading-byline-actions">
               <ArticleBookmark slug={post.slug} title={post.title} />
@@ -178,11 +179,11 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
               {post.format === "markdown" ? <ArticleMarkdown source={post.content} /> : <MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm, normalizeMdxProse] } }} />}
             </div>
             {post.tags.length > 0 && <nav className="edition-topics" aria-label="Article tags">
-              {post.tags.map((tag) => <Link key={tag} href={`/search?q=${encodeURIComponent(tag)}`}>{tag}</Link>)}
+              {post.tags.map((tag) => <Link key={tag} href={`/search?q=${encodeURIComponent(tag)}`}><Icons.tag size={14} aria-hidden="true"/> {tag}</Link>)}
             </nav>}
             <nav className="edition-topics" aria-label="More articles">
-              {older && <Link href={`/blog/${older.slug}`}>← Previous article</Link>}
-              {newer && <Link href={`/blog/${newer.slug}`}>Next article →</Link>}
+              {older && <Link href={`/blog/${older.slug}`}><Icons.arrowLeft size={16} aria-hidden="true"/> Previous article</Link>}
+              {newer && <Link href={`/blog/${newer.slug}`}>Next article <Icons.arrowRight size={16} aria-hidden="true"/></Link>}
             </nav>
             <RelatedTools category={categorySlug} tags={post.tags} maxTools={3} />
           </div>

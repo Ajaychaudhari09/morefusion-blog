@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Icons } from "@/lib/icons";
 
 interface TocItem {
   id: string;
@@ -49,7 +50,7 @@ export default function TableOfContents() {
 
   return (
     <details className="journal-toc">
-      <summary>On this page</summary>
+      <summary><Icons.list size={17} aria-hidden="true"/> On this page</summary>
       <nav aria-label="Table of contents">
         {toc.map((item) => (
           <a
