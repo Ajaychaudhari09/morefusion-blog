@@ -7,7 +7,7 @@ seoDescription: "Check real mobile data usage on Android and iPhone, compare dai
 date: "2026-12-30"
 author: "MoreFusion Editorial"
 category: "general"
-image: "/blog/how-much-mobile-data-do-you-need-india.svg"
+image: "/blog/how-much-mobile-data-do-you-need-india.jpg"
 imageAlt: "Phone with a weekly mobile data chart"
 tags: ["Mobile data", "Android", "iPhone", "Data Saver", "Prepaid recharge"]
 ---

@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import { Icons } from "@/lib/icons";
 
-// Real Blender-rendered sculpted icons, packed into one transparent WebP.
-// CSS animates the rendered object only on interaction; no canvas or animation runtime.
+// Licensed Microsoft Fluent Emoji 3D illustrations, packed into one transparent WebP.
+// CSS animates the image only on interaction; no canvas or animation runtime.
 const names = ["percent", "cake", "fileJson", "lockKeyhole", "fingerprint", "fileUser", "listChecks", "ruler", "palette", "code", "qrCode", "textCursor", "database", "listOrdered", "heartPulse", "badgePercent", "receipt", "shieldCheck", "fileCode", "alphabetize", "binary", "clock", "squareStack", "paintbrush", "hash", "fileSearch", "mailPlus", "contact", "banknote", "graduationCap", "timer", "stickyNote", "link", "contrast", "newspaper", "movies", "tv", "comics", "tool", "files", "imagePlus", "fileImage", "scissors", "search", "grid", "support"] as const;
 const grid = new Map<string, number>(names.map((name, index) => [name, index]));
 const columns = 8, rows = Math.ceil(names.length / columns);

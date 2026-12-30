@@ -7,7 +7,7 @@ seoDescription: "Check OPPO’s December ColorOS 17 roadmap, eligible Reno13 and
 date: "2026-12-30"
 author: "MoreFusion Editorial"
 category: "news"
-image: "/blog/coloros-17-india-december-rollout.svg"
+image: "/blog/coloros-17-india-december-rollout.jpg"
 imageAlt: "Phone with a software update arrow"
 tags: ["OPPO", "ColorOS 17", "Android", "Software updates"]
 ---

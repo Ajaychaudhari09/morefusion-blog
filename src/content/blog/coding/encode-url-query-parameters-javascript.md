@@ -7,7 +7,7 @@ seoDescription: "Fix +, & and # in query parameters with encodeURIComponent and 
 date: "2026-12-30T12:16:00Z"
 author: "MoreFusion Editorial"
 category: "coding"
-image: "/blog/encode-url-query-parameters-javascript.svg"
+image: "/blog/encode-url-query-parameters-javascript.jpg"
 imageAlt: "Browser query value converted into percent-encoded text"
 tags: ["JavaScript","URL","encoding","web development","dev"]
 ---

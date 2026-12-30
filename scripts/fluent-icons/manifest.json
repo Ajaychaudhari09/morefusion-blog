@@ -1,0 +1,283 @@
+{
+  "source": "https://github.com/microsoft/fluentui-emoji",
+  "revision": "1ffb34c752ecf5d402f04cfb4b392c77f57c54bc",
+  "license": "MIT",
+  "icons": [
+    {
+      "key": "percent",
+      "name": "Abacus",
+      "badge": "%",
+      "path": "assets/Abacus/3D/abacus_3d.png"
+    },
+    {
+      "key": "cake",
+      "name": "Birthday cake",
+      "badge": "",
+      "path": "assets/Birthday cake/3D/birthday_cake_3d.png"
+    },
+    {
+      "key": "fileJson",
+      "name": "Page facing up",
+      "badge": "JSON",
+      "path": "assets/Page facing up/3D/page_facing_up_3d.png"
+    },
+    {
+      "key": "lockKeyhole",
+      "name": "Locked with key",
+      "badge": "",
+      "path": "assets/Locked with key/3D/locked_with_key_3d.png"
+    },
+    {
+      "key": "fingerprint",
+      "name": "Identification card",
+      "badge": "UUID",
+      "path": "assets/Identification card/3D/identification_card_3d.png"
+    },
+    {
+      "key": "fileUser",
+      "name": "Memo",
+      "badge": "CV",
+      "path": "assets/Memo/3D/memo_3d.png"
+    },
+    {
+      "key": "listChecks",
+      "name": "Clipboard",
+      "badge": "",
+      "path": "assets/Clipboard/3D/clipboard_3d.png"
+    },
+    {
+      "key": "ruler",
+      "name": "Straight ruler",
+      "badge": "",
+      "path": "assets/Straight ruler/3D/straight_ruler_3d.png"
+    },
+    {
+      "key": "palette",
+      "name": "Artist palette",
+      "badge": "",
+      "path": "assets/Artist palette/3D/artist_palette_3d.png"
+    },
+    {
+      "key": "code",
+      "name": "Laptop",
+      "badge": "64",
+      "path": "assets/Laptop/3D/laptop_3d.png"
+    },
+    {
+      "key": "qrCode",
+      "name": "Camera",
+      "badge": "QR",
+      "path": "assets/Camera/3D/camera_3d.png"
+    },
+    {
+      "key": "textCursor",
+      "name": "Input latin letters",
+      "badge": "",
+      "path": "assets/Input latin letters/3D/input_latin_letters_3d.png"
+    },
+    {
+      "key": "database",
+      "name": "File cabinet",
+      "badge": "SQL",
+      "path": "assets/File cabinet/3D/file_cabinet_3d.png"
+    },
+    {
+      "key": "listOrdered",
+      "name": "Spiral notepad",
+      "badge": "123",
+      "path": "assets/Spiral notepad/3D/spiral_notepad_3d.png"
+    },
+    {
+      "key": "heartPulse",
+      "name": "Anatomical heart",
+      "badge": "",
+      "path": "assets/Anatomical heart/3D/anatomical_heart_3d.png"
+    },
+    {
+      "key": "badgePercent",
+      "name": "Label",
+      "badge": "%",
+      "path": "assets/Label/3D/label_3d.png"
+    },
+    {
+      "key": "receipt",
+      "name": "Receipt",
+      "badge": "GST",
+      "path": "assets/Receipt/3D/receipt_3d.png"
+    },
+    {
+      "key": "shieldCheck",
+      "name": "Shield",
+      "badge": "JWT",
+      "path": "assets/Shield/3D/shield_3d.png"
+    },
+    {
+      "key": "fileCode",
+      "name": "Orange book",
+      "badge": "MD",
+      "path": "assets/Orange book/3D/orange_book_3d.png"
+    },
+    {
+      "key": "alphabetize",
+      "name": "Input latin uppercase",
+      "badge": "",
+      "path": "assets/Input latin uppercase/3D/input_latin_uppercase_3d.png"
+    },
+    {
+      "key": "binary",
+      "name": "Input numbers",
+      "badge": "BIN",
+      "path": "assets/Input numbers/3D/input_numbers_3d.png"
+    },
+    {
+      "key": "clock",
+      "name": "Alarm clock",
+      "badge": "",
+      "path": "assets/Alarm clock/3D/alarm_clock_3d.png"
+    },
+    {
+      "key": "squareStack",
+      "name": "Card index dividers",
+      "badge": "CSS",
+      "path": "assets/Card index dividers/3D/card_index_dividers_3d.png"
+    },
+    {
+      "key": "paintbrush",
+      "name": "Paintbrush",
+      "badge": "",
+      "path": "assets/Paintbrush/3D/paintbrush_3d.png"
+    },
+    {
+      "key": "hash",
+      "name": "Keycap hashtag",
+      "badge": "",
+      "path": "assets/Keycap hashtag/3D/keycap_hashtag_3d.png"
+    },
+    {
+      "key": "fileSearch",
+      "name": "Magnifying glass tilted left",
+      "badge": "CV",
+      "path": "assets/Magnifying glass tilted left/3D/magnifying_glass_tilted_left_3d.png"
+    },
+    {
+      "key": "mailPlus",
+      "name": "Envelope with arrow",
+      "badge": "",
+      "path": "assets/Envelope with arrow/3D/envelope_with_arrow_3d.png"
+    },
+    {
+      "key": "contact",
+      "name": "Bust in silhouette",
+      "badge": "",
+      "path": "assets/Bust in silhouette/3D/bust_in_silhouette_3d.png"
+    },
+    {
+      "key": "banknote",
+      "name": "Money bag",
+      "badge": "",
+      "path": "assets/Money bag/3D/money_bag_3d.png"
+    },
+    {
+      "key": "graduationCap",
+      "name": "Graduation cap",
+      "badge": "",
+      "path": "assets/Graduation cap/3D/graduation_cap_3d.png"
+    },
+    {
+      "key": "timer",
+      "name": "Stopwatch",
+      "badge": "",
+      "path": "assets/Stopwatch/3D/stopwatch_3d.png"
+    },
+    {
+      "key": "stickyNote",
+      "name": "Notebook",
+      "badge": "",
+      "path": "assets/Notebook/3D/notebook_3d.png"
+    },
+    {
+      "key": "link",
+      "name": "Link",
+      "badge": "URL",
+      "path": "assets/Link/3D/link_3d.png"
+    },
+    {
+      "key": "contrast",
+      "name": "Artist palette",
+      "badge": "AA",
+      "path": "assets/Artist palette/3D/artist_palette_3d.png"
+    },
+    {
+      "key": "newspaper",
+      "name": "Newspaper",
+      "badge": "",
+      "path": "assets/Newspaper/3D/newspaper_3d.png"
+    },
+    {
+      "key": "movies",
+      "name": "Clapper board",
+      "badge": "",
+      "path": "assets/Clapper board/3D/clapper_board_3d.png"
+    },
+    {
+      "key": "tv",
+      "name": "Television",
+      "badge": "",
+      "path": "assets/Television/3D/television_3d.png"
+    },
+    {
+      "key": "comics",
+      "name": "Books",
+      "badge": "",
+      "path": "assets/Books/3D/books_3d.png"
+    },
+    {
+      "key": "tool",
+      "name": "Toolbox",
+      "badge": "",
+      "path": "assets/Toolbox/3D/toolbox_3d.png"
+    },
+    {
+      "key": "files",
+      "name": "File folder",
+      "badge": "PDF",
+      "path": "assets/File folder/3D/file_folder_3d.png"
+    },
+    {
+      "key": "imagePlus",
+      "name": "Camera with flash",
+      "badge": "PDF",
+      "path": "assets/Camera with flash/3D/camera_with_flash_3d.png"
+    },
+    {
+      "key": "fileImage",
+      "name": "Framed picture",
+      "badge": "PDF",
+      "path": "assets/Framed picture/3D/framed_picture_3d.png"
+    },
+    {
+      "key": "scissors",
+      "name": "Scissors",
+      "badge": "",
+      "path": "assets/Scissors/3D/scissors_3d.png"
+    },
+    {
+      "key": "search",
+      "name": "Magnifying glass tilted right",
+      "badge": "",
+      "path": "assets/Magnifying glass tilted right/3D/magnifying_glass_tilted_right_3d.png"
+    },
+    {
+      "key": "grid",
+      "name": "Card file box",
+      "badge": "",
+      "path": "assets/Card file box/3D/card_file_box_3d.png"
+    },
+    {
+      "key": "support",
+      "name": "Ring buoy",
+      "badge": "",
+      "path": "assets/Ring buoy/3D/ring_buoy_3d.png"
+    }
+  ]
+}

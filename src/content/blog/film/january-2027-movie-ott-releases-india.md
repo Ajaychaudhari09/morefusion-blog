@@ -4,7 +4,7 @@ description: "Plan your January 2027 watchlist with announced cinema and streami
 excerpt: "Seven upcoming January releases to add to your watchlist, from Bollywood comedy and animated family adventures to Indian crime dramas and international science fiction."
 seoTitle: "January 2027 Movie & OTT Releases in India: 7 Dates"
 seoDescription: "January 2027 movie and OTT release dates in India: Golmaal 5, Angry Birds 3, Baawri, Scam 2010, 3 Body Problem Season 2 and more."
-image: "/blog/january-2027-movie-ott-releases-india.svg"
+image: "/blog/january-2027-movie-ott-releases-india.jpg"
 imageAlt: "Illustrated film clapperboard and January calendar, not an official film poster"
 author: "MoreFusion Editorial"
 date: "2026-12-30T12:23:00Z"

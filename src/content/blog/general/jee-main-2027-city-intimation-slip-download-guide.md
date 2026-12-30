@@ -7,7 +7,7 @@ seoDescription: "NTA's bulletin lists December 30, 2026 for the JEE Main 2027 Se
 date: "2026-12-30"
 author: "MoreFusion Editorial"
 category: "general"
-image: "/blog/jee-main-2027-city-intimation-slip-download-guide.svg"
+image: "/blog/jee-main-2027-city-intimation-slip-download-guide.jpg"
 imageAlt: "Illustrative PDF document and location marker, not an official form"
 tags: ["JEE Main 2027", "NTA", "City intimation slip", "PDF", "Students"]
 ---

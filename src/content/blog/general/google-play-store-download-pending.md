@@ -7,7 +7,7 @@ seoDescription: "Apps stuck on Pending? Try seven Google-supported Android check
 date: "2026-12-30"
 author: "MoreFusion Editorial"
 category: "general"
-image: "/blog/google-play-store-download-pending.svg"
+image: "/blog/google-play-store-download-pending.jpg"
 imageAlt: "Download queue with network and storage indicators"
 tags: ["Android", "Google Play", "Troubleshooting", "Smartphones"]
 ---

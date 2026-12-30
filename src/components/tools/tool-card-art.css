@@ -77,3 +77,27 @@
   .edition .tool-directory-card.mf-tool-card.mf-tool-card-art{grid-template-columns:52px minmax(0,1fr);gap:9px;padding:10px}
   .edition .tool-directory-card.mf-tool-card.mf-tool-card-art .mf-tool-art{--dim-size:47px;width:52px;height:52px}
 }
+
+/* Object-first directory: no blue tile, no glossy border, no duplicated Open label. */
+.edition .tool-directory-card.mf-tool-card.mf-tool-card-art {
+  position:relative;display:grid;grid-template-columns:1fr;gap:8px;
+  padding:15px;min-height:168px;border-radius:7px;background:var(--sheet);border-color:var(--rule);
+  box-shadow:none;
+}
+.edition .tool-directory-card.mf-tool-card.mf-tool-card-art .mf-tool-art {
+  --dim-size:66px;width:70px;height:70px;aspect-ratio:1;
+  background:none;border:0;box-shadow:none;border-radius:0;
+  display:grid;place-items:center;
+}
+.edition .tool-directory-card.mf-tool-card.mf-tool-card-art .tool-directory-body {gap:4px;min-height:75px;}
+.edition .mf-tool-card-art .tool-directory-top h3{font:650 1.03rem/1.25 var(--sans);letter-spacing:-.02em}
+.edition .mf-tool-card-art .tool-directory-desc{font-size:.82rem;line-height:1.35}
+.edition .mf-tool-card-art .tool-directory-go{position:absolute;right:15px;top:18px;color:var(--mark)}
+.edition .mf-tool-card-art .tool-directory-go svg{width:19px;height:19px}
+.edition .mf-tool-card-art:is(:hover,:focus-within){border-color:var(--mark);box-shadow:0 4px 16px #1722380b}
+@media(max-width:480px){
+ .edition .tool-directory-card.mf-tool-card.mf-tool-card-art{grid-template-columns:58px minmax(0,1fr);min-height:0;gap:11px;padding:11px}
+ .edition .tool-directory-card.mf-tool-card.mf-tool-card-art .mf-tool-art{--dim-size:54px;width:58px;height:58px}
+ .edition .tool-directory-card.mf-tool-card.mf-tool-card-art .tool-directory-body{min-height:0;padding-right:20px}
+ .edition .mf-tool-card-art .tool-directory-go{right:10px;top:16px}
+}

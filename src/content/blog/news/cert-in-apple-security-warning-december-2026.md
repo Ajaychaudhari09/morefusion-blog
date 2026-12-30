@@ -7,7 +7,7 @@ seoDescription: "India’s CERT-In issued a high-severity Apple security note on
 date: "2026-12-30"
 author: "MoreFusion Editorial"
 category: "news"
-image: "/blog/cert-in-apple-security-warning-december-2026.svg"
+image: "/blog/cert-in-apple-security-warning-december-2026.jpg"
 imageAlt: "Shield and phone representing a security patch"
 tags: ["Cybersecurity", "Apple", "iPhone", "CERT-In", "Software updates"]
 ---

@@ -30,7 +30,7 @@ export default function ToolCard({
             {tool.difficulty ?? "Utility"}
           </span>
           <span className="tool-directory-go" aria-hidden="true">
-            Open <Icons.arrowRight size={15} aria-hidden="true" />
+            <Icons.arrowRight size={19} aria-hidden="true" />
           </span>
         </div>
       </div>
