@@ -56,3 +56,24 @@
 .mf-tool-card-art .tool-directory-go svg { flex-shrink:0; }
 .mf-tool-directory .tools-pill,.mf-tool-directory .edition-button { display:inline-flex;align-items:center;justify-content:center;gap:6px; }
 .mf-tool-directory .tools-pill svg { flex-shrink:0; }
+
+/* 2027 dimensional objects: this route-local stylesheet owns the actual grid,
+   avoiding conflicting cascade order between route and root style bundles. */
+.edition .tool-directory-card.mf-tool-card.mf-tool-card-art {
+  grid-template-columns:64px minmax(0,1fr); gap:12px; padding:12px;
+  background:var(--sheet); border:1px solid var(--rule); border-radius:12px;
+  box-shadow:none;
+}
+.edition .tool-directory-card.mf-tool-card.mf-tool-card-art .mf-tool-art {
+  --dim-size:58px; width:64px;height:64px;aspect-ratio:1;
+  border:1px solid #10182f0a;border-radius:11px;
+  background:light-dark(var(--object-bg,#edf0e9),#cbd0d5);box-shadow:none;
+  display:grid;place-items:center;
+}
+.edition .mf-tool-card-art .tool-directory-go{background:transparent;color:var(--mark);border:0;padding:0;font-size:.8rem;font-weight:650}
+.edition .mf-tool-card-art .tool-directory-go svg{width:15px;height:15px}
+.edition .mf-tool-card-art .tool-directory-meta{color:var(--caption);font-family:var(--sans)}
+@media(max-width:480px){
+  .edition .tool-directory-card.mf-tool-card.mf-tool-card-art{grid-template-columns:52px minmax(0,1fr);gap:9px;padding:10px}
+  .edition .tool-directory-card.mf-tool-card.mf-tool-card-art .mf-tool-art{--dim-size:47px;width:52px;height:52px}
+}

@@ -148,3 +148,9 @@ body {background:var(--paper);background-image:none}
 .mf-tool-card-art[data-tool-category="writing"],.mf-tool-card-art[data-tool-category="productivity"]{--object-bg:#e5efee}
 .tool-directory-card.mf-tool-card.mf-tool-card-art .mf-tool-art{background:light-dark(var(--object-bg,#edf0e9),#cbd0d5);border:1px solid #10182f0a}
 @media(hover:hover){.tool-directory-card.mf-tool-card.mf-tool-card-art:hover .mf-tool-art{box-shadow:0 4px 12px #17223818}}
+/* A short entrance on the two homepage actions and press response on touch. */
+@keyframes mf-object-settle {from{transform:translateY(6px) rotate(-10deg);opacity:0}to{transform:translateY(0) rotate(0);opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .mf-editorial-intro-actions .dim-icon{animation:mf-object-settle .65s cubic-bezier(.18,.75,.25,1) backwards}
+  :is(a,button):active .dim-icon{transform:scale(.91) rotate(3deg)}
+}
