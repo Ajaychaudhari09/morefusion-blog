@@ -6,19 +6,19 @@ import { usePathname } from "next/navigation";
 import { Icons } from "@/lib/icons";
 
 const mainLinks = [
-  { label: "Journal", href: "/blog", Icon: Icons.bookOpen },
-  { label: "Movies", href: "/blog/film", Icon: Icons.film },
-  { label: "OTT", href: "/blog/drama", Icon: Icons.video },
-  { label: "Comics", href: "/comics", Icon: Icons.layers },
+  { label: "Articles", href: "/blog", Icon: Icons.newspaper },
+  { label: "Movies", href: "/blog/film", Icon: Icons.movies },
+  { label: "Web series", href: "/blog/drama", Icon: Icons.tv },
+  { label: "Comics", href: "/comics", Icon: Icons.comics },
   { label: "Tools", href: "/tools", Icon: Icons.tool },
-  { label: "PDF", href: "/pdf-tools", Icon: Icons.fileText },
+  { label: "PDF", href: "/pdf-tools", Icon: Icons.files },
 ];
 const moreLinks = [
   {label:"Projects",href:"/projects",Icon:Icons.box,detail:"What we build"},
   {label:"Store",href:"/store",Icon:Icons.shoppingCart,detail:"Digital resources"},
   {label:"About",href:"/about",Icon:Icons.info,detail:"Meet MoreFusion"},
   {label:"Contact",href:"/contact",Icon:Icons.mail,detail:"Send feedback"},
-  {label:"Support",href:"/faq",Icon:Icons.bookOpen,detail:"Find help"},
+  {label:"Support",href:"/faq",Icon:Icons.support,detail:"Find help"},
   {label:"Account",href:"/account",Icon:Icons.user,detail:"Your library"},
   {label:"Studio",href:"/admin",Icon:Icons.edit,detail:"Editorial workspace"},
 ];

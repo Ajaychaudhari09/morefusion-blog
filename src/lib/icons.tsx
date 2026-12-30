@@ -84,6 +84,9 @@ import {
   Wrench,
   Book,
   Quote,
+  Newspaper, Clapperboard, Tv, BookOpenText, LifeBuoy, Files, Scissors, ImagePlus, FileImage,
+  LockKeyhole, ListChecks, Ruler, TextCursorInput, ListOrdered, HeartPulse, BadgePercent, ReceiptText,
+  FileCode2, FileSearch, MailPlus, Contact, Timer, Link2, Contrast, SquareStack, Paintbrush,
 } from "lucide-react";
 
 // Brand icons were removed in lucide-react 1.x.x, so we use SVGs
@@ -216,6 +219,12 @@ export const Icons = {
   quote: Quote || Fallback,
   tool: Wrench || Fallback,
   facebook: FacebookIcon,
+  newspaper: Newspaper, movies: Clapperboard, tv: Tv, comics: BookOpenText, support: LifeBuoy,
+  files: Files, scissors: Scissors, imagePlus: ImagePlus, fileImage: FileImage,
+  lockKeyhole: LockKeyhole, listChecks: ListChecks, ruler: Ruler, textCursor: TextCursorInput,
+  listOrdered: ListOrdered, heartPulse: HeartPulse, badgePercent: BadgePercent, receipt: ReceiptText,
+  fileCode: FileCode2, fileSearch: FileSearch, mailPlus: MailPlus, contact: Contact, timer: Timer,
+  link: Link2, contrast: Contrast, squareStack: SquareStack, paintbrush: Paintbrush,
 };
 
 /** Shared visual labels for journal sections; decorative, with adjacent text. */

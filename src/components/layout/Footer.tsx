@@ -3,14 +3,14 @@ import { Icons } from "@/lib/icons";
 
 const groups = [
   { title: "Explore", links: [
-    {label:"Journal",href:"/blog",Icon:Icons.bookOpen}, {label:"Movies",href:"/blog/film",Icon:Icons.film},
-    {label:"Web series",href:"/blog/drama",Icon:Icons.video}, {label:"Comics",href:"/comics",Icon:Icons.layers},
-    {label:"Tools",href:"/tools",Icon:Icons.tool}, {label:"PDF tools",href:"/pdf-tools",Icon:Icons.fileText},
+    {label:"Articles",href:"/blog",Icon:Icons.newspaper}, {label:"Movies",href:"/blog/film",Icon:Icons.movies},
+    {label:"Web series",href:"/blog/drama",Icon:Icons.tv}, {label:"Comics",href:"/comics",Icon:Icons.comics},
+    {label:"Tools",href:"/tools",Icon:Icons.tool}, {label:"PDF tools",href:"/pdf-tools",Icon:Icons.files},
     {label:"Projects",href:"/projects",Icon:Icons.box}, {label:"Store",href:"/store",Icon:Icons.shoppingCart},
   ] },
   { title: "MoreFusion", links: [
     {label:"About",href:"/about",Icon:Icons.info}, {label:"Contact",href:"/contact",Icon:Icons.mail},
-    {label:"Support",href:"/faq",Icon:Icons.bookOpen}, {label:"Account",href:"/account",Icon:Icons.user},
+    {label:"Support",href:"/faq",Icon:Icons.support}, {label:"Account",href:"/account",Icon:Icons.user},
   ] },
   { title: "Policies", links: [
     {label:"Privacy",href:"/privacy",Icon:Icons.shieldCheck}, {label:"Terms",href:"/terms",Icon:Icons.fileText},
@@ -24,7 +24,7 @@ export default function Footer() {
       <div className="site-footer-inner">
         <div className="site-footer-newsletter">
           <div><Link href="/" className="site-wordmark"><span className="wordmark-badge" aria-hidden="true">M</span>MoreFusion<span>.</span></Link><p>An independent journal and a toolkit for the open web.</p></div>
-          <section><h2>Keep learning</h2><p>New practical guides and tool tutorials in the journal.</p><Link className="edition-button" href="/blog"><Icons.bookOpen size={16} aria-hidden="true" /> Read latest articles →</Link></section>
+          <section><h2>Keep learning</h2><p>New practical guides and tool tutorials in the journal.</p><Link className="edition-button" href="/blog"><Icons.newspaper size={16} aria-hidden="true" /> Read latest articles <Icons.arrowRight size={16} aria-hidden="true"/></Link></section>
         </div>
         <div className="site-footer-links">
           {groups.map(({ title, links }) => <section key={title}><h2>{title}</h2>

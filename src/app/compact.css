@@ -222,3 +222,16 @@ html { scroll-behavior: auto; scroll-padding-top: 66px; }
   .site-controls .nav-menu-trigger{padding:.4rem .48rem}
   .site-sections .nav-link-pill{font-size:.60rem}
 }
+
+/* Lucide icon system: an editorial interface, not a collection of plain links. */
+.edition-home .fusion-hero h1{font-size:clamp(2.45rem,4.5vw,4.2rem);max-inline-size:13ch;line-height:1.02}
+.edition-home .fusion-hero-copy>.edition-kicker{letter-spacing:.13em;font-weight:650}
+.edition-home .fusion-hero .fusion-primary{border-radius:10px}
+.edition-home .fusion-hero .fusion-text-link{gap:7px}
+.edition-home .edition-section>header :is(h2,a){display:inline-flex;align-items:center;gap:6px}
+.edition-home .edition-section>header a svg{flex-shrink:0}
+.mf-pdf .mf-pdf-card-art svg{width:27px;height:27px;stroke:light-dark(#164dbe,#173b82);filter:none}
+.mf-pdf-hero-icon{display:grid;place-items:center;width:100px;height:100px;justify-self:end;background:#dcecff;border:1px solid #afc9f8;border-radius:24px;color:#1b52b9;box-shadow:inset 0 2px 0 white,0 5px 0 #97b6ef}
+.mf-pdf .mf-pdf-cta{display:grid;place-items:center}
+@media(max-width:660px){.edition-home .fusion-hero h1{font-size:clamp(2.25rem,8vw,3rem);max-inline-size:17ch}.mf-pdf-hero-icon{display:none}.edition-home .edition-section>header h2{gap:5px}}
+@media(max-width:420px){.site-sections .nav-link-pill{font-size:.61rem}.site-sections .nav-link-pill span:last-child{white-space:normal;text-align:center}}

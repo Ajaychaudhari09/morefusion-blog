@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icons } from "@/lib/icons";
-const pdfIcons = {"merge-pdf": Icons.layers, "jpg-to-pdf": Icons.fileText, "pdf-to-jpg": Icons.download, "split-pdf": Icons.scaling};
+export const pdfIcons = {"merge-pdf": Icons.files, "jpg-to-pdf": Icons.imagePlus, "pdf-to-jpg": Icons.fileImage, "split-pdf": Icons.scissors};
 
 export const pdfTools = [
   { slug: "merge-pdf", label: "Merge PDF", title: "Merge PDF files", action: "Combine documents", description: "Set the order of your PDFs and download them as one file.", format: "PDF → PDF", limits: "20 files · 25 MB each · 75 MB total · 300 pages total" },

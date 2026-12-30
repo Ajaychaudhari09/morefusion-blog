@@ -74,7 +74,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Clean and validate JSON code.',
     category: 'developer',
     tags: ['dev', 'json'],
-    icon: 'binary',
+    icon: 'fileJson',
     isTrending: true,
     difficulty: 'Intermediate',
     instructions: '1. Paste your raw JSON code into the editor.\n2. Click "Format" to prettify and validate.\n3. Copy the clean code or download it as a .json file.',
@@ -92,7 +92,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Secure, random password maker.',
     category: 'developer',
     tags: ['security', 'dev'],
-    icon: 'lock',
+    icon: 'lockKeyhole',
     isTrending: true,
     difficulty: 'Easy',
     instructions: '1. Choose your desired password length.\n2. Select options for uppercase, numbers, and symbols.\n3. Click "Generate" and copy your secure password.',
@@ -149,7 +149,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Create HTML forms easily.',
     category: 'developer',
     tags: ['web', 'dev'],
-    icon: 'formInput',
+    icon: 'listChecks',
     isNew: true,
     difficulty: 'Intermediate',
     seo: {
@@ -166,7 +166,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'All-in-one measurement converter.',
     category: 'converter',
     tags: ['utility', 'math'],
-    icon: 'scaling',
+    icon: 'ruler',
     isTrending: true,
     difficulty: 'Easy',
     instructions: '1. Select the unit type (Length, Weight, etc.).\n2. Enter the value and select the "From" and "To" units.\n3. View the converted result instantly.',
@@ -233,7 +233,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Placeholder text maker.',
     category: 'generator',
     tags: ['design', 'writing'],
-    icon: 'type',
+    icon: 'textCursor',
     difficulty: 'Easy',
     instructions: '1. Select the number of paragraphs, words, or lists you need.\n2. Choose whether to start with the standard "Lorem ipsum..." text.\n3. Click "Generate" and copy the resulting text to your clipboard.',
     explanation: 'Lorem Ipsum is the industry standard dummy text used since the 1500s. It provides a natural-looking distribution of letters, making it ideal for layout and design testing without distracting content.',
@@ -267,7 +267,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Advanced text analysis tool.',
     category: 'analysis',
     tags: ['writing', 'seo'],
-    icon: 'languages',
+    icon: 'listOrdered',
     difficulty: 'Easy',
     instructions: '1. Paste your text into the input area.\n2. The tool will instantly display the number of words, characters, and sentences.\n3. View advanced stats like reading time and speaking time.',
     explanation: 'Text analysis helps you meet word count requirements for essays, social media posts, or SEO content. Knowing the estimated reading time also helps in optimizing user experience for blog readers.',
@@ -284,7 +284,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Body Mass Index tool.',
     category: 'calculator',
     tags: ['health', 'utility'],
-    icon: 'activity',
+    icon: 'heartPulse',
     difficulty: 'Easy',
     instructions: '1. Select your preferred unit system (Metric or Imperial).\n2. Enter your height and weight.\n3. The tool will calculate your BMI and show your health category.',
     explanation: 'Body Mass Index (BMI) is a value derived from the mass and height of a person. It is used as a broad screening tool to identify whether an individual is underweight, healthy weight, overweight, or obese.',
@@ -302,7 +302,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Shopping savings tool.',
     category: 'calculator',
     tags: ['utility', 'finance'],
-    icon: 'tag',
+    icon: 'badgePercent',
     difficulty: 'Easy',
     seo: {
       title: 'Online Discount Calculator | MoreFusion Utility',
@@ -317,7 +317,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Tax calculation tool.',
     category: 'calculator',
     tags: ['finance', 'utility'],
-    icon: 'calculator',
+    icon: 'receipt',
     difficulty: 'Easy',
     seo: {
       title: 'Online GST & Tax Calculator | MoreFusion Finance',
@@ -347,7 +347,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Markdown editor with GFM preview.',
     category: 'writing',
     tags: ['dev', 'writing'],
-    icon: 'fileJson',
+    icon: 'fileCode',
     difficulty: 'Intermediate',
     seo: {
       title: 'Live Markdown Previewer & Editor | MoreFusion',
@@ -377,7 +377,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Number system converter.',
     category: 'converter',
     tags: ['dev', 'math'],
-    icon: 'terminal',
+    icon: 'binary',
     difficulty: 'Intermediate',
     seo: {
       title: 'Binary, Decimal, Hex Converter | MoreFusion DevTools',
@@ -407,7 +407,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Box shadow designer.',
     category: 'generator',
     tags: ['design', 'web'],
-    icon: 'box',
+    icon: 'squareStack',
     difficulty: 'Easy',
     seo: {
       title: 'CSS Box Shadow Generator | MoreFusion Design',
@@ -422,7 +422,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Gradient code maker.',
     category: 'generator',
     tags: ['design', 'web'],
-    icon: 'layers',
+    icon: 'paintbrush',
     difficulty: 'Easy',
     seo: {
       title: 'CSS Gradient Generator | MoreFusion Design',
@@ -452,7 +452,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Rule-based resume feedback.',
     category: 'analysis',
     tags: ['career', 'jobs'],
-    icon: 'search',
+    icon: 'fileSearch',
     isTrending: true,
     difficulty: 'Intermediate',
     processingLocation: 'local',
@@ -469,7 +469,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Draft a cover letter from your own details.',
     category: 'analysis',
     tags: ['career', 'jobs', 'writing'],
-    icon: 'fileText',
+    icon: 'mailPlus',
     difficulty: 'Intermediate',
     processingLocation: 'local',
     seo: {
@@ -485,7 +485,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'LinkedIn profile enhancer.',
     category: 'analysis',
     tags: ['career', 'social'],
-    icon: 'user',
+    icon: 'contact',
     difficulty: 'Easy',
     processingLocation: 'local',
     seo: {
@@ -501,7 +501,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Simple EMI calculator.',
     category: 'calculator',
     tags: ['finance', 'utility'],
-    icon: 'calculator',
+    icon: 'banknote',
     difficulty: 'Easy',
     seo: {
       title: 'Online EMI & Loan Calculator | MoreFusion Finance',
@@ -531,7 +531,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Calculate time differences easily.',
     category: 'calculator',
     tags: ['utility', 'time', 'productivity'],
-    icon: 'clock',
+    icon: 'timer',
     difficulty: 'Easy',
     seo: {
       title: 'Free Online Time Duration Calculator | MoreFusion',
@@ -546,7 +546,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     shortDescription: 'Local browser-based notes.',
     category: 'productivity',
     tags: ['utility', 'productivity', 'writing'],
-    icon: 'edit',
+    icon: 'stickyNote',
     isNew: true,
     difficulty: 'Easy',
     seo: {
@@ -558,14 +558,14 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     slug: 'url-encoder', title: 'URL Encoder & Decoder', description: 'Percent-encode or decode an individual URL component and form data.',
     shortDescription: 'Encode query values and decode URL components.', category: 'converter', tags: ['dev','url','encoding'],
-    icon: 'code', difficulty: 'Easy', isNew: true,
+    icon: 'link', difficulty: 'Easy', isNew: true,
     instructions: '1. Choose Encode or Decode.\n2. Paste one URL component.\n3. Copy the result; enable form-style spaces only when needed.',
     seo: {title:'URL Encoder and Decoder | MoreFusion', description:'Encode and decode URL components, Unicode text, and query values in your browser.', keywords:['url encoder','url decoder','percent encoding']}
   },
   {
     slug: 'contrast-checker', title: 'Color Contrast Checker', description:'Calculate the WCAG contrast ratio of two opaque colors.',
     shortDescription:'Test text contrast against WCAG AA and AAA thresholds.', category:'developer', tags:['design','accessibility','color'],
-    icon:'activity', difficulty:'Easy', isNew:true,
+    icon:'contrast', difficulty:'Easy', isNew:true,
     instructions:'1. Enter foreground and background HEX colors.\n2. Check the ratio and AA or AAA thresholds.\n3. Swap colors or try new values.',
     seo:{title:'WCAG Color Contrast Checker | MoreFusion',description:'Check color contrast ratios for normal and large text with WCAG AA and AAA thresholds.',keywords:['contrast checker','wcag contrast','accessibility']}
   }

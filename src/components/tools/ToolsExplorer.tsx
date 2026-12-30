@@ -107,7 +107,7 @@ export default function ToolsExplorer({
         </div>
 
         <label className="mf-tool-filter-select">
-          <span>Category</span>
+          <span className="mf-icon-label"><Icons.filter size={16} aria-hidden="true"/> Category</span>
           <select value={activeTab} onChange={(event) => setActiveTab(event.target.value)}>
             <option value="all">All tools ({allTools.length})</option>
             {categories.filter((cat) => (toolsByCategory[cat.id]?.length ?? 0) > 0).map((cat) =>
@@ -122,11 +122,12 @@ export default function ToolsExplorer({
             aria-pressed={activeTab === "all"}
             className={`tools-pill ${activeTab === "all" ? "tools-pill-active" : ""}`}
           >
-            All ({allTools.length})
+            <Icons.grid size={15} aria-hidden="true"/> All ({allTools.length})
           </button>
           {categories.map((cat) => {
             const count = (toolsByCategory[cat.id] || []).length;
             if (count === 0) return null;
+            const Icon = Icons[cat.icon as keyof typeof Icons] || Icons.tool;
             return (
               <button
                 key={cat.id}
@@ -135,7 +136,7 @@ export default function ToolsExplorer({
                 aria-pressed={activeTab === cat.id}
                 className={`tools-pill ${activeTab === cat.id ? "tools-pill-active" : ""}`}
               >
-                {cat.title} ({count})
+                <Icon size={15} aria-hidden="true"/> {cat.title} ({count})
               </button>
             );
           })}
@@ -154,7 +155,7 @@ export default function ToolsExplorer({
               }}
               className="edition-button"
             >
-              Reset filters
+              <Icons.refresh size={15} aria-hidden="true"/> Reset filters
             </button>
           </div>
 

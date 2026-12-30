@@ -150,3 +150,7 @@
   .article-icon-button {min-width:40px;width:40px;}
   .article-breadcrumb a {min-height:42px;}
 }
+
+.story-copy > .edition-kicker {display:inline-flex;align-items:center;gap:5px;width:fit-content;}
+.story-copy > .edition-kicker svg,.story-copy .edition-meta svg {flex-shrink:0;color:var(--mark);}
+.mf-card-time {display:inline-flex;align-items:center;gap:4px;margin-inline-start:5px;}
