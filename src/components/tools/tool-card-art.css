@@ -165,3 +165,25 @@
 }
 .edition .mf-tool-directory .tools-controls-glass .tools-pill-active{box-shadow:none}
 .edition .mf-tool-directory .tools-search-input{padding-inline-end:28px}
+
+/* Search has highest priority; the filter rail stays a secondary control. */
+.edition .mf-tool-directory.tools-explorer{gap:18px 24px}
+.mf-tool-directory .mf-search-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1.65fr);gap:15px;align-items:center;background:var(--recessed);border:1px solid var(--rule);border-radius:9px;padding:13px 17px;}
+.mf-search-label strong{font-size:1.04rem;font-weight:650;display:block;color:var(--ink)}
+.mf-search-label small{font-size:.78rem;display:block;margin-top:3px;color:var(--caption)}
+.mf-search-row .tools-search-wrap{width:100%;margin:0;min-width:0}
+.mf-search-row .tools-search-input{border-radius:7px;background:var(--sheet);border:1px solid var(--rule);min-height:48px;color:var(--ink);padding-inline-end:34px}
+.mf-search-row .tools-search-input:focus{border-color:var(--mark);outline:2px solid var(--mark-tint);box-shadow:none}
+.edition .mf-tool-directory .tools-controls-glass{background:var(--recessed)}
+.edition .mf-tool-directory .tools-controls-glass .tools-pill-active{background:#183B6B;color:white;border-left:3px solid #ed9a83;box-shadow:none}
+.edition .mf-tool-directory .tools-controls-glass .tools-pill-active:hover{color:white;background:#102B50}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art{--feature:#183B6B;--feature-sub:#E3ECFA;background:var(--feature);color:white;border:0;border-radius:10px;min-height:164px}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art:nth-child(1){background:#183B6B;--feature-sub:#E3ECFA}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art:nth-child(2){background:#23574C;--feature-sub:#E4F4ED}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art:nth-child(3){background:#844436;--feature-sub:#FFEBE2}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art :is(h3,a,.tool-directory-go){color:white}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art :is(.tool-directory-desc,.tool-directory-meta){color:var(--feature-sub)}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art:hover{box-shadow:0 6px 16px #102B5030}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-art{--dim-size:66px;width:70px;height:70px}
+.edition .mf-tool-directory .mf-featured-utilities .tools-group-head p{font-size:.8rem;color:var(--caption);margin:4px 0 0}
+@media(max-width:640px){.mf-tool-directory .mf-search-row{grid-template-columns:1fr;padding:12px;gap:8px}.mf-search-label small{display:none}.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art{min-height:0;grid-template-columns:64px minmax(0,1fr)}.edition .mf-tool-directory .mf-featured-utilities .mf-tool-art{--dim-size:56px;width:62px;height:62px}}

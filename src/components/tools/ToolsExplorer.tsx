@@ -83,12 +83,13 @@ export default function ToolsExplorer({
   return (
     <div className="tools-explorer mf-tool-directory">
       <React.Suspense fallback={null}><SearchParamSync onChange={setSearchQuery}/></React.Suspense>
-      <div className="tools-controls-glass">
+      <div className="mf-search-row">
+        <div className="mf-search-label"><strong>What do you need to do?</strong><small>Find a calculator, formatter, generator or converter.</small></div>
         <div className="tools-search-wrap">
           <Icons.search className="tools-search-icon" size={18} aria-hidden="true" />
           <input
             type="search"
-            placeholder="Find a tool…"
+            placeholder="Try JSON, password or percentage…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="tools-search-input"
@@ -105,7 +106,8 @@ export default function ToolsExplorer({
             </button>
           )}
         </div>
-
+      </div>
+      <div className="tools-controls-glass">
         <label className="mf-tool-filter-select">
           <span className="mf-icon-label"><Icons.filter size={16} aria-hidden="true"/> Category</span>
           <select value={activeTab} onChange={(event) => setActiveTab(event.target.value)}>
@@ -200,7 +202,7 @@ export default function ToolsExplorer({
               group.tools.length > 0 && (
                 <section key={group.title} className="tools-group mf-featured-utilities">
                   <div className="tools-group-head">
-                    <h2>{group.title}</h2>
+                    <div><h2>{group.title}</h2><p>Quick access to frequently featured utilities.</p></div>
                   </div>
                   <div className="tools-quick-grid">
                     {group.tools.map((tool) => (

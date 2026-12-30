@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { getToolDirectory } from "@/lib/platform/tool-metadata";
 import ToolsExplorer from "@/components/tools/ToolsExplorer";
+import DimensionalIcon from "@/components/ui/DimensionalIcon";
 import { Icons } from "@/lib/icons";
 import type { Metadata } from "next";
 
@@ -34,15 +35,14 @@ export default async function ToolsPage() {
     <main className="edition mf-tool-hub">
       <header className="fusion-hub-header fusion-tools-header mf-tool-hub-heading">
         <div>
-          <p className="edition-kicker">MoreFusion Tools · {tools.length} Utilities</p>
+          <p className="edition-kicker">MOREFUSION / UTILITIES</p>
           <h1>Free online tools</h1>
+          <p className="mf-tools-intro">Find the right utility for code, documents, numbers and everyday tasks.</p>
         </div>
         <div className="tools-header-aside">
-          <p>
-            Find the right tool. No installation needed.
-          </p>
+          <span className="mf-tools-count"><DimensionalIcon name="tool"/><span><strong>{tools.length} browser tools</strong><small>Choose a task to get started.</small></span></span>
           <Link href="/pdf-tools" className="edition-button mf-tools-to-pdf">
-            <Icons.files size={18} aria-hidden="true"/> PDF Tools <Icons.arrowRight size={16} aria-hidden="true"/>
+            <Icons.files size={18} aria-hidden="true"/> PDF workspace <Icons.arrowRight size={16} aria-hidden="true"/>
           </Link>
         </div>
       </header>

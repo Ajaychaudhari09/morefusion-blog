@@ -10,3 +10,4 @@ MoreFusion uses white and charcoal as the dominant surfaces, light gray for grou
 - [Flux Academy: The details that make or break your web design](https://www.youtube.com/watch?v=Ncpr1QKChL4), 0:28, 2:47, 4:34, 5:18: use necessary space, an 8px grid, tonal contrast, and cohesive iconography.
 
 Regenerate the atlas: from the repository root, run `python scripts/fluent-icons/fetch.py` and `python scripts/fluent-icons/pack.py` (Pillow required). The prior sprite remains available for cached pages; new pages use tool-objects-v2.webp.
+- [Flux Academy: How to Choose Colors](https://www.youtube.com/watch?v=KMS3VwGh3HY), 0:39, 2:00, 4:12: assign dominant and secondary colors purposefully, then apply them with consistent roles. The two workspaces reserve navy for orientation and use distinct hues for operation types.
