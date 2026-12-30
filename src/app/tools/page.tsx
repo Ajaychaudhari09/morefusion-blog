@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { getToolDirectory } from "@/lib/platform/tool-metadata";
 import ToolsExplorer from "@/components/tools/ToolsExplorer";
+import { Icons } from "@/lib/icons";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -34,14 +35,14 @@ export default async function ToolsPage() {
       <header className="fusion-hub-header fusion-tools-header mf-tool-hub-heading">
         <div>
           <p className="edition-kicker">MoreFusion Tools · {tools.length} Utilities</p>
-          <h1>Browser utilities</h1>
+          <h1>Free online tools</h1>
         </div>
         <div className="tools-header-aside">
           <p>
-            Format, calculate, convert, or generate.
+            Find the right tool. No installation needed.
           </p>
           <Link href="/pdf-tools" className="edition-button mf-tools-to-pdf">
-            PDF Studio <span aria-hidden="true">→</span>
+            <Icons.files size={18} aria-hidden="true"/> PDF Tools <Icons.arrowRight size={16} aria-hidden="true"/>
           </Link>
         </div>
       </header>

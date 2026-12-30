@@ -235,3 +235,14 @@ html { scroll-behavior: auto; scroll-padding-top: 66px; }
 .mf-pdf .mf-pdf-cta{display:grid;place-items:center}
 @media(max-width:660px){.edition-home .fusion-hero h1{font-size:clamp(2.25rem,8vw,3rem);max-inline-size:17ch}.mf-pdf-hero-icon{display:none}.edition-home .edition-section>header h2{gap:5px}}
 @media(max-width:420px){.site-sections .nav-link-pill{font-size:.61rem}.site-sections .nav-link-pill span:last-child{white-space:normal;text-align:center}}
+
+/* Directory access comes before decorative whitespace. */
+.edition.mf-tool-hub{padding-block-start:clamp(12px,2.2vw,28px)}
+.mf-tool-hub .mf-tool-hub-heading{min-height:0;padding:clamp(18px,3vw,32px);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.mf-tool-hub .mf-tool-hub-heading h1{font-size:clamp(2.25rem,4vw,3.5rem);margin:6px 0 0;max-width:none}
+.mf-tool-hub .tools-header-aside{justify-content:flex-end}
+.mf-tool-hub .tools-header-aside p{margin:0}
+.mf-tool-directory .tools-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mf-tool-directory .tools-groups-stack{gap:1.1rem}
+@media(max-width:900px){.mf-tool-directory .tools-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.mf-tool-hub .mf-tool-hub-heading{display:block;padding:14px;min-height:0;margin-bottom:12px}.mf-tool-hub .tools-header-aside{justify-content:flex-start;margin-top:8px}.mf-tool-directory .tools-quick-grid{grid-template-columns:1fr}}
