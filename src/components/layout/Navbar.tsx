@@ -12,13 +12,13 @@ const mainLinks = [
   { label: "PDF", href: "/pdf-tools", Icon: Icons.sparkles },
 ];
 const moreLinks = [
-  ["Projects", "/projects"],
-  ["Store", "/store"],
-  ["About", "/about"],
-  ["Contact", "/contact"],
-  ["Support", "/faq"],
-  ["Account", "/account"],
-  ["Studio", "/admin"],
+  {label:"Projects",href:"/projects",Icon:Icons.box},
+  {label:"Store",href:"/store",Icon:Icons.shoppingCart},
+  {label:"About",href:"/about",Icon:Icons.info},
+  {label:"Contact",href:"/contact",Icon:Icons.mail},
+  {label:"Support",href:"/faq",Icon:Icons.bookOpen},
+  {label:"Account",href:"/account",Icon:Icons.user},
+  {label:"Studio",href:"/admin",Icon:Icons.edit},
 ];
 
 export default function Navbar() {
@@ -90,7 +90,7 @@ export default function Navbar() {
             </summary>
             <div className="site-menu">
               <div className="site-menu-secondary">
-              {moreLinks.map(([label, href]) => (
+              {moreLinks.map(({label, href, Icon}) => (
                 <Link
                   key={href}
                   href={href}
@@ -99,7 +99,7 @@ export default function Navbar() {
                     if (menu.current) menu.current.open = false;
                   }}
                 >
-                  <span>{label}</span>
+                  <Icon size={15} aria-hidden="true" /> <span>{label}</span>
                 </Link>
               ))}
               </div>

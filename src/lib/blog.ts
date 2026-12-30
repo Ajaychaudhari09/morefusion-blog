@@ -288,3 +288,24 @@ export function getPostsByCategorySlug(categorySlug: string): Post[] {
   const slugLower = categorySlug.toLowerCase();
   return getAllPosts().filter((post) => toSlug(post.category).toLowerCase() === slugLower);
 }
+
+// Keep navigation and metadata on the same 9-item archive page.
+export const ARCHIVE_PAGE_SIZE = 9;
+export function archivePageNumber(requestedPage: string | string[] | undefined, count: number) {
+  const value = typeof requestedPage === "string" && /^\d+$/.test(requestedPage) ? Number(requestedPage) : 1;
+  return Number.isSafeInteger(value) ? Math.max(1, Math.min(Math.max(1, Math.ceil(count / ARCHIVE_PAGE_SIZE)), value)) : 1;
+}
+export function archiveCanonical(path: string, page: number) {
+  return "https://morefusion.in" + path + (page > 1 ? "?page=" + page : "");
+}
+
+/** Use raster derivatives of our SVG illustrations for social preview clients. */
+export function getArticleSocialImage(image?: string): string {
+  if (!image) return "https://morefusion.in/logo.png";
+  if (/^\/blog\/[a-zA-Z0-9_-]+\.svg$/.test(image)) {
+    const jpg = image.replace(/\.svg$/, ".jpg");
+    return fs.existsSync(path.join(process.cwd(),"public",jpg)) ? "https://morefusion.in" + jpg : "https://morefusion.in/logo.png";
+  }
+  if (/\.svg(?:\?|$)/i.test(image)) return "https://morefusion.in/logo.png";
+  return image.startsWith("/") ? "https://morefusion.in" + image : image;
+}

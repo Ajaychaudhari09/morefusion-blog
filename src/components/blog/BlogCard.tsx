@@ -3,6 +3,7 @@ import Link from "next/link";
 import StoryCover from "./StoryCover";
 import { toSlug } from "@/lib/utils";
 import type { Post } from "@/lib/blog";
+import { topicLabel } from "@/lib/icons";
 
 type BlogCardPost = Pick<Post, "slug" | "title" | "excerpt" | "date" | "category" | "readingTime" | "image">;
 
@@ -22,7 +23,7 @@ export default function BlogCard({ post, priority, lead, headingLevel, journal =
     <article className={`story-card${lead ? " story-card-lead" : ""}${journal ? " journal-card" : ""}${compact ? " journal-card-compact" : ""}`}>
       {(post.image || journal) && <StoryCover href={journal ? undefined : `/blog/${post.slug}`} image={post.image} category={journal ? post.category : undefined} priority={priority} lead={lead} compact={compact} />}
       <div className="story-copy">
-        <Link className="edition-kicker" href={`/blog/${toSlug(post.category)}`}>{post.category}</Link>
+        <Link className="edition-kicker" href={`/blog/${toSlug(post.category)}`}>{topicLabel(post.category)}</Link>
         <Heading><Link className={journal ? "journal-card-link" : undefined} href={`/blog/${post.slug}`}>{post.title}</Link></Heading>
         <p>{post.excerpt}</p>
         <p className="edition-meta">

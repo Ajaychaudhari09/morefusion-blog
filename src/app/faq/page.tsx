@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icons } from "@/lib/icons";
 import FAQClient from "@/components/features/FAQClient";
 
 export const metadata: Metadata = {
@@ -18,9 +19,9 @@ export default function FaqPage() {
       </header>
       <FAQClient />
       <section className="mf-info-panel mf-help-contact">
-        <h2>Still stuck?</h2>
+        <h2><Icons.info size={18} aria-hidden="true"/> Still stuck?</h2>
         <p>Include the link and what you expected to happen. Leave out private files and passwords.</p>
-        <Link href="/contact">Contact MoreFusion <span aria-hidden="true">→</span></Link>
+        <Link href="/contact"><Icons.mail size={16} aria-hidden="true"/> Contact MoreFusion <span aria-hidden="true">→</span></Link>
       </section>
     </main>
   );

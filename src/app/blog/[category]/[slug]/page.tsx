@@ -6,7 +6,7 @@ import ArticleCover from "@/components/blog/ArticleCover";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
-import { getAllPosts, getAllPostsAsync, getPostBySlugAsync, toSlug } from "@/lib/blog";
+import { getAllPosts, getAllPostsAsync, getPostBySlugAsync, toSlug, getArticleSocialImage } from "@/lib/blog";
 import { notFound } from "next/navigation";
 import ArticleMarkdown from "@/components/platform/ArticleMarkdown";
 import BlogCard from "@/components/blog/BlogCard";
@@ -65,14 +65,13 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
       siteName: "MoreFusion",
       images: [
         {
-          url: post.image || "https://morefusion.in/logo.png",
-          width: 1200,
-          height: 630,
-          alt: post.title || 'Blog post image',
+          url: getArticleSocialImage(post.image),
+          alt: post.imageAlt || post.title || 'Blog post image',
         }
       ],
       type: "article",
     },
+    twitter: { card: "summary_large_image", title: post.seoTitle || post.title, description: post.seoDescription || post.excerpt, images: [getArticleSocialImage(post.image)] },
     alternates: {
       canonical: url,
     },
@@ -98,8 +97,8 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
   const categoryMapping: Record<string, string> = {
     ai: "AI Tools",
     coding: "Web Dev",
-    film: "Pop Culture",
-    drama: "Pop Culture",
+    film: "Movies",
+    drama: "Web series",
     health: "Fitness Tech",
     news: "Tech News",
     shopping: "Gadgets",
@@ -111,7 +110,7 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
-    "image": post.image ? [post.image.startsWith("http") ? post.image : `https://morefusion.in${post.image}`] : ["https://morefusion.in/logo.png"],
+    "image": [getArticleSocialImage(post.image)],
     "datePublished": post.date ? new Date(post.date).toISOString() : new Date().toISOString(),
     "dateModified": post.updatedAt || (post.date ? new Date(post.date).toISOString() : new Date().toISOString()),
     "author": {
@@ -134,9 +133,18 @@ export default async function BlogPost({ params }: { params: Promise<{ category:
     }
   };
 
+  const breadcrumbs = {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    itemListElement:[
+      {"@type":"ListItem",position:1,name:"Journal",item:"https://morefusion.in/blog"},
+      {"@type":"ListItem",position:2,name:categoryDisplay,item:`https://morefusion.in/blog/${categorySlug}`},
+      {"@type":"ListItem",position:3,name:post.title,item:`https://morefusion.in/blog/${fullSlug}`},
+    ]
+  };
   return (
     <main className="edition reading-page journal-reading">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd,breadcrumbs]).replace(/</g, "\\u003c") }} />
       <ReadingProgress />
       <article>
         <nav aria-label="Breadcrumb" className="edition-topics">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icons } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return <main className="edition policy-page">
-    <header><p className="edition-kicker">MoreFusion policies</p><h1 className="edition-heading">Privacy policy</h1></header>
+    <header><p className="edition-kicker">MoreFusion policies</p><h1 className="edition-heading mf-icon-label"><Icons.shieldCheck aria-hidden="true" /> Privacy policy</h1></header>
     <p>This page describes the information MoreFusion uses to provide its articles, comics, browser tools, and account features.</p>
     <section><h2>Browser tools</h2><p>Calculations, conversions, and document processing run in your browser. Some tools keep settings, history, or drafts in browser storage so you can return to them on the same device. Clearing site data removes those local records.</p></section>
     <section><h2>Accounts and reading</h2><p>If you create an account, Supabase handles sign-in and session cookies. MoreFusion stores your account identifier with actions you take while signed in, such as saving comic bookmarks, recording chapter progress, and placing orders. Some reading positions and saved articles are kept on your device.</p></section>

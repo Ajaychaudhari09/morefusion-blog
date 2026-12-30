@@ -50,11 +50,13 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
       description: tool.seo.description,
       url: url,
       type: "website",
+      images: ["https://morefusion.in/logo.png"],
     },
     twitter: {
       card: "summary_large_image",
       title: tool.seo.title,
       description: tool.seo.description,
+      images: ["https://morefusion.in/logo.png"],
     },
   };
 }
@@ -79,7 +81,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     "@type": "SoftwareApplication",
     "name": tool.title,
     "description": tool.description,
-    "applicationCategory": "BusinessApplication",
+    "applicationCategory": ["developer", "formatter"].includes(tool.category) ? "DeveloperApplication" : ["calculator", "converter", "generator", "productivity", "writing"].includes(tool.category) ? "UtilitiesApplication" : "BusinessApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript. Requires HTML5.",
     "offers": {
@@ -87,7 +89,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
       "price": "0",
       "priceCurrency": "USD"
     },
-    "features": tool.shortDescription,
+    "featureList": tool.shortDescription,
     "publisher": {
       "@type": "Organization",
       "name": "MoreFusion",

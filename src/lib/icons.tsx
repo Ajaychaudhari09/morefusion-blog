@@ -217,3 +217,18 @@ export const Icons = {
   tool: Wrench || Fallback,
   facebook: FacebookIcon,
 };
+
+/** Shared visual labels for journal sections; decorative, with adjacent text. */
+export function TopicIcon({ topic, size = 16 }: {topic: string; size?: number}) {
+  const key = topic.toLowerCase();
+  const Icon = key === "ai" ? Icons.cpu : key === "coding" ? Icons.code
+    : key === "film" ? Icons.film : key === "drama" ? Icons.video
+    : key === "health" ? Icons.heart : key === "shopping" ? Icons.shoppingCart
+    : key === "news" ? Icons.fileText : key === "all" ? Icons.grid : Icons.bookOpen;
+  return <Icon size={size} aria-hidden="true" />;
+}
+
+export function topicLabel(topic: string) {
+  const key = topic.toLowerCase();
+  return key === "film" ? "Movies" : key === "drama" ? "Web series" : topic;
+}

@@ -3,7 +3,10 @@ import Link from "next/link";
 import { PdfStudioNav, pdfTools } from "./workspace";
 
 export const metadata: Metadata = {
-  openGraph: {url:"https://morefusion.in/pdf-tools", title:"PDF Studio | MoreFusion"},
+  openGraph: {url: 'https://morefusion.in/pdf-tools', title: 'PDF Studio — Merge, split and convert files', description: 'Merge PDF files, extract selected pages, turn images into PDF or export PDF pages to JPG locally.', images: ["https://morefusion.in/logo.png"]},
+  twitter: {card:"summary_large_image",title: 'PDF Studio — Merge, split and convert files',description: 'Merge PDF files, extract selected pages, turn images into PDF or export PDF pages to JPG locally.',images:["https://morefusion.in/logo.png"]},
+
+
   title: "PDF Studio | Merge, split and convert PDF files",
   description: "Merge PDF files, extract selected pages, turn JPG, PNG or WebP into PDF, or save PDF pages as JPG. The tools process your files on your device.",
   alternates: { canonical: "https://morefusion.in/pdf-tools" },

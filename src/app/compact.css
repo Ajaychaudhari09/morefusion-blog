@@ -152,3 +152,13 @@ html { scroll-behavior: auto; scroll-padding-top: 66px; }
 .mf-editorial-panel { margin-top:16px; }
 .mf-editorial-panel h2 { display:flex; gap:10px; align-items:center; }
 .site-footer-newsletter .edition-button { display:inline-flex; align-items:center; gap:8px; min-height:44px; }
+
+/* Consistent visual signposts; keep labels and responsive spacing. */
+.edition-topics a,.edition-pager a,.mf-pdf-nav a,.mf-pdf-private,.mf-icon-label,.site-menu-secondary a{display:inline-flex;align-items:center;gap:7px}
+.edition-topics a svg,.edition-pager a svg,.mf-pdf-nav a svg,.mf-icon-label svg,.site-menu-secondary a svg,.mf-launch-icon{flex-shrink:0}
+.mf-launch-item .mf-launch-icon{width:18px;height:18px;color:#1d5abb}
+.mf-launch-item strong{flex:1}
+.mf-faq-question{display:inline-flex!important;align-items:center;gap:8px;font:inherit!important;color:inherit!important;margin:0!important}
+.mf-faq-question svg{flex-shrink:0}
+.mf-help-results details > .mf-icon-label{display:inline-flex;align-items:center;gap:5px}
+@media(max-width:660px){.edition-topics a{gap:4px}.edition-topics a svg{width:14px;height:14px}.mf-launch-item .mf-launch-icon{width:15px;height:15px}}

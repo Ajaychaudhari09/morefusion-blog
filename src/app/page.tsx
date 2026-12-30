@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BlogCard from "@/components/blog/BlogCard";
 import ToolCard from "@/components/tools/ToolCard";
+import { Icons, TopicIcon, topicLabel } from "@/lib/icons";
 import { getAllPostsAsync, toSlug } from "@/lib/blog";
 import { getToolDirectory } from "@/lib/platform/tool-metadata";
 
@@ -48,16 +49,19 @@ export default async function Home() {
         <div className="mf-hero-launch">
           <p className="edition-kicker">Quick launch</p>
           <div className="mf-hero-launch-grid">
-            {highlightedTools.map(tool => <Link className="mf-launch-item" key={tool.slug} href={`/tools/${tool.slug}`}><strong>{tool.title}</strong><span aria-hidden="true">→</span></Link>)}
+            {highlightedTools.map(tool => {
+              const Icon = Icons[tool.icon as keyof typeof Icons] || Icons.tool;
+              return <Link className="mf-launch-item" key={tool.slug} href={`/tools/${tool.slug}`}><Icon className="mf-launch-icon" aria-hidden="true"/><strong>{tool.title}</strong><span aria-hidden="true">→</span></Link>;
+            })}
           </div>
           <Link className="fusion-text-link" href="/pdf-tools">Explore PDF tools <span aria-hidden="true">→</span></Link>
         </div>
       </section>
       <nav className="edition-topics mf-home-topics" aria-label="Journal topics" style={{ marginTop: 0 }}>
-        <Link href="/blog">All articles</Link>
+        <Link href="/blog"><TopicIcon topic="all"/> All articles</Link>
         {topics.map(([slug, label]) => (
           <Link key={slug} href={`/blog/${slug}`}>
-            {label}
+            <TopicIcon topic={slug}/> {topicLabel(label)}
           </Link>
         ))}
       </nav>
