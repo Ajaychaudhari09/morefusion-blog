@@ -101,3 +101,65 @@
  .edition .tool-directory-card.mf-tool-card.mf-tool-card-art .tool-directory-body{min-height:0;padding-right:20px}
  .edition .mf-tool-card-art .tool-directory-go{right:10px;top:16px}
 }
+
+/* Desktop directory: category navigation + a curated workspace, not a wall of tiles.
+   The filtered state uses the same list so the interaction does not jump. */
+.mf-tool-directory .mf-tool-rail-title {
+  display:flex;align-items:center;gap:7px;margin:12px 4px 5px;
+  color:var(--caption);font:650 .76rem/1.3 var(--sans);
+}
+.edition .mf-tool-directory.tools-explorer {
+  display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start;
+}
+.edition .mf-tool-directory .tools-controls-glass{
+  position:sticky;top:82px;align-self:start;padding:12px;background:var(--sheet);
+  border:1px solid var(--rule);border-radius:8px;min-width:0;
+}
+.edition .mf-tool-directory .tools-controls-glass .tools-filter-pills.mf-tool-filter-desktop{
+  display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:0;
+}
+.edition .mf-tool-directory .tools-controls-glass .tools-pill{
+  display:flex;align-items:center;justify-content:flex-start;gap:7px;
+  border:0;border-radius:5px;background:transparent;min-height:40px;padding:6px 8px;
+  color:var(--ink);font:600 .83rem/1.2 var(--sans);text-align:left;
+}
+.edition .mf-tool-directory .tools-controls-glass .tools-pill:hover{background:var(--recessed)}
+.edition .mf-tool-directory .tools-controls-glass .tools-pill-active{
+  background:var(--mark-tint);color:var(--mark);font-weight:650;
+}
+.edition .mf-tool-directory .tools-groups-stack{min-width:0;gap:24px}
+.edition .mf-tool-directory .tools-group:not(.mf-featured-utilities) .tools-quick-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;background:var(--sheet);
+  border-top:1px solid var(--rule);
+}
+.edition .mf-tool-directory .tools-group:not(.mf-featured-utilities) .tool-directory-card.mf-tool-card.mf-tool-card-art{
+  display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;
+  min-height:82px;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:9px 27px 9px 4px;
+  background:transparent;
+}
+.edition .mf-tool-directory .tools-group:not(.mf-featured-utilities) .mf-tool-art{
+  --dim-size:46px;width:48px;height:48px;
+}
+.edition .mf-tool-directory .tools-group:not(.mf-featured-utilities) .tool-directory-body{min-height:0;align-content:center;gap:3px;}
+.edition .mf-tool-directory .tools-group:not(.mf-featured-utilities) .tool-directory-go{right:4px;top:14px}
+.edition .mf-tool-directory .tools-group:not(.mf-featured-utilities) .tool-directory-meta{font-size:.7rem}
+.edition .mf-tool-directory .tools-group:not(.mf-featured-utilities) .mf-tool-card-art:hover{background:var(--recessed);box-shadow:none}
+.edition .mf-tool-directory .mf-featured-utilities .tools-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art{min-height:164px;background:var(--recessed);border-color:transparent;}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art:nth-child(1){background:light-dark(#f4eff8,#302a38)}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art:nth-child(2){background:light-dark(#f8f0df,#332e25)}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art:nth-child(3){background:light-dark(#eaf3eb,#25352d)}
+.edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art:hover{border-color:var(--mark)}
+@media(max-width:950px){
+ .edition .mf-tool-directory.tools-explorer{grid-template-columns:minmax(0,1fr);gap:12px;}
+ .edition .mf-tool-directory .tools-controls-glass{position:static;display:grid;gap:7px}
+ .edition .mf-tool-directory .tools-controls-glass .tools-filter-pills.mf-tool-filter-desktop{flex-direction:row;flex-wrap:wrap;align-items:center}
+ .edition .mf-tool-directory .tools-controls-glass .tools-pill{min-height:36px;border:1px solid var(--rule)}
+ .mf-tool-directory .mf-tool-rail-title{display:none}
+}
+@media(max-width:640px){
+ .edition .mf-tool-directory .tools-controls-glass .tools-filter-pills.mf-tool-filter-desktop{display:none}
+ .edition .mf-tool-directory .tools-group:not(.mf-featured-utilities) .tools-quick-grid,.edition .mf-tool-directory .mf-featured-utilities .tools-quick-grid{grid-template-columns:1fr}
+ .edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art{min-height:0;grid-template-columns:58px minmax(0,1fr)}
+ .edition .mf-tool-directory .mf-featured-utilities .mf-tool-art{--dim-size:53px;width:58px;height:58px}
+}

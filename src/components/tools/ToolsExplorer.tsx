@@ -115,6 +115,7 @@ export default function ToolsExplorer({
             )}
           </select>
         </label>
+        <p className="mf-tool-rail-title"><Icons.filter size={15} aria-hidden="true"/> Browse by category</p>
         <div className="tools-filter-pills mf-tool-filter-desktop" role="group" aria-label="Tool categories">
           <button
             type="button"
@@ -193,11 +194,11 @@ export default function ToolsExplorer({
       ) : (
         <div className="tools-groups-stack">
           {[
-            { title: "Featured utilities", tools: featured },
+            { title: "Popular tools", tools: featured },
           ].map(
             (group) =>
               group.tools.length > 0 && (
-                <section key={group.title} className="tools-group">
+                <section key={group.title} className="tools-group mf-featured-utilities">
                   <div className="tools-group-head">
                     <h2>{group.title}</h2>
                   </div>

@@ -21,7 +21,7 @@ function PdfCardArt({ operation }: { operation: (typeof pdfTools)[number]["slug"
 
 export default function PdfToolsHub() {
   return (
-    <main className="edition mf-pdf">
+    <main className="edition mf-pdf mf-pdf-hub">
       <PdfStudioNav />
       <header className="mf-pdf-heading mf-pdf-hero">
         <div>

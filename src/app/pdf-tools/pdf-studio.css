@@ -97,3 +97,21 @@
 @media (prefers-reduced-motion: reduce) {
   .mf-pdf *, .mf-pdf *::before, .mf-pdf *::after { animation: none !important; transition: none !important; }
 }
+
+/* The public PDF directory adopts the same quiet workspace system; actual
+   document editors retain their tested contrast and upload controls. */
+.mf-pdf.mf-pdf-hub{
+  color-scheme:light dark;
+  --mf-pdf-deep:var(--sheet);--mf-pdf-panel:var(--sheet);--mf-pdf-line:var(--rule);
+  --mf-pdf-ink:var(--ink);--mf-pdf-muted:var(--muted);--mf-pdf-mark:var(--mark);
+  background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:8px;
+}
+.mf-pdf.mf-pdf-hub .mf-pdf-hero{background:var(--recessed);border:0;border-radius:7px;min-height:0;padding:18px 22px}
+.mf-pdf.mf-pdf-hub .mf-pdf-nav a:hover,.mf-pdf.mf-pdf-hub .mf-pdf-nav a[aria-current=page]{background:var(--mark-tint);color:var(--mark)}
+.mf-pdf.mf-pdf-hub .mf-pdf-cards{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule);margin-top:16px}
+.mf-pdf.mf-pdf-hub .mf-pdf-tool{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;color:var(--ink);padding:12px 8px;min-height:84px;gap:14px;align-items:center}
+.mf-pdf.mf-pdf-hub .mf-pdf-tool:hover{background:var(--recessed);box-shadow:none}
+.mf-pdf.mf-pdf-hub .mf-pdf-tool :is(.mf-pdf-format,.mf-pdf-cta){color:var(--mark)}
+.mf-pdf.mf-pdf-hub .mf-pdf-tool p:not(.mf-pdf-format){color:var(--muted)}
+.mf-pdf.mf-pdf-hub .mf-pdf-card-art{background:none;border:0;box-shadow:none}
+.mf-pdf.mf-pdf-hub .mf-pdf-tool h2{font-size:1.12rem}
