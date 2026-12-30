@@ -34,7 +34,7 @@ export default function AboutPage() {
           <ul className="mf-about-links">
             <li><Link href="/tools"><DimensionalIcon name="tool"/><span><strong>Free browser tools</strong><small>Format, calculate, generate and convert.</small></span><ArrowUpRight size={17} aria-hidden="true"/></Link></li>
             <li><Link href="/blog"><DimensionalIcon name="newspaper"/><span><strong>Articles and guides</strong><small>Technology and entertainment news.</small></span><ArrowUpRight size={17} aria-hidden="true"/></Link></li>
-            <li><Link href="/privacy"><DimensionalIcon name="shieldCheck"/><span><strong>Privacy policy</strong><small>Understand how your data is handled.</small></span><ArrowUpRight size={17} aria-hidden="true"/></Link></li>
+            <li><Link href="/privacy"><span className="mf-about-plain-icon"><Icons.shieldCheck size={26} aria-hidden="true"/></span><span><strong>Privacy policy</strong><small>Understand how your data is handled.</small></span><ArrowUpRight size={17} aria-hidden="true"/></Link></li>
           </ul>
         </section>
       </div>

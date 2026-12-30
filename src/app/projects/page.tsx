@@ -6,7 +6,7 @@ import { TOOLS_REGISTRY } from "@/lib/tools";
 import { Icons } from "@/lib/icons";
 
 export const metadata: Metadata = {
-  title: "Projects & Ecosystem | MoreFusion",
+  title: "Projects & Ecosystem",
   description:
     "Explore MoreFusion's original digital projects, software engines, and creator platforms, including FusionDraw and FusionToon.",
   alternates: {
@@ -85,7 +85,7 @@ export default function ProjectsPage() {
         <div className="mf-project-heading"><DimensionalIcon name={project.slug==="fusion-draw"?"palette":project.slug==="fusion-toon"?"comics":"tool"}/><div><div className="mf-project-name"><h2>{project.name}</h2><span className={"mf-project-status "+(project.slug==="morefusion-platform"?"is-live":"")}>{project.status}</span></div><p>{project.tagline}</p></div></div>
         <p>{project.description}</p>
         <h3>{project.slug==="morefusion-platform"?"Platform features":"Project focus areas"}</h3>
-        <ul className="mf-project-features">{project.features.map(feat=><li key={feat}><Icons.check size={17} aria-hidden="true"/>{feat}</li>)}</ul>
+        <ul className="mf-project-features">{project.features.map(feat=><li key={feat}>{project.slug==="morefusion-platform"?<Icons.check size={17} aria-hidden="true"/>:<Icons.chevronRight size={17} aria-hidden="true"/>}{feat}</li>)}</ul>
         <div className="mf-project-stack"><strong>Technology:</strong>{project.techStack.map(tech=><span key={tech}>{tech}</span>)}</div>
         {project.slug==="morefusion-platform" && <Link className="edition-button mf-icon-label" href="/tools"><Icons.tool size={17} aria-hidden="true"/> Explore the live tools <Icons.arrowRight size={16}/></Link>}
       </section>)}

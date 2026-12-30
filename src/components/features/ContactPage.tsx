@@ -52,7 +52,7 @@ export default function ContactPage({ formAvailable }: { formAvailable: boolean 
       </header>
       <div className="mf-contact-grid">
         <section className="mf-info-panel">
-          <div className="mf-contact-title"><DimensionalIcon name="mailPlus"/><div><h2>Contact the founder</h2><p>Send a direct message on Instagram.</p></div></div>
+          <div className="mf-contact-title"><DimensionalIcon name="contact"/><div><h2>Contact the founder</h2><p>Send a direct message on Instagram.</p></div></div>
           <a href={social} className="mf-contact-primary"><Icons.instagram className="w-5 h-5" /> Instagram · @ajaychaudhari09 <ArrowUpRight size={14} aria-hidden="true" /></a>
           <p className="mf-contact-note">Email support is not currently available. Never send passwords, identity documents or confidential files.</p>
           <Link href="/faq"><LifeBuoy size={16} aria-hidden="true" /> Browse support topics <span aria-hidden="true">→</span></Link>

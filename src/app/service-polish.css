@@ -126,3 +126,5 @@
  .mf-project-contact{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:420px){.site-wordmark .brand-mark{width:28px;height:28px}.mf-service-intro>.dim-icon{--dim-size:54px}.mf-founder-heading{gap:9px}.mf-about-page .mf-about-cta .edition-button{font-size:.83rem}}
+
+.mf-about-plain-icon{width:37px;height:37px;display:grid;place-items:center;color:var(--mark);background:var(--mark-tint);border-radius:7px}
