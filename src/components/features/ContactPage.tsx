@@ -2,9 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Mail, MessageSquare } from "lucide-react";
+import { ArrowUpRight, MessageSquare, LifeBuoy } from "lucide-react";
+import { Icons } from "@/lib/icons";
 
-const contact = "newsletter@morefusion.in";
+const social = "https://instagram.com/ajaychaudhari09";
 
 export default function ContactPage({ formAvailable }: { formAvailable: boolean }) {
   const [status, setStatus] = useState<"ready" | "sending" | "sent">("ready");
@@ -36,7 +37,7 @@ export default function ContactPage({ formAvailable }: { formAvailable: boolean 
         setStatus("sent");
       }
     } catch {
-      setError("Could not connect. You can email MoreFusion instead.");
+      setError("Could not connect. Please use the Instagram contact link instead.");
       setStatus("ready");
     }
   }
@@ -50,10 +51,10 @@ export default function ContactPage({ formAvailable }: { formAvailable: boolean 
       </header>
       <div className="mf-contact-grid">
         <section className="mf-info-panel">
-          <h2><Mail size={18} aria-hidden="true" /> Email</h2>
-          <a href={`mailto:${contact}`}>{contact} <ArrowUpRight size={14} aria-hidden="true" /></a>
-          <p>Send the page link and a short description. Avoid attaching personal files.</p>
-          <Link href="/faq">Browse support topics <span aria-hidden="true">→</span></Link>
+          <h2><MessageSquare size={18} aria-hidden="true" /> Contact the founder</h2>
+          <a href={social}><Icons.instagram className="w-5 h-5" /> Instagram · @ajaychaudhari09 <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <p>Send a direct message with the page link and a short description. Never include passwords, identity documents or confidential files. Email support is not currently available.</p>
+          <Link href="/faq"><LifeBuoy size={16} aria-hidden="true" /> Browse support topics <span aria-hidden="true">→</span></Link>
         </section>
         {formAvailable && <section className="mf-info-panel">
           <h2><MessageSquare size={18} aria-hidden="true" /> Send a message</h2>

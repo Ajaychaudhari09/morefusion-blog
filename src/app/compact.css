@@ -144,3 +144,11 @@ html { scroll-behavior: auto; scroll-padding-top: 66px; }
  .mf-launch-item{min-height:44px;padding:7px 9px;font-size:.8rem}
  .mf-hero-launch .fusion-text-link{font-size:.86rem;min-height:38px}
 }
+
+
+.mf-about-cta { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.mf-about-cta .edition-button, .mf-editorial-panel .edition-button { display:inline-flex; gap:8px; align-items:center; min-height:44px; }
+.fusion-about-panel li a { display:inline-flex; gap:8px; align-items:center; min-height:44px; }
+.mf-editorial-panel { margin-top:16px; }
+.mf-editorial-panel h2 { display:flex; gap:10px; align-items:center; }
+.site-footer-newsletter .edition-button { display:inline-flex; align-items:center; gap:8px; min-height:44px; }
