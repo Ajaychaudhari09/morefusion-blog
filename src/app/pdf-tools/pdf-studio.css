@@ -115,3 +115,6 @@
 .mf-pdf.mf-pdf-hub .mf-pdf-tool p:not(.mf-pdf-format){color:var(--muted)}
 .mf-pdf.mf-pdf-hub .mf-pdf-card-art{background:none;border:0;box-shadow:none}
 .mf-pdf.mf-pdf-hub .mf-pdf-tool h2{font-size:1.12rem}
+.mf-pdf.mf-pdf-hub .mf-pdf-heading h1{font:650 clamp(2rem,3.4vw,3rem)/1.08 var(--sans);letter-spacing:-.045em}
+.mf-pdf.mf-pdf-hub .mf-pdf-after a{display:inline-flex;align-items:center;gap:6px}
+.mf-pdf.mf-pdf-hub .mf-pdf-after a span{display:inline-grid;place-items:center}

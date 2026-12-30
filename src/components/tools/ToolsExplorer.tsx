@@ -88,7 +88,7 @@ export default function ToolsExplorer({
           <Icons.search className="tools-search-icon" size={18} aria-hidden="true" />
           <input
             type="search"
-            placeholder={`Search ${allTools.length} tools…`}
+            placeholder="Find a tool…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="tools-search-input"

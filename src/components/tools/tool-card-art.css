@@ -163,3 +163,5 @@
  .edition .mf-tool-directory .mf-featured-utilities .mf-tool-card-art{min-height:0;grid-template-columns:58px minmax(0,1fr)}
  .edition .mf-tool-directory .mf-featured-utilities .mf-tool-art{--dim-size:53px;width:58px;height:58px}
 }
+.edition .mf-tool-directory .tools-controls-glass .tools-pill-active{box-shadow:none}
+.edition .mf-tool-directory .tools-search-input{padding-inline-end:28px}
