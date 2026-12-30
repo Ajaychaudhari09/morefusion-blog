@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import DimensionalIcon from "@/components/ui/DimensionalIcon";
 import { ArrowUpRight, MessageSquare, LifeBuoy } from "lucide-react";
 import { Icons } from "@/lib/icons";
 
@@ -43,7 +44,7 @@ export default function ContactPage({ formAvailable }: { formAvailable: boolean 
   }
 
   return (
-    <main className="edition mf-information">
+    <main className="edition mf-information mf-contact-page">
       <header className="mf-info-heading">
         <p className="edition-kicker">MoreFusion · Contact</p>
         <h1>Get in touch.</h1>
@@ -51,11 +52,15 @@ export default function ContactPage({ formAvailable }: { formAvailable: boolean 
       </header>
       <div className="mf-contact-grid">
         <section className="mf-info-panel">
-          <h2><MessageSquare size={18} aria-hidden="true" /> Contact the founder</h2>
-          <a href={social}><Icons.instagram className="w-5 h-5" /> Instagram · @ajaychaudhari09 <ArrowUpRight size={14} aria-hidden="true" /></a>
-          <p>Send a direct message with the page link and a short description. Never include passwords, identity documents or confidential files. Email support is not currently available.</p>
+          <div className="mf-contact-title"><DimensionalIcon name="mailPlus"/><div><h2>Contact the founder</h2><p>Send a direct message on Instagram.</p></div></div>
+          <a href={social} className="mf-contact-primary"><Icons.instagram className="w-5 h-5" /> Instagram · @ajaychaudhari09 <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <p className="mf-contact-note">Email support is not currently available. Never send passwords, identity documents or confidential files.</p>
           <Link href="/faq"><LifeBuoy size={16} aria-hidden="true" /> Browse support topics <span aria-hidden="true">→</span></Link>
         </section>
+        {!formAvailable && <section className="mf-info-panel mf-contact-guide">
+          <h2><Icons.listChecks size={20} aria-hidden="true"/> What to include</h2>
+          <ul><li><strong>Tool issue</strong><span>Page URL, expected result, and what happened. Use made-up inputs.</span></li><li><strong>Article correction</strong><span>Article link, the statement to correct, and a source if available.</span></li><li><strong>New idea</strong><span>Which task or topic would help you and why.</span></li></ul>
+        </section>}
         {formAvailable && <section className="mf-info-panel">
           <h2><MessageSquare size={18} aria-hidden="true" /> Send a message</h2>
           {status === "sent" ? <div>

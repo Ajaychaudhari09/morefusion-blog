@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DimensionalIcon from "@/components/ui/DimensionalIcon";
 import FounderAvatar from "@/components/shared/FounderAvatar";
 import { Icons } from "@/lib/icons";
-import { ArrowUpRight, BookOpen, Code, MessageSquare, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowUpRight, Code, MessageSquare } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About MoreFusion",
@@ -12,16 +13,14 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="edition">
-      <header className="fusion-hub-header">
-        <div><p className="edition-kicker">MoreFusion · About</p><h1>Useful first. Always.</h1></div>
+    <main className="edition mf-about-page">
+      <header className="mf-service-intro">
+        <div><p className="edition-kicker">MoreFusion / About</p><h1>About MoreFusion</h1></div>
         <p>An independent journal and toolkit for people building, learning, and creating on the web.</p>
       </header>
       <div className="fusion-about-grid">
         <section className="fusion-about-panel">
-          <FounderAvatar sizeClassName="w-24 h-24" />
-          <p className="edition-kicker">Founder</p>
-          <h2>Ajay Chaudhari</h2>
+          <div className="mf-founder-heading"><FounderAvatar sizeClassName="w-20 h-20" /><div><p className="edition-kicker">Founder</p><h2>Ajay Chaudhari</h2></div></div>
           <p>Ajay Chaudhari is a developer and creator. He founded MoreFusion to make practical technology easier to understand, with useful browser tools, clear tutorials and original stories.</p>
           <div className="mf-about-cta">
             <a className="edition-button" href="https://github.com/Ajaychaudhari09"><Icons.github className="w-5 h-5"/> GitHub <ArrowUpRight size={14} aria-hidden="true"/></a>
@@ -30,13 +29,12 @@ export default function AboutPage() {
           </div>
         </section>
         <section className="fusion-about-panel">
-          <p className="edition-kicker">How to use MoreFusion</p>
-          <h2>Find a useful starting point.</h2>
-          <p>Open a formatter, calculator, or PDF tool when you have a task to finish. Browse the journal when you want the steps behind it.</p>
-          <ul>
-            <li><Link href="/tools"><Wrench size={20} aria-hidden="true"/> Browse browser tools →</Link></li>
-            <li><Link href="/blog"><BookOpen size={20} aria-hidden="true"/> Read the journal →</Link></li>
-            <li><Link href="/privacy"><ShieldCheck size={20} aria-hidden="true"/> Read our privacy policy →</Link></li>
+          <h2>Explore MoreFusion</h2>
+          <p>Choose a starting point based on what you want to do.</p>
+          <ul className="mf-about-links">
+            <li><Link href="/tools"><DimensionalIcon name="tool"/><span><strong>Free browser tools</strong><small>Format, calculate, generate and convert.</small></span><ArrowUpRight size={17} aria-hidden="true"/></Link></li>
+            <li><Link href="/blog"><DimensionalIcon name="newspaper"/><span><strong>Articles and guides</strong><small>Technology and entertainment news.</small></span><ArrowUpRight size={17} aria-hidden="true"/></Link></li>
+            <li><Link href="/privacy"><DimensionalIcon name="shieldCheck"/><span><strong>Privacy policy</strong><small>Understand how your data is handled.</small></span><ArrowUpRight size={17} aria-hidden="true"/></Link></li>
           </ul>
         </section>
       </div>

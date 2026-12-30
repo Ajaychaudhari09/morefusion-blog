@@ -28,9 +28,10 @@ export default function FAQClient() {
         <label>Search help<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try “PDF” or “resume”" /></label>
         <label>Topic<select value={category} onChange={event => setCategory(event.target.value)}>{["All", "Tools", "PDF", "Privacy", "Journal"].map(item => <option key={item}>{item}</option>)}</select></label>
       </div>
+      <p role="status" className="mf-faq-count">{results.length} {results.length===1?"answer":"answers"} available</p>
       {!results.length ? <p role="status">No questions match. Try a different keyword or contact us.</p> : (
         <div className="mf-help-results">
-          {results.map(([group, question, answer]) => <details key={question}><summary><span className="mf-faq-question"><Icons.info size={16} aria-hidden="true"/>{question}</span></summary><p>{answer}</p><span className="mf-icon-label">{(() => { const Icon = groupIcons[group as keyof typeof groupIcons] || Icons.info; return <Icon size={14} aria-hidden="true"/>; })()}{group}</span></details>)}
+          {results.map(([group, question, answer]) => <details key={question}><summary><span className="mf-faq-question">{(() => { const Icon=groupIcons[group as keyof typeof groupIcons] || Icons.info; return <Icon size={19} aria-hidden="true"/>; })()}{question}</span><Icons.chevronDown size={18} className="mf-faq-chevron" aria-hidden="true"/></summary><p>{answer}</p><span className="mf-icon-label">{(() => { const Icon = groupIcons[group as keyof typeof groupIcons] || Icons.info; return <Icon size={14} aria-hidden="true"/>; })()}{group}</span></details>)}
         </div>
       )}
     </section>

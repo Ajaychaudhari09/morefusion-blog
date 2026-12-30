@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Icons } from "@/lib/icons";
-import styles from "./comics.module.css";
+import DimensionalIcon from "@/components/ui/DimensionalIcon";
 
 export const metadata: Metadata = {
   title: "Comics · Coming soon",
@@ -12,17 +12,15 @@ export const metadata: Metadata = {
 
 export default function Comics() {
   return (
-    <main className="edition">
-      <section className={styles.feature} aria-labelledby="comics-title">
+    <main className="edition mf-comics-soon">
+      <section className="mf-comics-placeholder" aria-labelledby="comics-title">
         <div>
-          <p className={styles.kicker}>MoreFusion · Comics</p>
+          <p className="edition-kicker">MoreFusion · Comics</p>
           <h1 id="comics-title">Coming soon.</h1>
-          <p className={styles.description}>Original stories are in the works.</p>
-          <Link className={`${styles.button} ${styles.primary} mf-icon-label`} href="/blog"><Icons.bookOpen size={17} aria-hidden="true"/> Read the journal <span aria-hidden="true"> →</span></Link>
+          <p className="mf-comics-description">Original stories are in the works.</p>
+          <Link className="edition-button mf-icon-label" href="/blog"><Icons.bookOpen size={17} aria-hidden="true"/> Read latest articles <Icons.arrowRight size={16} aria-hidden="true"/></Link>
         </div>
-        <div className={styles.art} aria-hidden="true">
-          {[0, 1, 2].map((layer) => <div className={styles.sheet} key={layer}><span /><span /></div>)}
-        </div>
+        <DimensionalIcon name="comics" className="mf-comics-object"/>
       </section>
     </main>
   );

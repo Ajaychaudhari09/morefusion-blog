@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import BrandMark from "./BrandMark";
 import { usePathname } from "next/navigation";
 import DimensionalIcon from "@/components/ui/DimensionalIcon";
 import { Icons } from "@/lib/icons";
@@ -45,8 +46,8 @@ export default function Navbar() {
     <header className="site-header">
       <nav className="site-nav" aria-label="Main navigation">
         <Link href="/" className="site-wordmark" aria-label="MoreFusion home">
-          <span className="wordmark-badge" aria-hidden="true">M</span>
-          <span>MoreFusion</span>
+          <BrandMark/>
+          <span className="brand-name">MoreFusion</span>
           <span className="wordmark-dot">.</span>
         </Link>
 

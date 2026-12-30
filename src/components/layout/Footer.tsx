@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandMark from "./BrandMark";
 import { Icons } from "@/lib/icons";
 
 const groups = [
@@ -23,7 +24,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-newsletter">
-          <div><Link href="/" className="site-wordmark"><span className="wordmark-badge" aria-hidden="true">M</span>MoreFusion<span>.</span></Link><p>An independent journal and a toolkit for the open web.</p></div>
+          <div><Link href="/" className="site-wordmark" aria-label="MoreFusion home"><BrandMark/><span className="brand-name">MoreFusion</span><span className="wordmark-dot">.</span></Link><p>An independent journal and a toolkit for the open web.</p></div>
           <section><h2>Keep learning</h2><p>New practical guides and tool tutorials in the journal.</p><Link className="edition-button" href="/blog"><Icons.newspaper size={16} aria-hidden="true" /> Read latest articles <Icons.arrowRight size={16} aria-hidden="true"/></Link></section>
         </div>
         <div className="site-footer-links">

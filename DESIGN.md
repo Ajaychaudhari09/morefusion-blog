@@ -43,3 +43,6 @@ Validate TypeScript and production build, run existing regression tests, verify 
 - [Flux Academy — Details that make or break your web design](https://www.youtube.com/watch?v=Ncpr1QKChL4) 0:28–5:18: space, typography, 8px grid, tonal balance, coherent icons.
 - [Made By Chip — Why All AI-Generated Websites Look the Same](https://www.youtube.com/watch?v=7ZUD9H431FE) 5:40–8:20, 11:18–14:17: identify repetitive patterns, use a coherent design system.
 - [WPTuts — The Missing Step in AI Web Design](https://www.youtube.com/watch?v=5G-M7BChhc8): use a style guide to keep generated screens consistent.
+
+## Brand mark
+Use the original MoreFusion overlapping circle and square: sky blue #8CCBF0, soft coral #E5A18E, and navy #183B6B in the overlap. The wordmark stays dark on light surfaces and white on the dark footer. Keep the favicon, install icons and social logo coordinated with this symbol. Do not substitute an unrelated M monogram.

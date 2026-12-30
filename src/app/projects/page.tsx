@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
+import DimensionalIcon from "@/components/ui/DimensionalIcon";
+import { TOOLS_REGISTRY } from "@/lib/tools";
 import { Icons } from "@/lib/icons";
 
 export const metadata: Metadata = {
@@ -62,12 +64,12 @@ const PROJECTS = [
     status: "Live Production",
     statusColor: "bg-cyan-100 text-cyan-800 border-cyan-300",
     description:
-      "The underlying platform powering 25+ browser-native utilities, technical articles, and developer insights. Built with zero tracking cookies and client-side processing first.",
+      "The live platform bringing together free online utilities, articles and developer guides. Browser-based tools use client-side processing where supported.",
     features: [
-      "25+ free utilities running client-side in the browser",
-      "Zero server logging or external data transmission",
+      `${TOOLS_REGISTRY.length} free browser utilities`,
+      "Local PDF processing, with separate account and contact services",
       "Technical deep dives and software engineering guides",
-      "Ultra-fast mobile and desktop performance",
+      "Responsive mobile and desktop layouts",
     ],
     techStack: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
     icon: "binary",
@@ -76,124 +78,18 @@ const PROJECTS = [
 ];
 
 export default function ProjectsPage() {
-  return (
-    <main className="information-surface pt-40 pb-24 px-6 min-h-screen bg-slate-50/50">
-      <div className="max-w-7xl mx-auto">
-        <header className="mb-24 text-center max-w-4xl mx-auto relative">
-          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-primary/10 rounded-full blur-[100px] -z-10" />
-
-          <div className="inline-flex items-center gap-2 text-primary font-black uppercase tracking-[0.3em] text-xs mb-8 bg-primary/5 px-4 py-2 rounded-full">
-            <Icons.sparkles className="w-4 h-4" />
-            <span>MoreFusion Ecosystem</span>
-          </div>
-
-          <h1 className="text-5xl sm:text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-[0.9] text-slate-950">
-            Original <span className="text-gradient">Projects</span> &amp; <br />
-            Software Engines.
-          </h1>
-
-          <p className="text-xl md:text-2xl text-text-secondary font-medium leading-relaxed max-w-3xl mx-auto">
-            Beyond our free online utilities, MoreFusion builds original software products,
-            creator platforms, and digital illustration tools for modern creators.
-          </p>
-        </header>
-
-        <div className="space-y-16">
-          {PROJECTS.map((project) => {
-            const Icon = Icons[project.icon as keyof typeof Icons] || Icons.zap;
-
-            return (
-              <section
-                key={project.slug}
-                className="bg-white rounded-[3rem] p-8 md:p-16 border border-slate-200/80 shadow-xl shadow-slate-200/40 relative overflow-hidden group hover:border-primary/30 transition-all duration-500"
-              >
-                <div className="flex flex-col lg:flex-row gap-12 items-start justify-between">
-                  <div className="space-y-8 flex-1">
-                    <div className="flex flex-wrap items-center gap-4">
-                      <div
-                        className={`w-16 h-16 rounded-2xl bg-linear-to-br ${project.accentColor} text-white flex items-center justify-center shadow-lg`}
-                      >
-                        <Icon className="w-8 h-8" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-3">
-                          <h2 className="text-3xl md:text-4xl font-black text-slate-950 tracking-tight">
-                            {project.name}
-                          </h2>
-                          <span
-                            className={`px-3 py-1 text-[11px] font-black uppercase tracking-widest rounded-full border ${project.statusColor}`}
-                          >
-                            {project.status}
-                          </span>
-                        </div>
-                        <p className="text-sm font-bold text-text-tertiary mt-1">
-                          {project.tagline}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="text-lg text-text-secondary font-medium leading-relaxed">
-                      {project.description}
-                    </p>
-
-                    <div className="space-y-4">
-                      <h3 className="text-xs font-black uppercase tracking-widest text-slate-400">
-                        Key Architecture &amp; Capabilities
-                      </h3>
-                      <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {project.features.map((feat, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-center gap-3 text-sm font-bold text-slate-800 bg-slate-50 p-3 rounded-xl border border-slate-100"
-                          >
-                            <Icons.checkCircle className="w-4 h-4 text-emerald-500 shrink-0" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="pt-2 flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold text-slate-400 mr-2">
-                        Stack:
-                      </span>
-                      {project.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-black"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </section>
-            );
-          })}
-        </div>
-
-        {/* Ecosystem CTA */}
-        <section className="mt-32 p-12 md:p-24 rounded-[3.5rem] bg-slate-950 text-white text-center relative overflow-hidden">
-          <div className="max-w-3xl mx-auto space-y-8 relative z-10">
-            <h2 className="text-4xl md:text-6xl font-black tracking-tighter">
-              Have Feedback or a Project Collaboration?
-            </h2>
-            <p className="text-xl text-slate-300 font-medium leading-relaxed">
-              We are actively developing our ecosystem tools. Reach out to share feedback,
-              request early access, or partner on developer projects.
-            </p>
-            <div className="pt-4 flex justify-center gap-4">
-              <Link
-                href="/contact"
-                className="px-10 py-5 bg-white text-slate-950 font-black rounded-2xl hover:bg-slate-100 transition-all text-lg shadow-xl"
-              >
-                Contact Team
-              </Link>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-  );
+  return <main className="edition mf-projects-page">
+    <header className="mf-service-intro"><div><p className="edition-kicker">MoreFusion / Projects</p><h1>Projects and software</h1><p>Explore our creator tools, project concepts and the live MoreFusion platform.</p></div><DimensionalIcon name="tool"/></header>
+    <div className="mf-project-list">
+      {PROJECTS.map((project) => <section key={project.slug} className="mf-project-section">
+        <div className="mf-project-heading"><DimensionalIcon name={project.slug==="fusion-draw"?"palette":project.slug==="fusion-toon"?"comics":"tool"}/><div><div className="mf-project-name"><h2>{project.name}</h2><span className={"mf-project-status "+(project.slug==="morefusion-platform"?"is-live":"")}>{project.status}</span></div><p>{project.tagline}</p></div></div>
+        <p>{project.description}</p>
+        <h3>{project.slug==="morefusion-platform"?"Platform features":"Project focus areas"}</h3>
+        <ul className="mf-project-features">{project.features.map(feat=><li key={feat}><Icons.check size={17} aria-hidden="true"/>{feat}</li>)}</ul>
+        <div className="mf-project-stack"><strong>Technology:</strong>{project.techStack.map(tech=><span key={tech}>{tech}</span>)}</div>
+        {project.slug==="morefusion-platform" && <Link className="edition-button mf-icon-label" href="/tools"><Icons.tool size={17} aria-hidden="true"/> Explore the live tools <Icons.arrowRight size={16}/></Link>}
+      </section>)}
+    </div>
+    <section className="mf-project-contact"><div><h2>Have a suggestion?</h2><p>Share feedback or discuss a project collaboration.</p></div><Link className="edition-button mf-icon-label" href="/contact"><Icons.mail size={18}/> Contact MoreFusion <Icons.arrowRight size={16}/></Link></section>
+  </main>;
 }

@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./compact.css";
 import "./edition-2027.css";
+import "./service-polish.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "sonner";
@@ -76,8 +77,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://morefusion.in/logo.png",
-        width: 800,
-        height: 600,
+        width: 1024,
+        height: 1024,
         alt: "MoreFusion - Developer Tools & Insights",
       },
     ],
@@ -160,8 +161,8 @@ export default function RootLayout({
                 logo: {
                   "@type": "ImageObject",
                   url: "https://morefusion.in/logo.png",
-                  width: 800,
-                  height: 600,
+                  width: 1024,
+                  height: 1024,
                 },
                 sameAs: ["https://morefusion.in/about"],
               },
