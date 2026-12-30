@@ -3,15 +3,16 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import DimensionalIcon from "@/components/ui/DimensionalIcon";
 import { Icons } from "@/lib/icons";
 
 const mainLinks = [
-  { label: "Articles", href: "/blog", Icon: Icons.newspaper },
-  { label: "Movies", href: "/blog/film", Icon: Icons.movies },
-  { label: "Web series", href: "/blog/drama", Icon: Icons.tv },
-  { label: "Comics", href: "/comics", Icon: Icons.comics },
-  { label: "Tools", href: "/tools", Icon: Icons.tool },
-  { label: "PDF", href: "/pdf-tools", Icon: Icons.files },
+  { label: "Articles", href: "/blog", icon: "newspaper" },
+  { label: "Movies", href: "/blog/film", icon: "movies" },
+  { label: "Web series", href: "/blog/drama", icon: "tv" },
+  { label: "Comics", href: "/comics", icon: "comics" },
+  { label: "Tools", href: "/tools", icon: "tool" },
+  { label: "PDF", href: "/pdf-tools", icon: "files" },
 ];
 const moreLinks = [
   {label:"Projects",href:"/projects",Icon:Icons.box,detail:"What we build"},
@@ -50,7 +51,7 @@ export default function Navbar() {
         </Link>
 
         <div className="site-sections">
-          {mainLinks.map(({ label, href, Icon }) => {
+          {mainLinks.map(({ label, href, icon }) => {
             const matches = pathname === href || pathname.startsWith(href + "/");
             const isActive = matches && (href !== "/blog" || !["/blog/film","/blog/drama"].some(section => pathname === section || pathname.startsWith(section + "/")));
             return (
@@ -61,7 +62,7 @@ export default function Navbar() {
                 className="nav-link-pill"
                 aria-current={isActive ? "page" : undefined}
               >
-                <span className="nav-symbol"><Icon size={18} className="nav-icon" aria-hidden="true" /></span>
+                <span className="nav-symbol"><DimensionalIcon name={icon}/></span>
                 <span>{label}</span>
               </Link>
             );

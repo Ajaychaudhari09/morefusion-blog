@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DimensionalIcon from "@/components/ui/DimensionalIcon";
 import { Icons } from "@/lib/icons";
-import { PdfStudioNav, pdfTools, pdfIcons } from "./workspace";
+import { PdfStudioNav, pdfTools } from "./workspace";
 
 export const metadata: Metadata = {
   openGraph: {url: 'https://morefusion.in/pdf-tools', title: 'PDF Studio — Merge, split and convert files', description: 'Merge PDF files, extract selected pages, turn images into PDF or export PDF pages to JPG locally.', images: ["https://morefusion.in/logo.png"]},
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
 };
 
 function PdfCardArt({ operation }: { operation: (typeof pdfTools)[number]["slug"] }) {
-  const Icon = pdfIcons[operation];
-  return <span className="mf-pdf-card-art" aria-hidden="true"><Icon size={27} strokeWidth={1.8}/></span>;
+  const name = {"merge-pdf":"files","jpg-to-pdf":"imagePlus","pdf-to-jpg":"fileImage","split-pdf":"scissors"}[operation];
+  return <span className="mf-pdf-card-art" aria-hidden="true"><DimensionalIcon name={name}/></span>;
 }
 
 export default function PdfToolsHub() {
@@ -28,7 +29,7 @@ export default function PdfToolsHub() {
           <h1>Free PDF tools</h1>
           <p>Merge documents, extract individual pages, build a PDF from images, or save pages as JPGs. Your selected files stay on your device.</p>
         </div>
-        <div className="mf-pdf-hero-icon" aria-hidden="true"><Icons.files size={58} strokeWidth={1.25}/></div>
+        <div className="mf-pdf-hero-icon" aria-hidden="true"><DimensionalIcon name="files"/></div>
       </header>
       <section className="mf-pdf-cards" aria-label="Available PDF tools">
         {pdfTools.map((tool) => (

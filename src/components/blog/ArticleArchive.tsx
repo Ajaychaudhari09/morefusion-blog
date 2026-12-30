@@ -25,8 +25,8 @@ export default function ArticleArchive({ posts, categories, category, requestedP
 
   return <main className="edition journal-archive">
     <header className="edition-masthead journal-masthead">
-      <div><p className="edition-kicker">MoreFusion Journal</p><h1>{category ? topicLabel(category) : "The journal"}</h1></div>
-      <p>{category ? `Browse ${posts.length} articles in ${category}.` : "Reporting, guides, and essays on technology and digital culture."}</p>
+      <div><p className="edition-kicker">The MoreFusion edition</p><h1>{category ? topicLabel(category) : "Latest articles"}</h1></div>
+      <p>{category ? `Browse ${posts.length} articles in ${topicLabel(category)}.` : "Technology, entertainment and useful guides, organized for easy discovery."}</p>
     </header>
     <nav className="edition-topics" aria-label="Article categories">
       <Link href="/blog" aria-current={!category ? "page" : undefined}><TopicIcon topic="all" /> All articles</Link>

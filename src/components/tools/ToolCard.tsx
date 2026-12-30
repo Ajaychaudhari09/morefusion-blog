@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icons } from "@/lib/icons";
+import DimensionalIcon from "@/components/ui/DimensionalIcon";
 import type { Tool } from "@/lib/tools";
 import "./tools-workspace.css";
 import "./tool-card-art.css";
@@ -11,12 +12,11 @@ export default function ToolCard({
   tool: Tool;
   className?: string;
 }) {
-  const Icon = Icons[tool.icon as keyof typeof Icons] || Icons.tool;
   const isServer = tool.processingLocation === "server";
 
   return (
     <article className={`tool-directory-card mf-tool-card mf-tool-card-art ${className}`} data-tool-category={tool.category}>
-      <span className="mf-tool-art" aria-hidden="true"><Icon size={27} strokeWidth={1.8} /></span>
+      <span className="mf-tool-art" aria-hidden="true"><DimensionalIcon name={tool.icon}/></span>
       <div className="tool-directory-body">
         <div className="tool-directory-top">
           <h3>

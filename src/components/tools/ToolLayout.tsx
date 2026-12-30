@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import DimensionalIcon from "@/components/ui/DimensionalIcon";
 import { Icons } from "@/lib/icons";
 import { type Tool, TOOLS_REGISTRY } from "@/lib/tools";
 import { generateSEOContent } from "@/lib/seo-generator";
@@ -41,7 +42,6 @@ export default function ToolLayout({
     ...others.filter((entry) => entry.category === tool.category),
     ...others.filter((entry) => entry.category !== tool.category),
   ].slice(0, 3);
-  const Icon = Icons[tool.icon as keyof typeof Icons] || Icons.tool;
   const isServer = tool.processingLocation === "server";
 
   return (
@@ -54,7 +54,7 @@ export default function ToolLayout({
 
       <header className="utility-heading mf-tool-heading">
         <span className="tool-icon-box" aria-hidden="true">
-          <Icon size={24} />
+          <DimensionalIcon name={tool.icon}/>
         </span>
         <div>
           <h1 className="edition-heading">{tool.title}</h1>
