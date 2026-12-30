@@ -1,45 +1,35 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useMemo } from "react";
 import { Icons } from "@/lib/icons";
 import { toast } from "sonner";
-import { generateQrDataUrl, generateQrSvg } from "@/lib/qr-generator";
+import { generateQrSvg } from "@/lib/qr-generator";
 
 export default function QrCodeGenerator() {
   const [text, setText] = useState("https://morefusion.in");
   const [size, setSize] = useState("300");
   const [darkColor, setDarkColor] = useState("#000000");
   const [lightColor, setLightColor] = useState("#FFFFFF");
-  const [dataUrl, setDataUrl] = useState<string>("");
-
-  const updateQr = (txt = text, sz = size, dark = darkColor, light = lightColor) => {
-    if (!txt.trim()) {
-      setDataUrl("");
-      return;
-    }
+  const length = new TextEncoder().encode(text).length;
+  const { svg, error } = useMemo(() => {
+    if (!text.trim()) return { svg: "", error: "" };
+    if (length > 106) return { svg: "", error: "Use no more than 106 UTF-8 bytes. Some characters count as multiple bytes." };
+    const luminance = (hex: string) => [1, 3, 5].map((i) => {
+      const value = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return value < 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    }).reduce((total, channel, i) => total + channel * [0.2126, 0.7152, 0.0722][i], 0);
+    if ((luminance(lightColor) + .05) / (luminance(darkColor) + .05) < 4)
+      return { svg: "", error: "Choose a dark pattern and a lighter background for good scan contrast." };
     try {
-      const url = generateQrDataUrl(txt, {
-        size: parseInt(sz, 10),
-        darkColor: dark,
-        lightColor: light,
-      });
-      setDataUrl(url);
-    } catch (err) {
-      console.error(err);
+      return { svg: generateQrSvg(text, { size: Number(size), darkColor, lightColor }), error: "" };
+    } catch {
+      return { svg: "", error: "Could not generate this QR code." };
     }
-  };
-
-  useEffect(() => {
-    updateQr(text, size, darkColor, lightColor);
-  }, [text, size, darkColor, lightColor]);
+  }, [text, length, size, darkColor, lightColor]);
+  const dataUrl = svg ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}` : "";
 
   const downloadPng = () => {
-    if (!text.trim()) return;
-    const svgStr = generateQrSvg(text, {
-      size: parseInt(size, 10),
-      darkColor,
-      lightColor,
-    });
+    if (!dataUrl) return;
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
     const img = new Image();
@@ -58,18 +48,14 @@ export default function QrCodeGenerator() {
         toast.success("Downloaded QR Code as PNG!");
       }
     };
-    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgStr)}`;
+    img.onerror = () => toast.error("Could not render the PNG. Try the SVG download.");
+    img.src = dataUrl;
   };
 
   const downloadSvg = () => {
-    if (!text.trim()) return;
+    if (!svg) return;
     try {
-      const svgStr = generateQrSvg(text, {
-        size: parseInt(size, 10),
-        darkColor,
-        lightColor,
-      });
-      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -84,7 +70,6 @@ export default function QrCodeGenerator() {
 
   const handleReset = () => {
     setText("");
-    setDataUrl("");
     toast.info("Cleared QR content");
   };
 
@@ -95,7 +80,7 @@ export default function QrCodeGenerator() {
         <div className="space-y-6">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-black text-slate-700 uppercase tracking-widest ml-1">
+              <label htmlFor="qr-input" className="text-xs font-black text-slate-700 uppercase tracking-widest ml-1">
                 Content (URL or Plaintext)
               </label>
               {text && (
@@ -108,11 +93,17 @@ export default function QrCodeGenerator() {
               )}
             </div>
             <textarea
+              id="qr-input"
+              maxLength={256}
+              aria-invalid={!!error}
+              aria-describedby="qr-input-hint"
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="https://example.com or any text..."
               className="w-full h-28 p-4 rounded-3xl border-2 border-slate-100 focus:border-primary focus:ring-0 transition-all resize-none bg-white text-slate-900 font-medium text-sm shadow-sm outline-hidden"
             />
+            <p id="qr-input-hint" className="text-sm">{length}/106 UTF-8 bytes. Use a short link or short text.</p>
+            {error && <p role="alert" className="tool-error p-3">{error}</p>}
           </div>
 
           <div className="space-y-2">
@@ -212,7 +203,7 @@ export default function QrCodeGenerator() {
         <Icons.shieldCheck className="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 text-emerald-400" />
         <h3 className="text-lg font-bold mb-2">100% Client-Side QR Generation</h3>
         <p className="text-slate-400 text-sm leading-relaxed max-w-xl">
-          Unlike external QR generator APIs that track scanned URLs, this utility compiles matrix barcodes locally within your browser engine. Zero network requests, 100% privacy guaranteed.
+          The tool encodes your content in this browser, without sending it to a QR service. Anyone with your QR image can read the encoded content.
         </p>
       </div>
     </div>

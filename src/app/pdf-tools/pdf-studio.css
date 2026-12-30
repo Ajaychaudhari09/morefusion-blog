@@ -1,0 +1,99 @@
+/* PDF Studio: route-scoped design; file processing stays in the existing clients. */
+.mf-pdf {
+  color-scheme: dark;
+  --mf-pdf-deep: #101925;
+  --mf-pdf-panel: #172234;
+  --mf-pdf-line: #334458;
+  --mf-pdf-ink: #f2f7fd;
+  --mf-pdf-muted: #b2c4d7;
+  --mf-pdf-mark: #a9e5ff;
+  --primary: #a9e5ff;
+  --text-primary: #f2f7fd;
+  max-width: 1180px;
+  padding: clamp(18px, 3vw, 36px);
+  margin: clamp(14px, 3vw, 36px) auto;
+  color: var(--mf-pdf-ink);
+  background: var(--mf-pdf-deep);
+  border: 1px solid var(--mf-pdf-line);
+  border-radius: clamp(16px, 2vw, 27px);
+  min-width: 0;
+}
+.mf-pdf :focus-visible { outline: 2px solid var(--mf-pdf-mark); outline-offset: 3px; }
+.mf-pdf-nav { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: clamp(15px, 2.7vw, 30px); }
+.mf-pdf-nav a { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; color: var(--mf-pdf-muted); font-size: .86rem; padding: 3px .73rem; }
+.mf-pdf-nav a:hover, .mf-pdf-nav a[aria-current="page"] { color: var(--mf-pdf-ink); background: #263a50; }
+.mf-pdf-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: clamp(12px, 4vw, 38px); }
+.mf-pdf-heading h1 { margin: 6px 0 10px; font: 400 clamp(2.15rem, 5vw, 4.65rem)/.99 var(--display, Georgia), Georgia, serif; letter-spacing: -.035em; text-wrap: balance; }
+.mf-pdf-heading p:not(.mf-pdf-kicker) { color: var(--mf-pdf-muted); font-size: clamp(.96rem, 1.6vw, 1.15rem); line-height: 1.55; max-width: 48ch; margin-bottom: 0; }
+.mf-pdf-kicker, .mf-pdf-format { color: var(--mf-pdf-mark); font-size: .7rem; font-weight: 650; text-transform: uppercase; letter-spacing: .12em; }
+.mf-pdf-hero { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 86% 32%, #244667 0%, #152439 45%, #131f31 70%); border: 1px solid #365170; border-radius: 17px; min-height: 215px; padding: clamp(20px, 4vw, 44px); }
+.mf-pdf-hero > div:first-child { z-index: 1; }
+.mf-pdf-paper-art { display: grid; place-items: center; width: clamp(135px, 24vw, 260px); min-height: 155px; perspective: 650px; align-self: center; }
+.mf-pdf-paper-art i { grid-area: 1 / 1; width: 50%; min-width: 87px; aspect-ratio: 1 / 1.25; border-radius: 10px; border: 1px solid #a9e5ff99; background: linear-gradient(155deg, #bdeaff55, #3292e516 67%), #407fbb3d; transform: rotateX(25deg) rotateY(-22deg) rotate(-12deg) translateX(-25%); box-shadow: 0 19px 29px #050c1a62, inset 0 1px 0 #d7f4ff70; }
+.mf-pdf-paper-art i:nth-child(2) { transform: rotateX(25deg) rotateY(-22deg) rotate(-4deg) translateX(0); }
+.mf-pdf-paper-art i:nth-child(3) { transform: rotateX(25deg) rotateY(-22deg) rotate(6deg) translateX(23%); background: repeating-linear-gradient(180deg, transparent 0 9px, #bdeaff40 10px 11px) 50% 61%/60% 36% no-repeat, linear-gradient(155deg, #bdeaff55, #3292e530), #264b6e; }
+.mf-pdf-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 13px; }
+.mf-pdf-tool { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: start; gap: 11px; min-width: 0; min-height: 116px; padding: 13px; border: 1px solid #bfd6ff; border-radius: 13px; color: #0d254c; background: linear-gradient(147deg,#fff 50%,#eff6ff); transition: border-color 145ms, box-shadow 145ms; }
+.mf-pdf-tool:hover, .mf-pdf-tool:focus-visible { border-color: #689cf6; box-shadow: 0 7px 16px #06183835; }
+.mf-pdf-card-art { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: linear-gradient(150deg,#f0f7ff,#b9d6ff); border: 1px solid #adc9fa; box-shadow: inset 0 1px 0 white, 0 3px 0 #99b9ee; }
+.mf-pdf-card-art svg { filter: drop-shadow(0 2px 2px #10356a3d); }
+.mf-pdf-tool .mf-pdf-format { margin: 0 0 2px; color: #1c54be; line-height: 1.3; font-size: .62rem; letter-spacing: .055em; }
+.mf-pdf-tool h2 { margin: 0 0 4px; font: 650 1.02rem/1.25 var(--sans, system-ui); }
+.mf-pdf-tool p:not(.mf-pdf-format) { margin: 0; color: #385274; font-size: .82rem; line-height: 1.36; }
+.mf-pdf-tool .mf-pdf-cta { color: #1a56c8; font-size: 1.1rem; line-height: 1.2; transition: transform 145ms; }
+.mf-pdf-tool:hover .mf-pdf-cta { transform: translateX(2px); }
+.mf-pdf-after { display: flex; flex-wrap: wrap; gap: 5px 14px; justify-content: space-between; margin: 17px 0 0; color: var(--mf-pdf-muted); font-size: .86rem; }
+.mf-pdf-after a { color: var(--mf-pdf-mark); text-decoration: underline; text-underline-offset: 3px; }
+.mf-pdf-spec { min-width: 0; display: grid; gap: 5px; color: var(--mf-pdf-muted); font-size: .8rem; }
+.mf-pdf-private { color: #afeed7; font-weight: 650; }
+.mf-pdf-panel { padding-top: clamp(14px, 3vw, 30px); }
+.mf-pdf-editor { display: grid; gap: clamp(12px, 2vw, 20px); grid-template-columns: minmax(0, 1.8fr) minmax(13rem, 1fr); align-items: start; }
+.mf-pdf-stage, .mf-pdf-settings { min-width: 0; }
+.mf-pdf-stage, .mf-pdf-stack { display: grid; gap: 10px; }
+.mf-pdf-panel .glass { border-color: var(--mf-pdf-line); background: var(--mf-pdf-panel); padding: clamp(12px, 2vw, 20px); border-radius: 14px; box-shadow: none; backdrop-filter: none; }
+.mf-pdf-panel .glass:hover { box-shadow: none; }
+.mf-pdf-panel .glass button:not(.mf-pdf-submit) { min-height: 40px; }
+.mf-pdf-panel .glass h2, .mf-pdf-panel .glass h3 { font-size: 1.02rem; }
+.mf-pdf-drop { position: relative; border: 1px dashed #6c8aa8; border-radius: 14px; text-align: center; padding: clamp(15px, 3vw, 30px); background-color: #152439; }
+.mf-pdf-drop:focus-within { outline: 2px solid var(--mf-pdf-mark); outline-offset: 2px; }
+.mf-pdf-drop-copy { display: grid; gap: 7px; margin: auto; max-width: 45ch; color: var(--mf-pdf-muted); }
+.mf-pdf-drop-copy label { color: var(--mf-pdf-ink); font-size: 1.15rem; margin: 0; }
+.mf-pdf-drop-copy p { color: var(--mf-pdf-muted); font-size: .87rem; }
+.mf-pdf-drop-icon { border: 1px solid #5280ab; background: #203a54; color: var(--mf-pdf-mark); display: grid; place-items: center; border-radius: 10px; width: 42px; height: 42px; margin: 0 auto; }
+.mf-pdf-drop input[type="file"]:not(.sr-only) { font-size: .85rem; width: min(100%, 19rem); }
+.mf-pdf-panel [role="alert"] { color: #ffdce0; }
+.mf-pdf-panel .btn-primary, .mf-pdf-panel .btn-premium { max-width: 100%; }
+.mf-pdf-submit { background: #c0e8ff; color: #10253c; padding: 9px 13px; box-shadow: none; }
+.mf-pdf-submit > div { display: none; }
+.mf-pdf-submit > span { filter: none; }
+.mf-pdf-submit:not(:disabled):hover { background: #def4ff; }
+.mf-pdf-settings .glass { display: grid; gap: 12px; }
+.mf-pdf-settings .glass > * { margin: 0; }
+.mf-pdf-settings button { padding-inline: .45rem; min-width: 0; }
+.mf-pdf-settings button[aria-pressed="true"] { border-color: #77c4e8; }
+.mf-pdf-help { display: grid; grid-template-columns: 1.35fr 1fr; border-top: 1px solid var(--mf-pdf-line); color: var(--mf-pdf-muted); margin: clamp(14px, 3vw, 27px) 0 0; padding: 16px 0 0; gap: 12px 24px; font-size: .9rem; }
+.mf-pdf-help h2, .mf-pdf-help h3 { color: var(--mf-pdf-ink); font-size: 1rem; margin: 5px 0; }
+.mf-pdf-help ol { list-style: decimal; padding-left: 1.2rem; }
+.mf-pdf-help p { line-height: 1.55; }
+@media (max-width: 760px) {
+  .mf-pdf-editor, .mf-pdf-help { grid-template-columns: 1fr; }
+  .mf-pdf-heading:not(.mf-pdf-hero) { grid-template-columns: 1fr; }
+  .mf-pdf-cards { grid-template-columns: 1fr; gap: 8px; }
+  .mf-pdf-tool { min-height: 88px; gap: 9px; }
+  .mf-pdf-format { font-size: .65rem; }
+}
+@media (max-width: 490px) {
+  .mf-pdf { padding: 12px; }
+  .mf-pdf-nav { column-gap: 1px; margin-bottom: 11px; }
+  .mf-pdf-nav a { min-height: 44px; padding-inline: .34rem; font-size: .77rem; }
+  .mf-pdf-hero { grid-template-columns: 1fr; padding: 15px; min-height: 0; }
+  .mf-pdf-paper-art, .mf-pdf-break { display: none; }
+  .mf-pdf-tool { padding: 10px; }
+  .mf-pdf-card-art { width: 45px; height: 45px; }
+  .mf-pdf-card-art svg { width: 40px; height: 40px; }
+  .mf-pdf-heading h1 { font-size: clamp(1.8rem, 9.7vw, 2.4rem); }
+  .mf-pdf-panel .glass button:not(.mf-pdf-submit) { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf-pdf *, .mf-pdf *::before, .mf-pdf *::after { animation: none !important; transition: none !important; }
+}

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Icons } from "@/lib/icons";
 import { TOOLS_REGISTRY, type Tool } from "@/lib/tools";
-import { cn } from "@/lib/utils";
 
 const POPULAR_TOOLS = [
   { name: "BMI Calculator", slug: "bmi-calculator", icon: "activity" },
@@ -90,35 +89,14 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 px-4 sm:px-6 overflow-hidden">
-      {/* Ambient background glows */}
-      <div
-        className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[140px] -translate-y-1/2 translate-x-1/4 -z-10 pointer-events-none select-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4 -z-10 pointer-events-none select-none"
-        aria-hidden="true"
-      />
-
-      <div className="max-w-5xl mx-auto text-center space-y-8 relative z-10">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-slate-900 text-white font-black text-xs tracking-widest uppercase shadow-sm">
-          <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-          <span>25+ Free Web Utilities &amp; Tech Insights</span>
-        </div>
-
-        {/* Hero Headline */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-slate-950 leading-[0.94]">
-          Free Browser <span className="text-primary text-vibrant">Tools</span> &amp; <br />
-          Technical Insights.
+    <section className="relative border-b border-blue-100 bg-[#f5f8ff] px-4 pt-36 pb-16 text-slate-950 sm:px-6 md:pt-40 md:pb-24">
+      <div className="relative mx-auto max-w-5xl space-y-8 text-center">
+        <h1 className="mx-auto max-w-4xl text-4xl font-semibold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
+          Browser tools and <span className="text-blue-800">technical guides</span>
         </h1>
-
-        {/* Mission / Value proposition */}
-        <p className="text-base sm:text-xl md:text-2xl text-slate-600 font-medium max-w-3xl mx-auto leading-relaxed">
-          High-performance, privacy-first developer utilities, financial calculators, and engineering guides — 100% free, zero ads, zero forced signups.
+        <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-700 sm:text-xl">
+          Format code, run calculations, and work with PDFs. Read practical guides in Digital Chronicles.
         </p>
-
         {/* Instant Search Bar Box */}
         <div ref={containerRef} className="max-w-2xl mx-auto relative pt-4 text-left">
           <form onSubmit={handleSearchSubmit} className="relative">
@@ -128,17 +106,18 @@ export default function Hero() {
                 type="text"
                 value={searchQuery}
                 onFocus={() => setIsFocused(true)}
+                onKeyDown={(event) => { if (event.key === "Escape") setIsFocused(false); }}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
                   setIsFocused(true);
                 }}
-                placeholder="Search tools (e.g., BMI, GST, Merge PDF, Base64, QR, UUID)..."
-                className="w-full h-16 pl-14 pr-24 rounded-3xl bg-white border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 shadow-lg text-slate-900 font-bold text-sm sm:text-base outline-hidden transition-all placeholder:text-slate-400 placeholder:font-medium"
+                placeholder="Search tools"
+                className="w-full h-16 pl-14 pr-24 rounded-xl bg-white border border-slate-300 focus:border-blue-800 focus:ring-2 focus:ring-blue-800 text-slate-900 font-bold text-sm sm:text-base outline-hidden transition-all placeholder:text-slate-400 placeholder:font-medium"
                 aria-label="Search utilities"
               />
               <button
                 type="submit"
-                className="absolute right-3 h-11 px-5 rounded-2xl bg-slate-900 hover:bg-primary text-white font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="absolute right-3 h-11 px-5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
               >
                 <span>Find</span>
                 <Icons.arrowRight className="w-3.5 h-3.5" />
@@ -222,7 +201,7 @@ export default function Hero() {
         {/* Quick Suggestion Chips */}
         <div className="space-y-3 pt-2">
           <span className="text-xs font-black uppercase tracking-widest text-slate-400 block">
-            Popular Shortcuts:
+            Popular tools
           </span>
           <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl mx-auto">
             {POPULAR_TOOLS.map((item) => (
@@ -236,6 +215,9 @@ export default function Hero() {
             ))}
           </div>
         </div>
+        <Link className="inline-block rounded px-3 py-2 font-semibold text-blue-800 underline underline-offset-4" href="/blog">
+          Read Digital Chronicles
+        </Link>
       </div>
     </section>
   );

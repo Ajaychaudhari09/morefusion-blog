@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 export default function ColorConverter() {
   const [hex, setHex] = useState("#0066FF");
+  const [valid, setValid] = useState(true);
   const [rgb, setRgb] = useState({ r: 0, g: 102, b: 255 });
   const [hsl, setHsl] = useState({ h: 216, s: 100, l: 50 });
   const [cmyk, setCmyk] = useState({ c: 100, m: 60, y: 0, k: 0 });
@@ -89,6 +90,7 @@ export default function ColorConverter() {
     setHex(val);
     const normalized = normalizeHex(val);
     const hexPattern = /^#([a-f\d]{6})$/i;
+    setValid(hexPattern.test(normalized));
     if (hexPattern.test(normalized)) {
       const r = parseInt(normalized.slice(1, 3), 16);
       const g = parseInt(normalized.slice(3, 5), 16);
@@ -114,7 +116,7 @@ export default function ColorConverter() {
             <div className="flex gap-4">
               <input
                 type="color"
-                value={hex.startsWith("#") && hex.length === 7 ? hex : "#0066FF"}
+                value={valid && hex.startsWith("#") && hex.length === 7 ? hex : "#0066FF"}
                 onChange={(e) => handleHexInput(e.target.value)}
                 className="w-16 h-14 rounded-2xl cursor-pointer border-2 border-slate-200 shadow-sm shrink-0"
                 aria-label="Color palette selector"
@@ -122,6 +124,8 @@ export default function ColorConverter() {
               <input
                 type="text"
                 value={hex}
+                aria-label="HEX color"
+                aria-invalid={!valid}
                 onChange={(e) => handleHexInput(e.target.value)}
                 placeholder="#0066FF or #06F"
                 className="flex-1 bg-white border-2 border-slate-100 rounded-2xl px-6 font-mono text-lg font-bold focus:border-primary outline-hidden transition-all shadow-sm text-slate-900"
@@ -129,9 +133,10 @@ export default function ColorConverter() {
             </div>
           </div>
 
+          {!valid && <p role="alert" className="tool-error p-3">Invalid HEX color. Enter three or six hexadecimal digits.</p>}
           {/* Formats Grid */}
           <div className="space-y-3">
-            {[
+            {valid && [
               { label: "HEX", val: hex, code: hex },
               {
                 label: "RGB",
@@ -177,17 +182,17 @@ export default function ColorConverter() {
         <div className="space-y-6">
           <div
             className="flex flex-col items-center justify-center rounded-[3rem] border-4 border-white shadow-xl min-h-[300px] p-8 transition-colors"
-            style={{ backgroundColor: hex }}
+            style={{ backgroundColor: valid ? hex : "#e2e8f0" }}
           >
             <div className="bg-white/95 backdrop-blur-md px-8 py-5 rounded-3xl shadow-2xl text-center space-y-1">
               <span
                 className="text-2xl font-black tracking-tight block"
                 style={{ color: hex }}
               >
-                {hex}
+                {valid ? hex : "Invalid color"}
               </span>
               <span className="text-xs font-bold text-slate-500">
-                RGB({rgb.r}, {rgb.g}, {rgb.b})
+                {valid ? `RGB(${rgb.r}, ${rgb.g}, ${rgb.b})` : "No conversion available"}
               </span>
             </div>
           </div>

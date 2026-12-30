@@ -17,35 +17,39 @@ export default function NotesApp() {
   const [activeNoteId, setActiveNoteId] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(true);
   const [search, setSearch] = useState("");
+  const [storageReady, setStorageReady] = useState(false);
+  const [storageWarning, setStorageWarning] = useState("");
 
-  // Load from local storage on mount
   useEffect(() => {
     try {
       const saved = localStorage.getItem("morefusion_notes");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setNotes(parsed);
-          setActiveNoteId(parsed[0].id);
-        }
-      }
-    } catch (e) {
-      console.error("Failed to load notes", e);
+      const parsed: unknown = saved ? JSON.parse(saved) : [];
+      if (!Array.isArray(parsed) || !parsed.every((note) =>
+        note && typeof note.id === "string" && typeof note.title === "string" &&
+        typeof note.content === "string" && typeof note.date === "number" && Number.isFinite(note.date)
+      )) throw new Error("Invalid saved notes");
+      setNotes(parsed);
+      setActiveNoteId(parsed[0]?.id ?? null);
+      setStorageReady(true);
+    } catch {
+      setStorageWarning("Saved notes could not be loaded. Existing saved data was not overwritten. Export new notes before leaving.");
     }
   }, []);
 
-  // Save to local storage
   useEffect(() => {
+    if (!storageReady) return;
     try {
       localStorage.setItem("morefusion_notes", JSON.stringify(notes));
-    } catch (e) {
-      console.error("Failed to persist notes", e);
+      setStorageWarning("");
+    } catch {
+      setStorageWarning("New edits could not be saved in this browser. Export your note before leaving.");
     }
-  }, [notes]);
+  }, [notes, storageReady]);
 
   const activeNote = notes.find((n) => n.id === activeNoteId);
 
   const createNote = () => {
+    if (notes.length >= 100) { toast.error("This notebook holds up to 100 notes."); return; }
     const newNote: Note = {
       id: Math.random().toString(36).substring(2, 9),
       title: "Untitled Note",
@@ -98,7 +102,9 @@ export default function NotesApp() {
   );
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 min-h-[600px] max-h-[850px] animate-fade-in-up">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:min-h-[600px] animate-fade-in-up">
+      <p className="lg:col-span-12 text-sm">Notes save to this browser, not your account. Export a copy before clearing site data.</p>
+      {storageWarning && <p className="lg:col-span-12 tool-error p-3" role="alert">{storageWarning}</p>}
       {/* Sidebar List */}
       <div
         className={cn(
@@ -248,12 +254,16 @@ export default function NotesApp() {
                     value={activeNote.title}
                     onChange={(e) => updateNote({ title: e.target.value })}
                     className="text-2xl sm:text-3xl font-black text-slate-950 border-none focus:ring-0 w-full p-0 bg-transparent placeholder:text-slate-300 outline-hidden"
+                    aria-label="Note title"
+                    maxLength={150}
                     placeholder="Note Title..."
                   />
                   <textarea
                     value={activeNote.content}
                     onChange={(e) => updateNote({ content: e.target.value })}
                     className="flex-1 w-full min-h-[350px] text-slate-700 font-medium border-none focus:ring-0 p-0 bg-transparent resize-none leading-relaxed text-base placeholder:text-slate-300 outline-hidden"
+                    aria-label="Note body"
+                    maxLength={50000}
                     placeholder="Start typing your note here..."
                   />
                 </div>
@@ -278,7 +288,7 @@ export default function NotesApp() {
             </div>
             <h3 className="text-xl font-black text-slate-900 mb-2">Select or Create a Note</h3>
             <p className="text-slate-500 font-medium text-xs max-w-xs mx-auto mb-6">
-              All notes are encrypted in your local browser sandbox storage. Zero data leaves your computer.
+              Notes are saved in this browser profile using local storage. They are not encrypted; avoid storing sensitive information.
             </p>
             <button
               onClick={createNote}

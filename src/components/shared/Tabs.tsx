@@ -1,39 +1,29 @@
 "use client";
 
-import React from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface Tab {
   label: string;
   value: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   active: boolean;
   onClick: () => void;
 }
 
-interface TabsProps {
-  tabs: Tab[];
-  className?: string;
-}
-
-export default function Tabs({ tabs, className }: TabsProps) {
+export default function Tabs({ tabs, className }: { tabs: Tab[]; className?: string }) {
   return (
-    <div className={cn("flex flex-wrap gap-2 p-1.5 bg-slate-100 rounded-2xl w-fit", className)}>
+    <div role="group" aria-label="Calculation mode" className={cn("tool-tabs flex flex-wrap gap-1", className)}>
       {tabs.map((tab) => (
         <button
           key={tab.value}
+          type="button"
+          aria-pressed={tab.active}
           onClick={tab.onClick}
-          className={cn(
-            "relative flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-black transition-all duration-300",
-            tab.active
-              ? "bg-white shadow-md text-primary"
-              : "text-text-tertiary hover:text-text-secondary hover:bg-white/50"
-          )}
+          className="flex items-center gap-2 text-sm"
         >
-          <span className="relative z-10 flex items-center gap-2">
-            {tab.icon}
-            {tab.label}
-          </span>
+          {tab.icon && <span aria-hidden="true">{tab.icon}</span>}
+          {tab.label}
         </button>
       ))}
     </div>

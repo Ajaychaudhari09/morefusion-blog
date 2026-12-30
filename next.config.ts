@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const storageUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
@@ -13,6 +15,7 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 64, 96, 128, 256],
     minimumCacheTTL: 86400,
     remotePatterns: [
+      ...(storageUrl ? [new URL(storageUrl + "/storage/v1/object/public/editorial/**")] : []),
       {
         protocol: "https",
         hostname: "images.unsplash.com",
@@ -33,13 +36,26 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     workerThreads: true,
+    serverActions: { bodySizeLimit: "10mb" },
     optimizePackageImports: ["lucide-react", "sonner"],
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [{
+        source: "/",
+        has: [{ type: "host", value: "comics.morefusion.in" }],
+        destination: "/comics",
+      }],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async headers() {
     const isDev = process.env.NODE_ENV !== "production";
     const scriptSrc = [
       "'self'",
       "'unsafe-inline'",
+      "'wasm-unsafe-eval'",
       isDev ? "'unsafe-eval'" : "",
       "https://www.googletagmanager.com",
       "https://www.google-analytics.com",
@@ -64,7 +80,7 @@ const nextConfig: NextConfig = {
       font-src 'self' data:;
       connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://pagead2.googlesyndication.com https://adservice.google.com https://adservice.google.co.in https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.google.com https://*.adtrafficquality.google;
       frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://*.google.com https://*.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google;
-      worker-src 'self' blob: https://cdnjs.cloudflare.com;
+      worker-src 'self' blob:;
       media-src 'self';
       object-src 'none';
       base-uri 'self';
@@ -79,6 +95,9 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
+          ...(process.env.MOREFUSION_STAGING === "1" ? [
+            { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          ] : []),
           { key: "X-DNS-Prefetch-Control", value: "on" },
           {
             key: "Strict-Transport-Security",

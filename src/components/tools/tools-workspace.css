@@ -1,0 +1,85 @@
+/* The tool workbench stays opaque; depth belongs on the icon and control chrome. */
+.mf-tool-page, .mf-tool-hub { min-inline-size: 0; }
+.mf-tool-crumbs { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .7rem; margin:0 0 .7rem; color:var(--muted); font-size:.8rem; }
+.mf-tool-crumbs a { text-decoration:underline; text-underline-offset:.18em; }
+.mf-tool-crumbs a + a::before { content:"/"; display:inline-block; margin-inline-end:.65rem; color:var(--caption); }
+.mf-tool-crumbs a + a { text-transform:capitalize; }
+.mf-tool-mode { margin-inline-start:auto; border:1px solid var(--rule); border-radius:999px; padding:.28rem .55rem; white-space:nowrap; font-size:.72rem; color:var(--ink); }
+.mf-tool-heading.utility-heading { gap:.7rem 1rem; margin:0 0 1rem; grid-template-columns:auto minmax(0,1fr) auto; }
+.mf-tool-heading .edition-heading { font-size:clamp(1.85rem,5vw,3.4rem); line-height:1.03; overflow-wrap:anywhere; }
+.mf-tool-heading p { margin-block-start:.32rem; max-inline-size:64ch; }
+.mf-tool-heading > .tool-icon-box, .mf-tool-card > .tool-icon-box {
+  display:grid; place-items:center; flex:none; inline-size:2.65rem; block-size:2.65rem; border-radius:.85rem;
+  background:linear-gradient(145deg, light-dark(#f8fcff,#304864),light-dark(#d9edfa,#142c49)); color:light-dark(#225574,#d9f1ff);
+  border:1px solid light-dark(#bed7ea,#536d87); box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 3px 8px rgb(18 47 75/.08);
+  transform:none;
+}
+.mf-tool-heading .mf-share-tool { display:inline-flex; gap:.35rem; align-items:center; justify-content:center; white-space:nowrap; min-block-size:44px; }
+.mf-tool-workspace.utility-workspace {
+  --tool-panel:light-dark(#f3f7fc,#1b293c); --tool-field:light-dark(#fff,#101c2d);
+  padding:clamp(.8rem,2.4vw,1.65rem); border-radius:clamp(1.1rem,3vw,1.8rem);
+  background:light-dark(#fcfdff,#111c2c); box-shadow:0 7px 26px rgb(26 48 75/.08);
+  min-inline-size:0; backdrop-filter:none;
+}
+.mf-tool-workspace > * { min-inline-size:0; max-inline-size:100%; }
+.mf-tool-workspace :is(output,pre,textarea) { max-inline-size:100%; }
+.mf-tool-workspace :is(input[type="file"],canvas,svg,img,video) { max-inline-size:100%; }
+.mf-tool-workspace :is(button,summary,a) { touch-action:manipulation; }
+.mf-tool-workspace :is(.btn-primary,.btn-premium):not(:where(.resume-paper,.resume-paper *)) { max-inline-size:100%; min-block-size:44px; white-space:normal; }
+.mf-tool-page .utility-guide { gap:.85rem; margin-block:1.25rem; }
+.mf-tool-page .utility-guide .utility-guide-card { padding:1rem; min-inline-size:0; }
+.mf-tool-card.tool-directory-card {
+  background:light-dark(#fcfdff,#142132); border:1px solid var(--rule); border-radius:1rem;
+  padding:.85rem; gap:.65rem; box-shadow:0 3px 15px rgb(26 48 75/.05); transform:none; min-block-size:0;
+}
+.mf-tool-card.tool-directory-card::before, .mf-tool-card.tool-directory-card::after { display:none; }
+.mf-tool-card.tool-directory-card:hover, .mf-tool-card.tool-directory-card:focus-within { border-color:var(--mark); transform:none; }
+.mf-tool-card.tool-directory-card:hover .tool-icon-box, .mf-tool-card.tool-directory-card:hover .tool-icon-box svg { transform:none; }
+.mf-tool-card.tool-directory-card .tool-directory-body { min-inline-size:0; gap:.25rem; }
+.mf-tool-card.tool-directory-card .tool-directory-top { min-inline-size:0; }
+.mf-tool-card.tool-directory-card h3 { font-size:.96rem; overflow-wrap:anywhere; }
+.mf-tool-card.tool-directory-card h3 a::after { content:""; position:absolute; inset:0; border-radius:inherit; }
+.mf-tool-card.tool-directory-card .tool-directory-desc { line-height:1.35; font-size:.83rem; margin:0; overflow-wrap:anywhere; }
+.mf-tool-card.tool-directory-card .tool-directory-foot { padding:0; margin:.3rem 0 0; border:0; }
+.mf-tool-directory .tools-controls-glass { padding:.8rem; margin-block-end:.5rem; border-radius:1rem; }
+.mf-tool-directory .tools-search-input { min-block-size:44px; font-size:1rem; }
+.mf-tool-directory .tools-quick-grid, .mf-tool-page .tools-quick-grid { gap:.65rem; perspective:none; }
+.mf-tool-directory .tools-group-head { margin-block-end:.55rem; min-inline-size:0; }
+.mf-tool-directory .tools-group-title { min-inline-size:0; }
+.mf-tool-directory .tools-groups-stack { gap:1.25rem; }
+.mf-tool-directory .tools-group-head h2 { font-size:clamp(1.3rem,3vw,1.8rem); }
+.mf-tool-directory .mf-tool-filter-select { display:none; }
+@media(max-width:640px) {
+  .mf-tool-hub .mf-tool-hub-heading { gap:.55rem; padding-block:.85rem; margin-block-end:.9rem; }
+  .mf-tool-hub .mf-tool-hub-heading h1 { font-size:clamp(2rem,10vw,3rem); }
+  .mf-tool-heading.utility-heading { grid-template-columns:auto minmax(0,1fr) 44px; align-items:start; }
+  .mf-tool-heading .mf-share-tool {
+    justify-self:end; inline-size:44px; min-inline-size:44px; padding:0; box-shadow:none;
+    border-color:transparent; background:transparent;
+  }
+  .mf-tool-heading .mf-share-tool:hover, .mf-tool-heading .mf-share-tool:focus-visible {
+    background:var(--mark-tint); border-color:var(--rule);
+  }
+  .mf-tool-heading .mf-share-tool span { display:none; }
+  .mf-tool-page[data-tool="json-formatter"] :is(#json-input,#json-output) {
+    height:8.75rem; min-height:7rem; padding:.75rem; resize:vertical;
+  }
+  .mf-tool-page[data-tool="json-formatter"] .mf-tool-workspace > div > .grid { gap:.85rem; }
+  .mf-tool-page[data-tool="json-formatter"] .mf-tool-workspace > div > .grid > div { display:grid; gap:.55rem; margin:0; }
+  .mf-tool-page[data-tool="json-formatter"] .mf-tool-workspace > div > .grid > div > * { margin:0; }
+  .mf-tool-workspace.utility-workspace { padding:.65rem; }
+  .mf-tool-workspace :where(.space-y-12,.space-y-10,.space-y-8) > :where(:not(:last-child)) { margin-block-end:1rem; }
+  .mf-tool-workspace :where(.gap-12,.gap-10,.gap-8,.gap-6) { gap:.75rem; }
+  .mf-tool-workspace :where(.p-12,.p-10,.p-8,.p-6,.p-5):not(:where(.resume-paper,.resume-paper *)) { padding:.8rem; }
+  .mf-tool-workspace :where(.px-8,.px-6) { padding-inline:.8rem; }
+  .mf-tool-workspace :where(.text-6xl,.text-5xl,.text-4xl) { font-size:clamp(1.55rem,8vw,2.2rem); }
+  .mf-tool-workspace :where(.h-96,.h-80) { height:13rem; }
+  .mf-tool-workspace :where(.rounded-4xl,.rounded-3xl,.rounded-\[3rem\],.rounded-\[2\.5rem\]) { border-radius:1rem; }
+  .mf-tool-workspace :where(.sticky) { position:static; }
+  .mf-tool-page .utility-guide { grid-template-columns:minmax(0,1fr); }
+  .mf-tool-directory .mf-tool-filter-desktop { display:none; }
+  .mf-tool-directory .mf-tool-filter-select { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:.65rem; font-size:.8rem; }
+  .mf-tool-filter-select select { min-block-size:44px; min-inline-size:0; border:1px solid var(--rule); border-radius:.65rem; padding:.35rem .55rem; background:var(--paper); color:var(--ink); font-size:1rem; }
+  .mf-tool-card.tool-directory-card { padding:.65rem; }
+  .mf-tool-card.tool-directory-card > .tool-icon-box { inline-size:2.1rem; block-size:2.1rem; }
+}

@@ -1,128 +1,73 @@
-import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icons } from "@/lib/icons";
-import { GlassCard } from "@/components/ui/MorphicComponents";
+import { PdfStudioNav, pdfTools } from "./workspace";
 
 export const metadata: Metadata = {
-  title: "Browser-Native PDF Tools - Free & Private | MoreFusion",
-  description: "Free, local browser-native PDF utilities. Convert JPG to PDF, PDF to JPG, and Merge PDFs securely. Zero uploads. Complete privacy.",
-  alternates: {
-    canonical: "https://morefusion.in/pdf-tools",
-  },
+  openGraph: {url:"https://morefusion.in/pdf-tools", title:"PDF Studio | MoreFusion"},
+  title: "PDF Studio | Merge, split and convert PDF files",
+  description: "Merge PDF files, extract selected pages, turn JPG, PNG or WebP into PDF, or save PDF pages as JPG. The tools process your files on your device.",
+  alternates: { canonical: "https://morefusion.in/pdf-tools" },
 };
 
-const pdfTools = [
-  {
-    title: "JPG to PDF Converter",
-    desc: "Merge, bundle, and compile JPG, PNG, and WEBP images into high-quality PDF files. Fully client-side processing.",
-    href: "/pdf-tools/jpg-to-pdf",
-    icon: Icons.fileText,
-    badge: "Free & Private"
-  },
-  {
-    title: "PDF to JPG Converter",
-    desc: "Extract pages from your PDF documents and render them into separate high-resolution JPEG images locally.",
-    href: "/pdf-tools/pdf-to-jpg",
-    icon: Icons.layers,
-    badge: "Free & Private"
-  },
-  {
-    title: "Merge PDF Documents",
-    desc: "Combine multiple PDF files into a single consolidated PDF document. Drag and drop to sort pages locally.",
-    href: "/pdf-tools/merge-pdf",
-    icon: Icons.plus,
-    badge: "Free & Private"
-  },
-  {
-    title: "Split PDF Pages",
-    desc: "Extract specific page ranges or split a PDF file into separate single-page documents locally.",
-    href: "#",
-    icon: Icons.trash,
-    badge: "Coming Soon",
-    disabled: true
-  }
-];
+function PdfCardArt({ operation }: { operation: (typeof pdfTools)[number]["slug"] }) {
+  return (
+    <span className="mf-pdf-card-art" aria-hidden="true">
+      <svg viewBox="0 0 60 60" width="46" height="46" fill="none" focusable="false">
+        {operation === "merge-pdf" ? <>
+          <rect x="11" y="15" width="29" height="33" rx="4" fill="#9dc9ff" stroke="#2156c7" strokeWidth="2" transform="rotate(-13 11 15)" />
+          <rect x="20" y="9" width="28" height="37" rx="4" fill="#f7fbff" stroke="#2156c7" strokeWidth="2" />
+          <path d="M27 21h14m-14 6h14" stroke="#508bee" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="43" cy="43" r="10" fill="#1254dc" /><path d="M39 43h8m-4-4v8" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        </> : operation === "jpg-to-pdf" ? <>
+          <rect x="8" y="11" width="32" height="32" rx="5" fill="#a9d0ff" stroke="#2156c7" strokeWidth="2" />
+          <path d="M10 35l9-10 8 8 4-4 7 7" stroke="#184cbe" strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="29" cy="21" r="4" fill="white" />
+          <rect x="27" y="27" width="25" height="24" rx="4" fill="#1452cd" />
+          <text x="39.5" y="42" fill="white" textAnchor="middle" fontWeight="700" fontSize="9" fontFamily="system-ui">PDF</text>
+        </> : operation === "split-pdf" ? <>
+          <rect x="9" y="9" width="26" height="35" rx="4" fill="#f7fbff" stroke="#2156c7" strokeWidth="2" />
+          <path d="M15 20h14m-14 6h14" stroke="#508bee" strokeWidth="2" strokeLinecap="round" />
+          <path d="M22 45l16-15" stroke="#2156c7" strokeWidth="2" strokeDasharray="3 3" />
+          <rect x="36" y="26" width="17" height="25" rx="3" fill="#1452cd" />
+          <path d="M40 34h9m-9 5h9" stroke="white" strokeWidth="2" />
+        </> : <>
+          <rect x="10" y="8" width="31" height="39" rx="4" fill="#f7fbff" stroke="#2156c7" strokeWidth="2" />
+          <path d="M17 19h17m-17 6h14" stroke="#508bee" strokeWidth="2" strokeLinecap="round" />
+          <rect x="25" y="28" width="28" height="25" rx="5" fill="#1452cd" />
+          <path d="M28 46l7-8 5 6 4-4 5 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="44" cy="35" r="2.2" fill="#c6e2ff" />
+        </>}
+      </svg>
+    </span>
+  );
+}
 
 export default function PdfToolsHub() {
   return (
-    <main className="pt-40 pb-24 px-6 min-h-screen bg-slate-950 text-white relative overflow-hidden font-sans">
-      {/* Decorative background shapes */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[140px] -z-10 animate-morph" style={{ willChange: "transform" }} />
-      <div className="absolute top-1/2 -left-20 w-[600px] h-[600px] bg-secondary/5 rounded-full blur-[140px] -z-10 animate-morph [animation-delay:3s]" style={{ willChange: "transform" }} />
-
-      <div className="max-w-6xl mx-auto space-y-20 relative z-10">
-        <header className="text-center max-w-3xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-5 py-2 glassmorphism border-white/10 bg-white/5 rounded-full text-primary font-black text-xs uppercase tracking-widest animate-float">
-            <Icons.tool className="w-4 h-4" /> Utilities Catalog
-          </div>
-          <h1 className="text-5xl md:text-8xl font-black text-white tracking-tighter leading-[0.9]">
-            Client-Side <br />
-            <span className="text-vibrant">PDF Tools.</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-slate-400 font-medium leading-relaxed">
-            Fast, secure, and zero-upload PDF utilities processing all calculations 
-            and compiles directly in your local browser sandbox.
-          </p>
-        </header>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
-          {pdfTools.map((tool, idx) => {
-            const ToolIcon = tool.icon;
-            const isDisabled = tool.disabled;
-            const isEven = idx % 2 === 0;
-            return (
-              <div key={tool.title} className={isDisabled ? "opacity-60" : ""}>
-                <GlassCard className={`h-full p-10 flex flex-col justify-between border-white/10 relative overflow-hidden group hover:-translate-y-2 transition-all duration-350 ${
-                  isDisabled ? "" : isEven ? "hover:border-primary/30" : "hover:border-secondary/30"
-                }`}>
-                  <div className="space-y-8">
-                    <div className="flex items-center justify-between">
-                      <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-xl ${
-                        isDisabled ? "bg-slate-800" : isEven ? "bg-primary shadow-primary/20" : "bg-slate-900 border border-white/10"
-                      }`}>
-                        <ToolIcon className="w-8 h-8" />
-                      </div>
-                      <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-md border ${
-                        isDisabled 
-                          ? "text-slate-500 border-slate-800 bg-slate-900/50" 
-                          : "text-primary border-primary/20 bg-primary/10"
-                      }`}>
-                        {tool.badge}
-                      </span>
-                    </div>
-
-                    <div className="space-y-4">
-                      <h2 className="text-2xl font-black text-white tracking-tight">{tool.title}</h2>
-                      <p className="text-slate-400 font-medium text-sm leading-relaxed">{tool.desc}</p>
-                    </div>
-                  </div>
-
-                  <div className="pt-8">
-                    {isDisabled ? (
-                      <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
-                        <Icons.clock className="w-4 h-4" /> Locked
-                      </span>
-                    ) : (
-                      <Link
-                        href={tool.href}
-                        className={`inline-flex items-center justify-between w-full p-4 glassmorphism rounded-2xl border-white/10 hover:bg-white/5 transition-all duration-300 group/btn`}
-                      >
-                        <span className="font-bold text-sm text-white group-hover/btn:text-primary transition-colors">
-                          Open Tool Page
-                        </span>
-                        <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white group-hover/btn:scale-110 group-hover/btn:rotate-45 transition-all shadow-lg shadow-primary/30">
-                          <Icons.arrowRight className="w-5 h-5" />
-                        </div>
-                      </Link>
-                    )}
-                  </div>
-                </GlassCard>
-              </div>
-            );
-          })}
+    <main className="edition mf-pdf">
+      <PdfStudioNav />
+      <header className="mf-pdf-heading mf-pdf-hero">
+        <div>
+          <p className="mf-pdf-kicker">MoreFusion / PDF Studio</p>
+          <h1>Make your PDFs<br className="mf-pdf-break" /> work for you.</h1>
+          <p>Merge documents, extract individual pages, build a PDF from images, or save pages as JPGs. Your selected files stay on your device.</p>
         </div>
-      </div>
+        <div className="mf-pdf-paper-art" aria-hidden="true"><i /><i /><i /></div>
+      </header>
+      <section className="mf-pdf-cards" aria-label="Available PDF tools">
+        {pdfTools.map((tool) => (
+          <Link key={tool.slug} href={"/pdf-tools/" + tool.slug} className="mf-pdf-tool" data-pdf-card={tool.slug}>
+            <PdfCardArt operation={tool.slug} />
+            <div className="mf-pdf-tool-copy">
+              <p className="mf-pdf-format">{tool.format}</p>
+              <h2>{tool.label}</h2>
+              <p>{tool.description}</p>
+            </div>
+            <span className="mf-pdf-cta" aria-hidden="true">→</span>
+          </Link>
+        ))}
+      </section>
+      <p className="mf-pdf-after"><span>Choose a PDF tool to begin.</span><Link href="/tools">Browse all browser tools <span aria-hidden="true">→</span></Link></p>
     </main>
   );
 }

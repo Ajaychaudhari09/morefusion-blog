@@ -42,6 +42,42 @@ export default function WordCounter() {
 
   return (
     <div className="space-y-8">
+      {/* Editor Box */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <label htmlFor="word-count-input" className="block text-xs font-black text-slate-700 uppercase tracking-widest ml-1">
+            Input Content
+          </label>
+          <div className="flex items-center gap-3">
+            {text && (
+              <>
+                <button
+                  onClick={copyText}
+                  className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
+                >
+                  <Icons.copy className="w-3.5 h-3.5" /> Copy Text
+                </button>
+                <button
+                  onClick={handleClear}
+                  className="text-xs font-bold text-rose-500 hover:text-rose-700 flex items-center gap-1"
+                >
+                  <Icons.trash className="w-3.5 h-3.5" /> Clear
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        <textarea
+          id="word-count-input"
+          maxLength={200000}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          className="w-full h-80 p-6 bg-white border-2 border-slate-100 rounded-[2.5rem] shadow-sm font-medium text-base outline-hidden focus:border-primary transition-all resize-y text-slate-900 leading-relaxed"
+          placeholder="Start typing or paste your content here to calculate real-time word count, paragraph metrics, and reading times..."
+        />
+      </div>
+
       {/* Metric Cards Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         {[
@@ -68,40 +104,6 @@ export default function WordCounter() {
             </div>
           );
         })}
-      </div>
-
-      {/* Editor Box */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <label className="block text-xs font-black text-slate-700 uppercase tracking-widest ml-1">
-            Input Content
-          </label>
-          <div className="flex items-center gap-3">
-            {text && (
-              <>
-                <button
-                  onClick={copyText}
-                  className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
-                >
-                  <Icons.copy className="w-3.5 h-3.5" /> Copy Text
-                </button>
-                <button
-                  onClick={handleClear}
-                  className="text-xs font-bold text-rose-500 hover:text-rose-700 flex items-center gap-1"
-                >
-                  <Icons.trash className="w-3.5 h-3.5" /> Clear
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-
-        <textarea
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          className="w-full h-80 p-6 bg-white border-2 border-slate-100 rounded-[2.5rem] shadow-sm font-medium text-base outline-hidden focus:border-primary transition-all resize-none text-slate-900 leading-relaxed"
-          placeholder="Start typing or paste your content here to calculate real-time word count, paragraph metrics, and reading times..."
-        />
       </div>
 
       {/* Speaking vs Reading Estimates */}

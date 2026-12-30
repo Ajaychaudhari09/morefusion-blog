@@ -216,7 +216,7 @@ export default function PercentageCalculator() {
         {/* Right: Real-time Result */}
         <div className="w-full md:w-80 space-y-6">
           <div className="p-8 bg-slate-900 rounded-4xl text-white shadow-2xl relative overflow-hidden group">
-            <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="pointer-events-none absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity" />
             <span className="text-[10px] font-black uppercase tracking-widest text-primary mb-4 block">
               Calculation Result
             </span>

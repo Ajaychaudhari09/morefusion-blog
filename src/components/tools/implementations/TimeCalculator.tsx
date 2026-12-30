@@ -65,16 +65,22 @@ export default function TimeCalculator() {
   }, [history]);
 
   const addTimeEntry = () => {
-    const h = parseInt(hours || "0", 10);
-    const m = parseInt(minutes || "0", 10);
-    const s = parseInt(seconds || "0", 10);
+    if (![hours, minutes, seconds].every((value) => value === "" || /^\d+$/.test(value))) {
+      toast.error("Enter a whole, nonnegative duration.");
+      return;
+    }
+    const [h, m, s] = [hours, minutes, seconds].map(Number);
+    if (h > 999999 || m > 59 || s > 59 || history.length >= 1000) {
+      toast.error("Use up to 999,999 hours, 59 minutes and 59 seconds per entry, and at most 1,000 entries.");
+      return;
+    }
 
     if (h === 0 && m === 0 && s === 0) {
       toast.error("Please enter a non-zero time duration");
       return;
     }
 
-    setHistory([...history, { h, m, s, op: operation }]);
+    setHistory((previous) => [...previous, { h, m, s, op: operation }]);
     toast.success(`Entry added (${operation === "add" ? "+" : "-"} ${h}h ${m}m ${s}s)`);
   };
 

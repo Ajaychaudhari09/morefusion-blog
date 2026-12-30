@@ -77,7 +77,7 @@ const PROJECTS = [
 
 export default function ProjectsPage() {
   return (
-    <main className="pt-40 pb-24 px-6 min-h-screen bg-slate-50/50">
+    <main className="information-surface pt-40 pb-24 px-6 min-h-screen bg-slate-50/50">
       <div className="max-w-7xl mx-auto">
         <header className="mb-24 text-center max-w-4xl mx-auto relative">
           <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-primary/10 rounded-full blur-[100px] -z-10" />
@@ -93,7 +93,7 @@ export default function ProjectsPage() {
           </h1>
 
           <p className="text-xl md:text-2xl text-text-secondary font-medium leading-relaxed max-w-3xl mx-auto">
-            Beyond our free online utilities, MoreFusion builds original software products, 
+            Beyond our free online utilities, MoreFusion builds original software products,
             creator platforms, and digital illustration tools for modern creators.
           </p>
         </header>
@@ -180,7 +180,7 @@ export default function ProjectsPage() {
               Have Feedback or a Project Collaboration?
             </h2>
             <p className="text-xl text-slate-300 font-medium leading-relaxed">
-              We are actively developing our ecosystem tools. Reach out to share feedback, 
+              We are actively developing our ecosystem tools. Reach out to share feedback,
               request early access, or partner on developer projects.
             </p>
             <div className="pt-4 flex justify-center gap-4">

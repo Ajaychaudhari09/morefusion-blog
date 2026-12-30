@@ -1,0 +1,53 @@
+.tool-directory-card.mf-tool-card.mf-tool-card-art {
+  --glyph:light-dark(#075bbf,#a5d2ff);
+  --face:light-dark(#e3f0ff,#203e62);
+  --edge:light-dark(#9fc7eb,#426b96);
+  display:grid;
+  grid-template-columns:3.35rem minmax(0,1fr);
+  gap:.85rem;
+  padding:.9rem;
+  align-items:start;
+  background:linear-gradient(158deg,light-dark(#fff,#152338),light-dark(#f5faff,#111f32));
+  border-color:light-dark(#d4e5f3,#314760);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  transform-style:flat;
+}
+.tool-directory-card.mf-tool-card.mf-tool-card-art:is(:hover,:focus-within) {
+  border-color:var(--edge);
+  box-shadow:0 6px 18px rgb(22 70 126/.12);
+}
+.mf-tool-card-art[data-tool-category="developer"], .mf-tool-card-art[data-tool-category="formatter"] { --glyph:light-dark(#244bb8,#aabaFF); --face:light-dark(#e7edff,#29385f); }
+.mf-tool-card-art[data-tool-category="calculator"], .mf-tool-card-art[data-tool-category="analysis"] { --glyph:light-dark(#12629a,#94d6ff); --face:light-dark(#e2f3ff,#1d4160); }
+.mf-tool-card-art[data-tool-category="writing"], .mf-tool-card-art[data-tool-category="productivity"] { --glyph:light-dark(#235ca4,#abd0ff); --face:light-dark(#eaf3ff,#243e60); }
+.mf-tool-art {
+  display:grid;
+  place-items:center;
+  inline-size:100%;
+  aspect-ratio:1;
+  position:relative;
+  border:1px solid var(--edge);
+  border-radius:.95rem;
+  color:var(--glyph);
+  background:radial-gradient(ellipse at 16% 5%,light-dark(#fff,#3a5b7c),transparent 56%),linear-gradient(140deg,var(--face),light-dark(#d1e7fd,#182e50));
+  box-shadow:inset 0 1px 1px light-dark(#fff,#587da0), inset 0 -3px 0 light-dark(#c2dbf5,#142642),0 3px 5px rgb(24 75 135/.12);
+}
+.mf-tool-art svg {
+  width:72%;
+  height:auto;
+  fill:color-mix(in srgb,currentColor 8%,transparent);
+  stroke:currentColor;
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.mf-tool-card-art .tool-directory-go { color:var(--glyph); font:700 .75rem/1.2 var(--sans); }
+.mf-tool-card-art .tool-directory-meta { font:.7rem/1.3 var(--sans); }
+.mf-tool-card-art .tool-directory-body { align-self:stretch; grid-template-rows:auto 1fr auto; }
+@media(max-width:640px) {
+  .tool-directory-card.mf-tool-card.mf-tool-card-art { grid-template-columns:2.65rem minmax(0,1fr); gap:.65rem; padding:.65rem; }
+  .mf-tool-art { border-radius:.7rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .tool-directory-card.mf-tool-card.mf-tool-card-art, .mf-tool-card-art .tool-directory-go span { transition:none; }
+}

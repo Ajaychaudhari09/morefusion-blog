@@ -5,3 +5,11 @@ allowBuilds:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+overrides:
+  "gray-matter>js-yaml": "3.15.2"
+  "jspdf>dompurify": "^3.4.17"
+  "jspdf>fflate": "^0.8.3"
+  "@babel/core": "^7.29.1"
+  "@babel/helper-compilation-targets>browserslist": "^4.28.7"
+  "baseline-browser-mapping": "^2.11.0"
+  "postcss>source-map-js": "^1.2.2"

@@ -1,57 +1,32 @@
-# MoreFusion.in
+# MoreFusion
 
-Futuristic, high-performance, blog-first website reimagining content delivery through advanced UI/UX and morphism design systems.
+MoreFusion combines an independent journal, original comics, and browser tools. The application uses the Next.js App Router. Bundled articles use MDX, and Supabase supplies optional content management, accounts, and storage.
 
-## 🚀 Tech Stack
+## Run locally
 
-- **Framework**: Next.js 14 (App Router)
-- **Styling**: Tailwind CSS 4.0
-- **Animations**: Framer Motion & GSAP
-- **3D**: Spline (Lazy loaded)
-- **Content**: MDX with Frontmatter
-- **Deployment**: Netlify (Static Export)
+Use Node.js 24 and pnpm 11 for the verified setup.
 
-## 🎨 Design System: Four Morphism
-
-1. **Glassmorphism**: Primary style for navigation and content cards.
-2. **Neumorphism**: Used for interactive elements and depth.
-3. **Liquid Morphism**: Accent animations and organic shapes.
-4. **Skeuomorphism**: Subtle realistic textures for quotes and metadata.
-
-## 📂 Project Structure
-
-- `/src/app`: Routing and page components.
-- `/src/components`: UI components (layout, blog, ui, animation).
-- `/src/content/blog`: MDX blog posts (chronological structure).
-- `/src/lib`: Utilities for SEO, data fetching, and search.
-- `/src/styles`: Global CSS and morphism definitions.
-
-## 🛠️ Development
-
-```bash
-# Install dependencies
-pnpm install
-
-# Run development server
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-
-# Build for production (Static Export)
-pnpm build
 ```
 
-## 🌐 SEO & Performance
+Open http://localhost:3000. Bundled articles and browser tools work without credentials. Copy `.env.example` to `.env.local` when setting up an isolated Supabase environment for publishing or accounts. See the [platform runbook](docs/platform-runbook.md) for schema setup, Studio, comics, account access and Razorpay test mode.
 
-- Chronological URL structure: `/blog/[year]/[month]/[day]/[slug]`
-- Optimized images with Next/Image
-- Dynamic Sitemap and Robots.txt
-- High Lighthouse scores target (>90)
+```sh
+pnpm test
+pnpm build
+pnpm start --port 3100
+```
 
-## 🚀 Deployment
+The package scripts stage the PDF.js browser assets before development and builds. Netlify configuration is in `netlify.toml`.
 
-The project is pre-configured for **Netlify**.
-- Build Command: `pnpm build`
-- Publish Directory: `out`
-- Config: `netlify.toml`
+## Source and verification
 
-
+- `src/app` contains routes, server actions, sitemap and metadata.
+- `src/components` contains the public interface and tool implementations.
+- `src/content/blog` contains bundled articles. The established article shape is `/blog/[category]/[slug]`.
+- `supabase/migrations` contains the schema and access policies.
+- [Redesign verification](docs/Redesign-Verification.md) lists the measured results and what still needs a staging check.
+- [Launch plan and references](docs/MoreFusion-Launch-Plan.md) are separate from the application.
 

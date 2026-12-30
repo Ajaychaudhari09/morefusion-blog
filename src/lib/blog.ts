@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { getPublishedArticles } from "./platform/posts";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
@@ -6,10 +8,19 @@ const BLOG_PATH = path.join(process.cwd(), "src/content/blog");
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
 const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN;
 
+const localEditorialCovers: Record<string, string> = {
+  "news/future-of-upi-2026": "/blog/upi-future-2026.png",
+  "news/gujarat-space-hub-2026": "/blog/gujarat_space_hub_launch_facility_2026.png",
+  "news/himalayan-glacier-crisis-2026": "/blog/himalayan_glacier_melt_2026_climate_audit.png",
+  "news/mp-dairy-revolution-2026": "/blog/mp_dairy_revolution_tech_2026.png",
+  "news/raghu-rai-tribute-2026": "/blog/raghu_rai_photographer_tribute_2026.png",
+};
+
 export interface Post {
   slug: string;
   title: string;
   excerpt: string;
+  author?: string;
   date: string;
   category: string;
   tags: string[];
@@ -18,6 +29,11 @@ export interface Post {
   content: string;
   image?: string;
   summary?: string[];
+  updatedAt?: string;
+  imageAlt?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  format?: "markdown";
 }
 
 export function toSlug(value: string) {
@@ -39,6 +55,11 @@ function optimizeRemoteImageUrl(imageUrl: string): string | undefined {
     imageUrl.startsWith('/Users/')
   ) {
     return undefined;
+  }
+
+  if (/^\/blog\/[\w-]+\.png$/.test(imageUrl)) {
+    const optimized = imageUrl.replace(/\.png$/, ".webp");
+    if (fs.existsSync(path.join(process.cwd(), "public", optimized))) return optimized;
   }
 
   try {
@@ -75,32 +96,32 @@ function optimizeRemoteImageUrl(imageUrl: string): string | undefined {
 
 async function fetchFromStrapi(): Promise<Post[]> {
   if (!STRAPI_URL) return [];
-  
+
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 1500);
 
     const response = await fetch(`${STRAPI_URL}/api/blogs?populate=*`, {
       headers: STRAPI_TOKEN ? { Authorization: `Bearer ${STRAPI_TOKEN}` } : {},
-      next: { revalidate: 3600 }, 
+      next: { revalidate: 3600 },
       signal: controller.signal,
     });
-    
+
     clearTimeout(timeoutId);
-    
+
     if (!response.ok) throw new Error("Strapi fetch failed");
-    
+
     const { data } = await response.json();
     if (!Array.isArray(data)) return [];
-    
+
     return data.map((item: any) => {
       // Strapi v5 is flat, v4 uses .attributes
       const attr = item.attributes || item;
       const category = attr.category || "General";
-      
+
       // Handle image data structure in both v4 and v5
       let image = attr.image?.url || attr.image?.data?.attributes?.url;
-      
+
       const optimizedImage = image
         ? optimizeRemoteImageUrl(image.startsWith("http") ? image : `${STRAPI_URL}${image}`)
         : undefined;
@@ -114,7 +135,8 @@ async function fetchFromStrapi(): Promise<Post[]> {
         tags: attr.tags ? (Array.isArray(attr.tags) ? attr.tags : attr.tags.split(",").map((t: string) => t.trim())) : [],
         featured: !!attr.featured,
         readingTime: attr.readingTime || Math.ceil((attr.content || "").split(/\s+/).length / 200),
-        content: attr.content || "",
+        content: typeof attr.content === "string" ? attr.content : "",
+        format: "markdown" as const,
         image: optimizedImage,
       };
     });
@@ -141,7 +163,7 @@ export function getAllPosts(): Post[] {
   const getFilesRecursively = (dir: string): string[] => {
     let results: string[] = [];
     if (!fs.existsSync(dir)) return [];
-    
+
     const list = fs.readdirSync(dir);
     list.forEach((file) => {
       const filePath = path.join(dir, file);
@@ -187,21 +209,22 @@ export function getAllPosts(): Post[] {
         featured: Boolean(data.featured),
         readingTime: typeof data.readingTime === "number" ? data.readingTime : Math.ceil(content.split(/\s+/).length / 200),
         title: typeof data.title === "string" ? data.title : filename.replace(/-/g, " "),
-        excerpt: typeof data.excerpt === "string" ? data.excerpt : "",
+        excerpt: typeof data.excerpt === "string" ? data.excerpt : typeof data.description === "string" ? data.description : "",
+        author: typeof data.author === "string" ? data.author : undefined,
         date: typeof data.date === "string" ? data.date : new Date().toISOString(),
         category: category,
-        image: typeof data.image === "string" ? optimizeRemoteImageUrl(data.image) : undefined,
+        image: optimizeRemoteImageUrl(localEditorialCovers[slug] ?? (typeof data.image === "string" ? data.image : "")) || undefined,
         summary: Array.isArray(data.summary) ? data.summary : undefined,
       } as Post);
     });
   }
 
   const sortedPosts = localPosts.sort((a, b) => (new Date(b.date).getTime() - new Date(a.date).getTime()));
-  
+
   // Cache the results
   postsCache = sortedPosts;
   globalForBlog.postsCache = sortedPosts;
-  
+
   return sortedPosts;
 }
 
@@ -212,16 +235,28 @@ export function clearPostsCache() {
 }
 
 // Async version for Strapi + Local
-export async function getAllPostsAsync(): Promise<Post[]> {
-  const strapiPosts = await fetchFromStrapi();
+export const getAllPostsAsync = cache(async (): Promise<Post[]> => {
+  const [strapiPosts, cmsPosts] = await Promise.all([fetchFromStrapi(), getPublishedArticles()]);
   const localPosts = getAllPosts();
-  
-  // Combine and remove duplicates based on slug
-  const allPosts = [...strapiPosts, ...localPosts];
-  const uniquePosts = Array.from(new Map(allPosts.map(p => [p.slug, p])).values());
-  
+
+  const localBySlug = new Map(localPosts.map((post) => [post.slug, post]));
+  const managedPosts = cmsPosts.map((post) => {
+    const original = localBySlug.get(post.slug);
+    if (!original) return post;
+    return {
+      ...post,
+      summary: original.summary,
+      image: post.image === original.image ? original.image :
+        post.image ? optimizeRemoteImageUrl(post.image) : undefined,
+      content: post.content.trim() === original.content.trim() ? original.content : post.content,
+      format: post.content.trim() === original.content.trim() ? original.format : post.format,
+    };
+  });
+  const allPosts = [...strapiPosts, ...localPosts, ...managedPosts];
+  const uniquePosts = Array.from(new Map(allPosts.map((post) => [post.slug, post])).values());
+
   return uniquePosts.sort((a, b) => (new Date(b.date).getTime() - new Date(a.date).getTime()));
-}
+});
 
 export function getPostBySlug(slug: string): Post | null {
   const posts = getAllPosts();

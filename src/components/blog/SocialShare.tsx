@@ -18,8 +18,8 @@ export function SocialShare({ title, url }: SocialShareProps) {
     setCurrentUrl(url || window.location.href);
   }, [url]);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(currentUrl);
+  const handleCopy = async () => {
+    try { await navigator.clipboard.writeText(currentUrl); } catch { toast.error("Clipboard unavailable."); return; }
     setCopied(true);
     toast.success('Link copied to clipboard!');
     setTimeout(() => setCopied(false), 2000);
@@ -57,7 +57,7 @@ export function SocialShare({ title, url }: SocialShareProps) {
             size="icon"
             className={`w-10 h-10 rounded-xl border-slate-200 transition-all duration-300 ${link.color}`}
             onClick={() => window.open(link.href, '_blank', 'width=600,height=400')}
-            title={`Share on ${link.name}`}
+            title={`Share on ${link.name}`} aria-label={`Share on ${link.name}`}
           >
             <link.icon className="w-4 h-4" />
           </Button>
@@ -67,7 +67,7 @@ export function SocialShare({ title, url }: SocialShareProps) {
           size="icon"
           className="w-10 h-10 rounded-xl border-slate-200 hover:bg-blue-50 hover:text-blue-600 transition-all duration-300"
           onClick={handleCopy}
-          title="Copy Link"
+          title="Copy Link" aria-label="Copy article link"
         >
           {copied ? <Icons.check className="w-4 h-4 text-green-600" /> : <Icons.copy className="w-4 h-4" />}
         </Button>

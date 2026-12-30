@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Icons } from "@/lib/icons";
 import { GlassCard, LiquidButton } from "@/components/ui/MorphicComponents";
 import { toast } from "sonner";
 
 interface RenderedPage {
   pageNumber: number;
-  dataUrl: string;
+  url: string;
 }
 
 export default function PdfToJpgClient() {
@@ -19,37 +19,29 @@ export default function PdfToJpgClient() {
   const [dragActive, setDragActive] = useState(false);
   const renderingRef = useRef(false);
 
-  // Dynamically load PDF.js library from CDN
-  const loadPdfJs = async (): Promise<any> => {
-    if ((window as any).pdfjsLib) {
-      return (window as any).pdfjsLib;
-    }
+  const [error, setError] = useState("");
+  const outputUrls = useRef(new Set<string>());
 
-    return new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js";
-      script.onload = () => {
-        const pdfjsLib = (window as any).pdfjsLib;
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js";
-        resolve(pdfjsLib);
-      };
-      script.onerror = () => {
-        reject(new Error("Failed to load PDF.js library from CDN."));
-      };
-      document.head.appendChild(script);
-    });
-  };
+  useEffect(() => {
+    const urls = outputUrls.current;
+    return () => {
+      for (const url of urls) URL.revokeObjectURL(url);
+      urls.clear();
+    };
+  }, []);
 
-  const processFile = async (selectedFile: File) => {
-    if (selectedFile.type !== "application/pdf" && !selectedFile.name.endsWith(".pdf")) {
-      toast.error("Please upload a valid PDF document.");
+  const processFile = (selectedFile: File) => {
+    if (renderingRef.current) return;
+    if ((selectedFile.type !== "application/pdf" && !selectedFile.name.toLowerCase().endsWith(".pdf")) || selectedFile.size === 0) {
+      setError("Choose a nonempty PDF file.");
       return;
     }
-
+    if (selectedFile.size > 30 * 1024 * 1024) {
+      setError("Choose a PDF that is 30 MB or smaller.");
+      return;
+    }
+    setError("");
     setFile(selectedFile);
-    setPages([]);
-    renderingRef.current = false;
   };
 
   const handleDrag = (e: React.DragEvent) => {
@@ -72,80 +64,87 @@ export default function PdfToJpgClient() {
   };
 
   const startRendering = async () => {
-    if (!file) {
-      toast.error("Please upload a PDF file first.");
-      return;
-    }
-
-    setIsRendering(true);
+    if (!file || renderingRef.current) return;
     renderingRef.current = true;
-    setProgress("Initializing conversion engine...");
-
+    setError("");
+    setIsRendering(true);
+    setProgress("Loading PDF renderer…");
+    const rendered: RenderedPage[] = [];
+    let task: import("pdfjs-dist").PDFDocumentLoadingTask | undefined;
     try {
-      const pdfjsLib = await loadPdfJs();
-      const fileReader = new FileReader();
-
-      fileReader.onload = async (e) => {
+      const base = "/vendor/pdfjs/";
+      const modulePath = base + "pdf.min.mjs";
+      const pdfjs: typeof import("pdfjs-dist") = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ modulePath);
+      pdfjs.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.mjs";
+      task = pdfjs.getDocument({
+        data: new Uint8Array(await file.arrayBuffer()),
+        cMapUrl: base + "cmaps/",
+        cMapPacked: true,
+        standardFontDataUrl: base + "standard_fonts/",
+        iccUrl: base + "iccs/",
+        wasmUrl: base + "wasm/",
+        stopAtErrors: true,
+        canvasMaxAreaInBytes: 48_000_000,
+      });
+      const documentProxy = await task.promise;
+      if (documentProxy.numPages > 30) {
+        setError("Convert up to 30 pages at a time. Split this PDF into smaller files first.");
+        return;
+      }
+      let outputSize = 0;
+      for (let pageNumber = 1; pageNumber <= documentProxy.numPages; pageNumber++) {
+        setProgress("Rendering page " + pageNumber + " of " + documentProxy.numPages + "…");
+        const page = await documentProxy.getPage(pageNumber);
+        const canvas = document.createElement("canvas");
         try {
-          const typedarray = new Uint8Array(e.target?.result as ArrayBuffer);
-          const pdfDoc = await pdfjsLib.getDocument({ data: typedarray }).promise;
-          const totalPages = pdfDoc.numPages;
-          const renderedPagesList: RenderedPage[] = [];
-
-          for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-            if (!renderingRef.current) break; // User cancelled or cleared
-            setProgress(`Rendering page ${pageNum} of ${totalPages}...`);
-
-            const page = await pdfDoc.getPage(pageNum);
-            const viewport = page.getViewport({ scale });
-            const canvas = document.createElement("canvas");
-            const context = canvas.getContext("2d");
-
-            if (!context) {
-              throw new Error("Failed to create 2D canvas context.");
-            }
-
-            canvas.height = viewport.height;
-            canvas.width = viewport.width;
-
-            await page.render({
-              canvasContext: context,
-              viewport: viewport
-            }).promise;
-
-            const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-            renderedPagesList.push({
-              pageNumber: pageNum,
-              dataUrl
-            });
+          const viewport = page.getViewport({ scale });
+          const width = Math.ceil(viewport.width);
+          const height = Math.ceil(viewport.height);
+          if (!Number.isFinite(width * height) || width < 1 || height < 1 ||
+            width * height > 12_000_000 || Math.max(width, height) > 8192) {
+            throw new RangeError("PDF page is too large at this resolution. Choose a lower quality.");
           }
-
-          if (renderingRef.current) {
-            setPages(renderedPagesList);
-            toast.success(`Successfully converted ${renderedPagesList.length} page(s) to JPG.`);
+          canvas.width = width;
+          canvas.height = height;
+          await page.render({ canvas, viewport, background: "#fff" }).promise;
+          const jpeg = await new Promise<Blob>((resolve, reject) => canvas.toBlob(
+            (blob) => blob ? resolve(blob) : reject(new Error("Image export failed")), "image/jpeg", 0.92
+          ));
+          outputSize += jpeg.size;
+          if (outputSize > 60 * 1024 * 1024) {
+            throw new RangeError("The JPG output exceeds 60 MB. Choose a lower quality or a shorter document.");
           }
-        } catch (error) {
-          console.error("PDF parsing/rendering failed:", error);
-          toast.error("An error occurred during PDF conversion.");
+          const url = URL.createObjectURL(jpeg);
+          outputUrls.current.add(url);
+          rendered.push({ pageNumber, url });
         } finally {
-          setIsRendering(false);
-          setProgress("");
+          page.cleanup();
+          canvas.width = canvas.height = 0;
         }
-      };
-
-      fileReader.readAsArrayBuffer(file);
-    } catch (err: any) {
-      console.error(err);
-      toast.error(err.message || "Failed to load conversion engine.");
-      setIsRendering(false);
-      setProgress("");
+      }
+      setPages(rendered);
+      toast.success("Converted " + rendered.length + " pages to JPG.");
+    } catch (error) {
+      const passwordProtected = error instanceof Error && error.name === "PasswordException";
+      for (const page of rendered) {
+        URL.revokeObjectURL(page.url);
+        outputUrls.current.delete(page.url);
+      }
+      setError(passwordProtected ? "Remove the PDF password before converting." :
+        error instanceof RangeError ? error.message : "Could not render this PDF. Try an unlocked, valid PDF or a lower quality.");
+    } finally {
+      try { await task?.destroy(); } catch { /* Ignore cleanup errors. */ } finally {
+        renderingRef.current = false;
+        setIsRendering(false);
+        setProgress("");
+      }
     }
   };
 
-  const downloadPage = (dataUrl: string, pageNum: number) => {
+  const downloadPage = (url: string, pageNum: number) => {
     const link = document.createElement("a");
-    link.href = dataUrl;
-    link.download = `${file?.name.replace(".pdf", "")}_page_${pageNum}.jpg`;
+    link.href = url;
+    link.download = `${file?.name.replace(/\.pdf$/i, "")}_page_${pageNum}.jpg`;
     link.click();
     toast.success(`Downloading Page ${pageNum}...`);
   };
@@ -154,29 +153,33 @@ export default function PdfToJpgClient() {
     pages.forEach((page, idx) => {
       // Small sequential delay to prevent browser blockages on multiple concurrent downloads
       setTimeout(() => {
-        downloadPage(page.dataUrl, page.pageNumber);
+        downloadPage(page.url, page.pageNumber);
       }, idx * 300);
     });
   };
 
   const clearAll = () => {
     renderingRef.current = false;
+    for (const url of outputUrls.current) URL.revokeObjectURL(url);
+    outputUrls.current.clear();
+    setError("");
     setFile(null);
     setPages([]);
     toast.info("Cleared workspace.");
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div className="mf-pdf-editor">
       {/* Upload zone and renders */}
-      <div className="lg:col-span-8 space-y-8">
+      <div className="mf-pdf-stage">
+        {error && <p role="alert" className="break-words rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-rose-200">{error}</p>}
         {!file ? (
           <div
             onDragEnter={handleDrag}
             onDragOver={handleDrag}
             onDragLeave={handleDrag}
             onDrop={handleDrop}
-            className={`relative border-2 border-dashed p-12 rounded-[2.5rem] text-center transition-all duration-500 ${
+            className={`mf-pdf-drop ${
               dragActive
                 ? "border-primary bg-primary/5 scale-[0.99] shadow-2xl"
                 : "border-slate-800 bg-white/5 hover:border-primary/45"
@@ -188,34 +191,36 @@ export default function PdfToJpgClient() {
               accept=".pdf,application/pdf"
               onChange={(e) => {
                 if (e.target.files && e.target.files[0]) processFile(e.target.files[0]);
+                e.currentTarget.value = "";
               }}
-              className="hidden"
+              className="block max-w-full mx-auto mb-4"
+              aria-describedby="pdf-jpg-limit"
             />
 
-            <div className="max-w-md mx-auto space-y-6">
-              <div className="w-20 h-20 bg-primary/10 text-primary flex items-center justify-center rounded-3xl mx-auto shadow-inner">
-                <Icons.download className="w-10 h-10 animate-bounce" />
+            <div className="mf-pdf-drop-copy">
+              <div className="mf-pdf-drop-icon">
+                <Icons.download className="w-6 h-6" />
               </div>
               <div>
                 <label
                   htmlFor="pdf-upload"
                   className="text-2xl font-black text-white cursor-pointer hover:text-primary transition-colors tracking-tight block mb-2"
                 >
-                  Upload a PDF Document
+                  Choose a PDF file
                 </label>
                 <p className="text-slate-400 font-medium text-lg">
                   or drag and drop your file here
                 </p>
               </div>
-              <p className="text-slate-500 text-xs uppercase tracking-widest font-black">
-                Processed locally in browser memory (No server uploads)
+              <p id="pdf-jpg-limit" className="text-slate-400 text-sm">
+                Up to 30 pages and 30 MB per PDF. Files stay in this browser.
               </p>
             </div>
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="mf-pdf-stack">
             {/* Loaded file stats */}
-            <GlassCard className="p-8 border-white/10 flex items-center justify-between">
+            <GlassCard className="p-8 border-white/10 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-6 min-w-0 pr-4">
                 <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
                   <Icons.fileText className="w-8 h-8" />
@@ -245,8 +250,8 @@ export default function PdfToJpgClient() {
 
             {/* Rendered pages Grid preview */}
             {pages.length > 0 && (
-              <div className="space-y-6">
-                <div className="flex items-center justify-between">
+              <div className="mf-pdf-stack">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-2xl font-black text-white tracking-tight">
                     Rendered Pages ({pages.length})
                   </h3>
@@ -274,17 +279,18 @@ export default function PdfToJpgClient() {
                     >
                       <div className="aspect-[3/4] w-full relative rounded-xl overflow-hidden bg-slate-900 border border-white/5 mb-6">
                         <img
-                          src={p.dataUrl}
+                          src={p.url}
+                          loading="lazy"
                           alt={`Page ${p.pageNumber}`}
                           className="w-full h-full object-contain"
                         />
                       </div>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-black uppercase text-primary tracking-widest">
                           Page {p.pageNumber}
                         </span>
                         <button
-                          onClick={() => downloadPage(p.dataUrl, p.pageNumber)}
+                          onClick={() => downloadPage(p.url, p.pageNumber)}
                           className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:bg-primary hover:text-white hover:border-primary transition-all"
                           aria-label={`Download Page ${p.pageNumber} JPG`}
                         >
@@ -301,27 +307,27 @@ export default function PdfToJpgClient() {
       </div>
 
       {/* Render options */}
-      <div className="lg:col-span-4 sticky top-32">
-        <GlassCard className="p-8 md:p-10 space-y-10 border-white/10">
+      <div className="mf-pdf-settings">
+        <GlassCard className="p-5 space-y-4 border-white/10">
           <div className="space-y-2">
             <h3 className="text-2xl font-black text-white tracking-tight">
               Conversion Config
             </h3>
             <p className="text-sm font-bold text-slate-400">
-              Configure page rendering parameters.
+              Choose how large the JPGs should be.
             </p>
           </div>
 
           {/* Quality Scale Options */}
-          <div className="space-y-4">
+          <div className="mf-pdf-stack">
             <label className="text-sm font-black uppercase tracking-wider text-white block">
-              Output Quality (DPI)
+              Render scale
             </label>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { label: "1.0x", value: 1.0, desc: "Fast (96 DPI)" },
-                { label: "2.0x", value: 2.0, desc: "High (192 DPI)" },
-                { label: "3.0x", value: 3.0, desc: "Ultra HD" }
+                { label: "1.0x", value: 1.0, desc: "Smaller" },
+                { label: "2.0x", value: 2.0, desc: "Balanced" },
+                { label: "3.0x", value: 3.0, desc: "Sharper" }
               ].map((opt) => {
                 const isSel = scale === opt.value;
                 return (
@@ -329,6 +335,7 @@ export default function PdfToJpgClient() {
                     key={opt.value}
                     disabled={isRendering || pages.length > 0}
                     onClick={() => setScale(opt.value)}
+                    aria-pressed={scale === opt.value}
                     className={`py-3 rounded-xl border flex flex-col items-center justify-center transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                       isSel
                         ? "bg-slate-900 text-white border-white/20 shadow-lg shadow-black/30"
@@ -346,7 +353,7 @@ export default function PdfToJpgClient() {
           {/* Compile Button */}
           <div className="pt-4 border-t border-white/10">
             {isRendering ? (
-              <div className="space-y-4">
+              <div className="mf-pdf-stack">
                 <div className="h-16 w-full bg-white/5 rounded-2xl border border-white/10 flex items-center justify-center text-slate-300 font-black text-sm uppercase tracking-widest">
                   <Icons.loader className="w-5 h-5 animate-spin mr-2 text-primary" />
                   Processing...
@@ -359,7 +366,7 @@ export default function PdfToJpgClient() {
               <LiquidButton
                 onClick={startRendering}
                 disabled={!file || pages.length > 0}
-                className="w-full h-16 text-lg rounded-2xl shadow-xl shadow-primary/25 disabled:opacity-40 disabled:pointer-events-none"
+                className="mf-pdf-submit w-full min-h-12 text-base rounded-xl disabled:opacity-40 disabled:pointer-events-none"
               >
                 Render PDF Pages
                 <Icons.zap className="w-5 h-5 ml-2" />

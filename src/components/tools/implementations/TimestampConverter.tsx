@@ -7,6 +7,7 @@ import {
   parseTimestampToDetails,
   parseDateStringToTimestamp,
   type TimestampDetails,
+  type TimestampUnit,
 } from "@/lib/tool-calculations";
 
 export default function TimestampConverter() {
@@ -16,6 +17,7 @@ export default function TimestampConverter() {
   const [activeTab, setActiveTab] = useState<"ts-to-date" | "date-to-ts">("ts-to-date");
 
   // Tab 1 state
+  const [unit, setUnit] = useState<TimestampUnit>("auto");
   const [timestampInput, setTimestampInput] = useState(() =>
     Math.floor(Date.now() / 1000).toString()
   );
@@ -38,8 +40,8 @@ export default function TimestampConverter() {
     return () => clearInterval(timer);
   }, []);
 
-  const handleConvertTimestamp = (val = timestampInput) => {
-    const res = parseTimestampToDetails(val);
+  const handleConvertTimestamp = (val = timestampInput, chosenUnit = unit) => {
+    const res = parseTimestampToDetails(val, chosenUnit);
     if (!res) {
       toast.error("Invalid Unix timestamp. Please enter a valid number.");
       setTsResult(null);
@@ -82,7 +84,8 @@ export default function TimestampConverter() {
           <button
             onClick={() => {
               setTimestampInput(currentEpoch.toString());
-              handleConvertTimestamp(currentEpoch.toString());
+              setUnit("seconds");
+              handleConvertTimestamp(currentEpoch.toString(), "seconds");
               setActiveTab("ts-to-date");
             }}
             className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-2 transition-colors"
@@ -130,10 +133,18 @@ export default function TimestampConverter() {
           <div className="md:col-span-5 space-y-6">
             <div className="space-y-4">
               <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
-                Enter Timestamp (Seconds or MS)
+                Enter Unix timestamp
               </label>
+              <div>
+                <label className="block text-sm font-semibold mb-1" htmlFor="timestamp-unit">Input unit</label>
+                <select id="timestamp-unit" value={unit} onChange={(e) => {setUnit(e.target.value as TimestampUnit); setTsResult(null);}} className="w-full p-3 border rounded-xl">
+                  <option value="auto">Auto detect (large values = milliseconds)</option><option value="seconds">Seconds</option><option value="milliseconds">Milliseconds</option>
+                </select>
+                <p className="text-xs mt-2 text-slate-500">For early or pre-1970 dates, choose the exact unit.</p>
+              </div>
               <div className="flex gap-2">
                 <input
+                  aria-label="Unix timestamp"
                   type="text"
                   value={timestampInput}
                   onChange={(e) => setTimestampInput(e.target.value)}
@@ -154,7 +165,8 @@ export default function TimestampConverter() {
                 onClick={() => {
                   const nowSec = Math.floor(Date.now() / 1000).toString();
                   setTimestampInput(nowSec);
-                  handleConvertTimestamp(nowSec);
+                  setUnit("seconds");
+                  handleConvertTimestamp(nowSec,"seconds");
                 }}
                 className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors"
               >
@@ -164,7 +176,8 @@ export default function TimestampConverter() {
                 onClick={() => {
                   const nowMs = Date.now().toString();
                   setTimestampInput(nowMs);
-                  handleConvertTimestamp(nowMs);
+                  setUnit("milliseconds");
+                  handleConvertTimestamp(nowMs,"milliseconds");
                 }}
                 className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors"
               >

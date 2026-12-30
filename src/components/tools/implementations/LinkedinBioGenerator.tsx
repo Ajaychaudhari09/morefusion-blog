@@ -6,31 +6,32 @@ import { toast } from "sonner";
 
 export default function LinkedinBioGenerator() {
   const [formData, setFormData] = useState({
-    name: "Alex Chen",
-    role: "Senior Software Engineer",
-    company: "Acme Corp",
-    topSkill: "Distributed Systems & Cloud Architecture",
-    achievement: "Architected microservices scaling to 5M+ daily active users",
+    name: "",
+    role: "",
+    company: "",
+    topSkill: "",
+    achievement: "",
     tone: "professional",
   });
 
   const [generated, setGenerated] = useState("");
 
   const generate = () => {
-    const name = formData.name.trim() || "Professional";
-    const role = formData.role.trim() || "Engineer";
+    const name = formData.name.trim();
+    const role = formData.role.trim();
     const company = formData.company.trim();
-    const skill = formData.topSkill.trim() || "Modern Engineering";
-    const achievement =
-      formData.achievement.trim() || "Delivered high-impact solutions with scalable results";
-
-    const companyPhrase = company ? ` at ${company}` : "";
-
+    const skill = formData.topSkill.trim();
+    const achievement = formData.achievement.trim();
+    if (!name || !role || !skill) {
+      setGenerated(""); toast.error("Name, role and skills are required."); return;
+    }
+    const companyPhrase = company ? " at " + company : "";
+    const highlight = achievement ? "\n\nHighlight: " + achievement : "";
     const templates: Record<string, string> = {
-      professional: `👋 Hi, I'm ${name} — ${role}${companyPhrase}.\n\nSpecialized in ${skill}. I focus on building reliable, performant solutions that create measurable business impact.\n\n🏆 Recent Highlight: ${achievement}.\n\nLet's connect or collaborate on innovative engineering initiatives!`,
-      executive: `${role}${companyPhrase} with deep expertise in ${skill}.\n\nProven track record of driving operational excellence and technical innovation: ${achievement}.\n\nOpen to strategic advisory, technical leadership, and collaborative opportunities.`,
-      story: `Turning complex challenges into elegant solutions as a ${role}${companyPhrase} ✨\n\nI specialize in ${skill} and believe in continuous learning and high team velocity. Most proud of: ${achievement}.\n\nAlways excited to meet fellow builders and founders!`,
-      headline: `${role}${companyPhrase} | ${skill} | ${achievement} | Let's connect 🚀`,
+      professional: `Hi, I'm ${name}, ${role}${companyPhrase}.\n\nMy skills include ${skill}.${highlight}\n\nOpen to connecting with others in my field.`,
+      executive: `${role}${companyPhrase} | ${skill}${highlight}\n\nInterested in relevant professional opportunities and collaboration.`,
+      story: `I'm ${name}. I work as ${role}${companyPhrase}, with an interest in ${skill}.${highlight}\n\nLet's connect.`,
+      headline: [role + companyPhrase, skill, achievement].filter(Boolean).join(" | "),
     };
 
     setGenerated(templates[formData.tone] || templates.professional);

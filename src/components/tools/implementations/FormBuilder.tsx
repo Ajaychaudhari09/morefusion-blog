@@ -4,6 +4,8 @@ import React, { useMemo, useRef, useState } from "react";
 import { Icons } from "@/lib/icons";
 import { toast } from "sonner";
 
+function escapeHtml(value: string) { return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+
 interface FormField {
   id: string;
   type: "text" | "email" | "number" | "textarea" | "checkbox" | "dropdown" | "date";
@@ -53,23 +55,23 @@ export default function FormBuilder() {
   };
 
   const generatedHtml = useMemo(() => {
-    return `<form class="morefusion-form" action="/api/submit" method="POST">\n${fields
+    return `<!-- Template only: set your own form action and change the button to type="submit" when your endpoint is ready. -->\n<form class="morefusion-form" method="POST">\n${fields
       .map((f) => {
         const requiredAttr = f.required ? " required" : "";
         if (f.type === "checkbox") {
-          return `  <div class="form-group">\n    <label>\n      <input type="checkbox"${requiredAttr}> ${f.label}\n    </label>\n  </div>`;
+          return `  <div class="form-group">\n    <label>\n      <input type="checkbox" name="${f.id}"${requiredAttr}> ${escapeHtml(f.label)}\n    </label>\n  </div>`;
         }
         if (f.type === "textarea") {
-          return `  <div class="form-group">\n    <label for="${f.id}">${f.label}</label>\n    <textarea id="${f.id}" name="${f.id}" placeholder="${f.placeholder || ""}"${requiredAttr}></textarea>\n  </div>`;
+          return `  <div class="form-group">\n    <label for="${f.id}">${escapeHtml(f.label)}</label>\n    <textarea id="${f.id}" name="${f.id}" placeholder="${escapeHtml(f.placeholder || "")}"${requiredAttr}></textarea>\n  </div>`;
         }
         if (f.type === "dropdown") {
-          return `  <div class="form-group">\n    <label for="${f.id}">${f.label}</label>\n    <select id="${f.id}" name="${f.id}"${requiredAttr}>\n${f.options
-            ?.map((opt) => `      <option value="${opt}">${opt}</option>`)
+          return `  <div class="form-group">\n    <label for="${f.id}">${escapeHtml(f.label)}</label>\n    <select id="${f.id}" name="${f.id}"${requiredAttr}>\n${f.options
+            ?.map((opt) => `      <option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
             .join("\n")}\n    </select>\n  </div>`;
         }
-        return `  <div class="form-group">\n    <label for="${f.id}">${f.label}</label>\n    <input type="${f.type}" id="${f.id}" name="${f.id}" placeholder="${f.placeholder || ""}"${requiredAttr}>\n  </div>`;
+        return `  <div class="form-group">\n    <label for="${f.id}">${escapeHtml(f.label)}</label>\n    <input type="${f.type}" id="${f.id}" name="${f.id}" placeholder="${escapeHtml(f.placeholder || "")}"${requiredAttr}>\n  </div>`;
       })
-      .join("\n")}\n  <button type="submit">Submit Form</button>\n</form>`;
+      .join("\n")}\n  <button type="button">Submit Form (configure endpoint)</button>\n</form>`;
   }, [fields]);
 
   const handlePreviewSubmit = (e: React.FormEvent) => {

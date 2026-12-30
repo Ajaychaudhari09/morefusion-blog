@@ -6,49 +6,36 @@ import { toast } from "sonner";
 
 export default function CoverLetterGenerator() {
   const [formData, setFormData] = useState({
-    name: "Alex Morgan",
-    email: "alex.morgan@example.com",
-    phone: "+1 (555) 234-5678",
-    company: "Stripe",
-    role: "Senior Full-Stack Engineer",
-    hiringManager: "Hiring Team",
-    experience: "5",
-    keySkill: "Next.js, TypeScript, and Scalable Cloud APIs",
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    role: "",
+    hiringManager: "",
+    experience: "",
+    keySkill: "",
   });
 
   const [generated, setGenerated] = useState("");
 
   const generate = () => {
-    const today = new Date().toLocaleDateString("en-US", {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
-    });
-
-    const letter = `${formData.name}
-${formData.email} | ${formData.phone}
-
-Date: ${today}
-
-To:
-${formData.hiringManager || "Hiring Team"}
-${formData.company}
-
-Subject: Application for ${formData.role} Position
-
-Dear ${formData.hiringManager || "Hiring Manager"},
-
-I am writing to express my strong interest in the ${formData.role} position at ${formData.company}. With over ${formData.experience} years of hands-on experience and proven expertise in ${formData.keySkill}, I am confident in my ability to make an immediate, positive impact on your engineering initiatives.
-
-Throughout my career, I have focused on engineering resilient, high-performance systems and streamlining developer workflows. At previous organizations, I spearheaded key architectural transitions that improved execution speed, reduced deployment latency, and enhanced reliability. My technical depth in ${formData.keySkill} equips me to navigate complex technical trade-offs and build customer-centric software.
-
-I have long admired ${formData.company}'s commitment to product excellence and engineering rigor. I would welcome the opportunity to discuss how my technical background and problem-solving mindset can contribute to your continued growth.
-
-Thank you for your time and consideration.
-
-Sincerely,
-
-${formData.name}`.trim();
+    const { name, email, phone, company, role, hiringManager, experience, keySkill } = Object.fromEntries(Object.entries(formData).map(([k,v]) => [k,v.trim()]));
+    if (!name || !company || !role || !keySkill) {
+      setGenerated(""); toast.error("Name, company, role and key skills are required."); return;
+    }
+    if (experience && (!Number.isFinite(Number(experience)) || Number(experience) < 0)) {
+      setGenerated(""); toast.error("Please enter valid years of experience."); return;
+    }
+    const today = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    const letter = [
+      name, [email, phone].filter(Boolean).join(" | "), "",
+      "Date: " + today, "", hiringManager || "Hiring Team", company, "",
+      "Subject: Application for " + role, "", "Dear " + (hiringManager || "Hiring Team") + ",", "",
+      "I am writing to apply for the " + role + " position at " + company + ". My key skills include " + keySkill + "." + (experience ? " I have " + experience + " years of experience." : ""),
+      "",
+      "I would welcome the opportunity to discuss how my skills could contribute to the role. Thank you for considering my application.",
+      "", "Sincerely,", name
+    ].join("\n").trim();
 
     setGenerated(letter);
     toast.success("Cover letter generated!");

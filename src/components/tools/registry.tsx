@@ -12,7 +12,6 @@ export const toolRegistry: Record<string, ComponentType> = {
   }),
   "json-formatter": dynamic(() => import("@/components/tools/implementations/JsonFormatter"), {
     loading: () => <div className="animate-pulse h-96 bg-slate-100 rounded-3xl" />,
-    ssr: false,
   }),
   "age-calculator": dynamic(() => import("@/components/tools/implementations/AgeCalculator"), {
     loading: () => <div className="animate-pulse h-96 bg-slate-100 rounded-3xl" />,
@@ -20,7 +19,6 @@ export const toolRegistry: Record<string, ComponentType> = {
   }),
   "password-generator": dynamic(() => import("@/components/tools/implementations/PasswordGenerator"), {
     loading: () => <div className="animate-pulse h-96 bg-slate-100 rounded-3xl" />,
-    ssr: false,
   }),
   "uuid-generator": dynamic(() => import("@/components/tools/implementations/UuidGenerator"), {
     loading: () => <div className="animate-pulse h-96 bg-slate-100 rounded-3xl" />,
@@ -28,7 +26,6 @@ export const toolRegistry: Record<string, ComponentType> = {
   }),
   "resume-builder": dynamic(() => import("@/components/tools/implementations/ResumeBuilder"), {
     loading: () => <div className="animate-pulse h-96 bg-slate-100 rounded-3xl" />,
-    ssr: false,
   }),
   "color-converter": dynamic(() => import("@/components/tools/implementations/ColorConverter"), {
     loading: () => <div className="animate-pulse h-96 bg-slate-100 rounded-3xl" />,
@@ -36,7 +33,6 @@ export const toolRegistry: Record<string, ComponentType> = {
   }),
   "unit-converter": dynamic(() => import("@/components/tools/implementations/UnitConverter"), {
     loading: () => <div className="animate-pulse h-96 bg-slate-100 rounded-3xl" />,
-    ssr: false,
   }),
   "base64-tool": dynamic(() => import("@/components/tools/implementations/Base64Tool"), {
     loading: () => <div className="animate-pulse h-96 bg-slate-100 rounded-3xl" />,
@@ -134,4 +130,6 @@ export const toolRegistry: Record<string, ComponentType> = {
     loading: () => <div className="animate-pulse h-96 bg-slate-100 rounded-3xl" />,
     ssr: false,
   }),
+  "url-encoder": dynamic(() => import("@/components/tools/implementations/UrlEncoder")),
+  "contrast-checker": dynamic(() => import("@/components/tools/implementations/ContrastChecker")),
 };

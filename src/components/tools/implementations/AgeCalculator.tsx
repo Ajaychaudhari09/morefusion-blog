@@ -2,46 +2,49 @@
 
 import { useState, useMemo } from "react";
 import { Icons } from "@/lib/icons";
-import { cn } from "@/lib/utils";
+
+function calendarDate(year: number, month: number, day: number) {
+  const date = new Date(0);
+  date.setUTCFullYear(year, month, day);
+  return date;
+}
+
+function clampedDate(year: number, month: number, day: number) {
+  return calendarDate(year, month, Math.min(day, calendarDate(year, month + 1, 0).getUTCDate()));
+}
+const DAY = 86400000;
 
 export default function AgeCalculator() {
   const [birthDate, setBirthDate] = useState("");
+  const local = new Date();
+  const todayISO = `${local.getFullYear()}-${String(local.getMonth() + 1).padStart(2, "0")}-${String(local.getDate()).padStart(2, "0")}`;
 
   const results = useMemo(() => {
-    if (!birthDate) return null;
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birthDate);
+    if (!match) return null;
+    const [year, month, day] = match.slice(1).map(Number);
+    const [currentYear, currentMonth, currentDay] = todayISO.split("-").map(Number);
+    const now = calendarDate(currentYear, currentMonth - 1, currentDay);
+    const birth = calendarDate(year, month - 1, day);
+    if (year < 1 || birth.getUTCFullYear() !== year || birth.getUTCMonth() !== month - 1 ||
+        birth.getUTCDate() !== day || birth > now) return null;
 
-    const birth = new Date(birthDate);
-    const now = new Date();
-
-    if (isNaN(birth.getTime())) return null;
-
-    let years = now.getFullYear() - birth.getFullYear();
-    let months = now.getMonth() - birth.getMonth();
-    let days = now.getDate() - birth.getDate();
-
-    if (days < 0) {
-      months--;
-      const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
-      days += lastMonth.getDate();
-    }
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
-
-    const totalDays = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24));
+    let totalMonths = (currentYear - year) * 12 + currentMonth - month;
+    if (clampedDate(year, month - 1 + totalMonths, day) > now) totalMonths--;
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+    const days = (now.getTime() - clampedDate(year, month - 1 + totalMonths, day).getTime()) / DAY;
+    const totalDays = (now.getTime() - birth.getTime()) / DAY;
     const totalWeeks = Math.floor(totalDays / 7);
-    const totalMonths = (years * 12) + months;
 
-    // Next Birthday
-    const nextBday = new Date(now.getFullYear(), birth.getMonth(), birth.getDate());
-    if (nextBday < now) nextBday.setFullYear(now.getFullYear() + 1);
-    const daysToBday = Math.ceil((nextBday.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+    let nextBday = clampedDate(currentYear, month - 1, day);
+    if (nextBday < now) nextBday = clampedDate(currentYear + 1, month - 1, day);
+    const daysToBday = (nextBday.getTime() - now.getTime()) / DAY;
 
     // Zodiac
     const getZodiac = (date: Date) => {
-      const m = date.getMonth() + 1;
-      const d = date.getDate();
+      const m = date.getUTCMonth() + 1;
+      const d = date.getUTCDate();
       if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return { name: "Aries", icon: "♈" };
       if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return { name: "Taurus", icon: "♉" };
       if ((m === 5 && d >= 21) || (m === 6 && d <= 20)) return { name: "Gemini", icon: "♊" };
@@ -64,24 +67,39 @@ export default function AgeCalculator() {
       daysToBday,
       zodiac: getZodiac(birth)
     };
-  }, [birthDate]);
+  }, [birthDate, todayISO]);
 
   return (
     <div className="space-y-12 animate-fade-in-up">
       <div className="max-w-xl mx-auto space-y-8">
         <div className="space-y-4">
-          <label className="text-xs font-black uppercase tracking-widest text-text-tertiary">Select Date of Birth</label>
-          <div className="relative">
+          <label htmlFor="birth-date" className="text-xs font-black uppercase tracking-widest text-text-tertiary">Select Date of Birth</label>
+          <div className="flex gap-3">
             <input
-              type="date"
+              id="birth-date"
+              type="text"
+              maxLength={10}
+              aria-invalid={!!birthDate && !results}
+              aria-describedby="birth-date-help"
+              placeholder="YYYY-MM-DD"
               value={birthDate}
               onChange={(e) => setBirthDate(e.target.value)}
-              className="w-full h-16 px-8 rounded-2xl bg-slate-50 border border-slate-200 focus:ring-4 focus:ring-primary/10 outline-none transition-all font-black text-xl text-slate-900"
+              className="flex-1 h-16 px-6 rounded-2xl bg-slate-50 border border-slate-200 focus:ring-4 focus:ring-primary/10 outline-none transition-all font-bold text-lg text-slate-900"
             />
-            <div className="absolute right-6 top-1/2 -translate-y-1/2 text-primary">
-              <Icons.calendar className="w-6 h-6" />
-            </div>
+            <label className="relative inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100 transition-colors">
+              <Icons.calendar className="w-6 h-6 text-primary" />
+              <input
+                type="date"
+                max={todayISO}
+                value={birthDate}
+                onChange={(e) => setBirthDate(e.target.value)}
+                className="absolute inset-0 opacity-0 cursor-pointer"
+                aria-label="Pick date from calendar"
+              />
+            </label>
           </div>
+          <p id="birth-date-help" className="text-xs text-text-tertiary">Enter YYYY-MM-DD or use the calendar. February 29 birthdays use February 28 in non-leap years.</p>
+          {birthDate && !results && <p role="alert" className="tool-error p-3">Enter a real birth date on or before today.</p>}
         </div>
 
         {!results ? (

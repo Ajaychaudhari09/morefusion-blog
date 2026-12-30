@@ -65,43 +65,57 @@ const CATEGORIES: Record<string, UnitCategory> = {
     name: "Digital Data",
     units: {
       bytes: { label: "Bytes (B)", toBase: 1 },
-      kilobytes: { label: "Kilobytes (KB)", toBase: 1024 },
-      megabytes: { label: "Megabytes (MB)", toBase: 1048576 },
-      gigabytes: { label: "Gigabytes (GB)", toBase: 1073741824 },
-      terabytes: { label: "Terabytes (TB)", toBase: 1099511627776 },
+      kilobytes: { label: "Kilobytes (kB)", toBase: 1e3 },
+      megabytes: { label: "Megabytes (MB)", toBase: 1e6 },
+      gigabytes: { label: "Gigabytes (GB)", toBase: 1e9 },
+      terabytes: { label: "Terabytes (TB)", toBase: 1e12 },
+      kibibytes: { label: "Kibibytes (KiB)", toBase: 1024 },
+      mebibytes: { label: "Mebibytes (MiB)", toBase: 1048576 },
+      gibibytes: { label: "Gibibytes (GiB)", toBase: 1073741824 },
+      tebibytes: { label: "Tebibytes (TiB)", toBase: 1099511627776 },
     },
   },
 };
+
+function convertValue(value: string, category: string, fromUnit: string, toUnit: string): { result: number | null; error: string | null } {
+  const input = value.trim();
+  if (!input) return { result: null, error: null };
+  if (input.length > 80 || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(input)) {
+    return { result: null, error: "Enter a number, for example 12.5 or 1e8." };
+  }
+  const num = Number(input);
+  const rangeError = { result: null, error: "This number is outside the supported range." };
+  if (!Number.isFinite(num) || (num === 0 && /[1-9]/.test(input.split(/e/i)[0]))) return rangeError;
+
+  let result: number;
+  if (category === "temperature") {
+    const minimum = fromUnit === "fahrenheit" ? -459.67 : fromUnit === "kelvin" ? 0 : -273.15;
+    if (num < minimum) return { result: null, error: "Temperature cannot be below absolute zero." };
+    let celsius = num;
+    if (fromUnit === "fahrenheit") celsius = (num - 32) * (5 / 9);
+    if (fromUnit === "kelvin") celsius = num - 273.15;
+    result = fromUnit === toUnit ? num : toUnit === "fahrenheit" ? celsius * (9 / 5) + 32 : toUnit === "kelvin" ? Math.max(0, celsius + 273.15) : celsius;
+  } else {
+    const units = CATEGORIES[category]?.units;
+    if (!units?.[fromUnit] || !units[toUnit]) return { result: null, error: "Choose compatible units." };
+    result = num * (units[fromUnit].toBase / units[toUnit].toBase);
+    if (result === 0 && num !== 0) return rangeError;
+  }
+  return Number.isFinite(result) ? { result, error: null } : rangeError;
+}
+
+function formatResult(value: number) {
+  const size = Math.abs(value);
+  return size !== 0 && (size < 0.000001 || size >= 1e12)
+    ? value.toExponential(8)
+    : new Intl.NumberFormat(undefined, { maximumSignificantDigits: 10 }).format(value);
+}
 
 export default function UnitConverter() {
   const [category, setCategory] = useState<string>("length");
   const [value, setValue] = useState<string>("1");
   const [fromUnit, setFromUnit] = useState<string>("kilometers");
   const [toUnit, setToUnit] = useState<string>("meters");
-
-  const convert = (): number => {
-    const num = parseFloat(value);
-    if (isNaN(num)) return 0;
-
-    if (category === "temperature") {
-      let celsius = num;
-      if (fromUnit === "fahrenheit") celsius = ((num - 32) * 5) / 9;
-      if (fromUnit === "kelvin") celsius = num - 273.15;
-
-      if (toUnit === "celsius") return celsius;
-      if (toUnit === "fahrenheit") return (celsius * 9) / 5 + 32;
-      if (toUnit === "kelvin") return celsius + 273.15;
-      return celsius;
-    }
-
-    const currentCat = CATEGORIES[category];
-    if (!currentCat || !currentCat.units[fromUnit] || !currentCat.units[toUnit]) {
-      return 0;
-    }
-
-    const inBase = num * currentCat.units[fromUnit].toBase;
-    return inBase / currentCat.units[toUnit].toBase;
-  };
 
   const swapUnits = () => {
     const prevFrom = fromUnit;
@@ -110,11 +124,8 @@ export default function UnitConverter() {
     toast.success("Swapped units!");
   };
 
-  const result = convert();
-  const formattedResult =
-    category === "temperature"
-      ? Number(result.toFixed(2)).toString()
-      : result.toLocaleString(undefined, { maximumFractionDigits: 8 });
+  const { result, error } = convertValue(value, category, fromUnit, toUnit);
+  const formattedResult = result === null ? "—" : formatResult(result);
 
   return (
     <div className="space-y-8">
@@ -145,15 +156,20 @@ export default function UnitConverter() {
         <div className="p-8 bg-slate-50 border-2 border-slate-100 rounded-[2.5rem] space-y-6">
           {/* From */}
           <div className="space-y-2">
-            <label className="block text-xs font-black text-slate-500 uppercase tracking-widest ml-1">
+            <label htmlFor="unit-value" className="block text-xs font-black text-slate-500 uppercase tracking-widest ml-1">
               From Unit
             </label>
             <div className="flex flex-col sm:flex-row gap-3">
               <input
-                type="number"
+                id="unit-value"
+                type="text"
+                inputMode="decimal"
+                maxLength={80}
+                aria-invalid={!!error}
+                aria-describedby={error ? "unit-error" : undefined}
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
-                className="flex-1 bg-white border-2 border-slate-200 rounded-2xl px-5 py-3.5 font-black text-xl outline-hidden focus:border-primary text-slate-900"
+                className="min-w-0 flex-1 bg-white border-2 border-slate-200 rounded-2xl px-5 py-3.5 font-black text-xl outline-hidden focus:border-primary text-slate-900"
                 placeholder="1"
               />
               <select
@@ -170,6 +186,8 @@ export default function UnitConverter() {
               </select>
             </div>
           </div>
+
+          {error && <p id="unit-error" role="alert" className="tool-error p-3">{error}</p>}
 
           {/* Interactive Swap Button */}
           <div className="flex justify-center">
@@ -189,9 +207,15 @@ export default function UnitConverter() {
                 To Unit
               </label>
               <button
-                onClick={() => {
-                  navigator.clipboard.writeText(formattedResult);
-                  toast.success("Result copied to clipboard!");
+                disabled={result === null}
+                onClick={async () => {
+                  if (result === null) return;
+                  try {
+                    await navigator.clipboard.writeText(String(result));
+                    toast.success("Result copied to clipboard.");
+                  } catch {
+                    toast.error("Clipboard is unavailable in this browser.");
+                  }
                 }}
                 className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
               >
@@ -199,7 +223,7 @@ export default function UnitConverter() {
               </button>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
-              <div className="flex-1 bg-white border-2 border-primary/30 rounded-2xl px-5 py-3.5 font-black text-xl text-primary break-all">
+              <div role="status" className="flex-1 bg-white border-2 border-primary/30 rounded-2xl px-5 py-3.5 font-black text-xl text-primary break-all">
                 {formattedResult}
               </div>
               <select
@@ -224,13 +248,13 @@ export default function UnitConverter() {
             <span className="text-xs font-black uppercase tracking-widest text-primary block">
               Conversion Equation
             </span>
-            <div className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight leading-tight">
-              {value || 0} {CATEGORIES[category].units[fromUnit]?.label.split(" ")[0]} ={" "}
+            <div className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight leading-tight break-words">
+              {result === null ? "Enter a valid value to see the equation." : <>{value} {CATEGORIES[category].units[fromUnit]?.label.split(" ")[0]} ={" "}
               <span className="text-primary">{formattedResult}</span>{" "}
-              {CATEGORIES[category].units[toUnit]?.label.split(" ")[0]}
+              {CATEGORIES[category].units[toUnit]?.label.split(" ")[0]}</>}
             </div>
             <p className="text-xs text-slate-500 font-medium leading-relaxed pt-2">
-              Based on standardized NIST and SI dimensional base units. Calculations happen instantly in-browser with zero latency.
+              Conversions run in your browser. Display values are rounded; Copy uses the calculated value.
             </p>
           </div>
 

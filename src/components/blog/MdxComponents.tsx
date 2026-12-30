@@ -12,6 +12,7 @@ function sanitizeImgSrc(src?: string): string | undefined {
 }
 
 export const mdxComponents = {
+  h1: (props: React.ComponentProps<"h2">) => <h2 {...props} />,
   h2: (props: any) => (
     <h2 {...props} className="text-3xl md:text-4xl font-black mt-16 mb-8 tracking-tight text-slate-900 border-l-4 border-primary pl-6 py-1" />
   ),
@@ -44,9 +45,9 @@ export const mdxComponents = {
     if (!safeSrc) {
       // Render a placeholder instead of crashing
       return (
-        <div className="my-8 w-full aspect-video rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 text-sm font-medium border border-slate-200">
+        <span className="my-8 w-full aspect-video rounded-2xl bg-slate-100 flex items-center justify-center text-slate-600 text-sm font-medium border border-slate-200">
           <span>Image not available</span>
-        </div>
+        </span>
       );
     }
     return (

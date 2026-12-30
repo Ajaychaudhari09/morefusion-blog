@@ -67,9 +67,9 @@ export default async function ToolPage({ params }: ToolPageProps) {
     notFound();
   }
 
-  // Fetch related posts based on tool category or tags
+  // A utility can render independently of the editorial services.
   const allPosts = getAllPosts();
-  const relatedPosts = allPosts.filter(post => 
+  const relatedPosts = allPosts.filter(post =>
     post.category.toLowerCase() === tool.category.toLowerCase() ||
     post.tags.some(tag => tool.tags.includes(tag))
   ).slice(0, 4);
@@ -102,7 +102,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

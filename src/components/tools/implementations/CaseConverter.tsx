@@ -30,7 +30,7 @@ const CASE_FORMATS: CaseFormat[] = [
     desc: "First Letter Of Every Word Capitalized",
     fn: (s) =>
       s.replace(
-        /\w\S*/g,
+        /\p{L}[\p{L}\p{M}\p{N}]*/gu,
         (txt) => txt.charAt(0).toUpperCase() + txt.slice(1).toLowerCase()
       ),
   },
@@ -39,7 +39,7 @@ const CASE_FORMATS: CaseFormat[] = [
     name: "Sentence case",
     desc: "First letter capitalized. Remaining in lowercase.",
     fn: (s) => {
-      return s.replace(/(^\s*|\.\s*)([a-z])/g, (_, sep, char) => sep + char.toUpperCase());
+      return s.toLowerCase().replace(/(^\s*|[.!?]\s*)(\p{L})/gu, (_, sep, char) => sep + char.toUpperCase());
     },
   },
   {
@@ -47,7 +47,7 @@ const CASE_FORMATS: CaseFormat[] = [
     name: "camelCase",
     desc: "lowerFirstLetterWithUpperSubsequent",
     fn: (s) => {
-      const words = s.match(/[a-zA-Z0-9]+/g) || [];
+      const words = s.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
       const first = words[0];
       if (!first) return "";
       return (
@@ -64,7 +64,7 @@ const CASE_FORMATS: CaseFormat[] = [
     name: "PascalCase",
     desc: "AllWordsCapitalizedTogether",
     fn: (s) => {
-      const words = s.match(/[a-zA-Z0-9]+/g) || [];
+      const words = s.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
       return words
         .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
         .join("");
@@ -75,7 +75,7 @@ const CASE_FORMATS: CaseFormat[] = [
     name: "snake_case",
     desc: "lowercase_words_joined_with_underscores",
     fn: (s) => {
-      const words = s.match(/[a-zA-Z0-9]+/g) || [];
+      const words = s.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
       return words.map((w) => w.toLowerCase()).join("_");
     },
   },
@@ -84,7 +84,7 @@ const CASE_FORMATS: CaseFormat[] = [
     name: "CONSTANT_CASE",
     desc: "UPPERCASE_WORDS_WITH_UNDERSCORES",
     fn: (s) => {
-      const words = s.match(/[a-zA-Z0-9]+/g) || [];
+      const words = s.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
       return words.map((w) => w.toUpperCase()).join("_");
     },
   },
@@ -93,7 +93,7 @@ const CASE_FORMATS: CaseFormat[] = [
     name: "kebab-case",
     desc: "lowercase-words-joined-with-hyphens",
     fn: (s) => {
-      const words = s.match(/[a-zA-Z0-9]+/g) || [];
+      const words = s.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
       return words.map((w) => w.toLowerCase()).join("-");
     },
   },

@@ -27,9 +27,11 @@ export function calculateLoanEmi(input: LoanCalculationInput): LoanCalculationRe
   const { principal, annualInterestRate, termMonths } = input;
 
   if (
-    Number.isNaN(principal) ||
-    Number.isNaN(annualInterestRate) ||
-    Number.isNaN(termMonths) ||
+    !Number.isFinite(principal) ||
+    !Number.isFinite(annualInterestRate) ||
+    !Number.isInteger(termMonths) ||
+    termMonths > 1200 ||
+    annualInterestRate > 1000 ||
     principal <= 0 ||
     termMonths <= 0 ||
     annualInterestRate < 0
@@ -56,10 +58,11 @@ export function calculateLoanEmi(input: LoanCalculationInput): LoanCalculationRe
 
   const r = annualInterestRate / (12 * 100);
   const n = termMonths;
-  const factor = Math.pow(1 + r, n);
-  const emi = (principal * r * factor) / (factor - 1);
+  const denominator = -Math.expm1(-n * Math.log1p(r));
+  const emi = principal * (r / denominator);
   const totalPayment = emi * n;
   const totalInterest = totalPayment - principal;
+  if (![emi, totalPayment, totalInterest].every(Number.isFinite)) return null;
 
   return {
     emi: Number(emi.toFixed(2)),
@@ -286,13 +289,15 @@ export interface TimestampDetails {
   relativeTime: string;
 }
 
-export function parseTimestampToDetails(raw: string | number): TimestampDetails | null {
+export type TimestampUnit = "auto" | "seconds" | "milliseconds";
+
+export function parseTimestampToDetails(raw: string | number, unit: TimestampUnit = "auto"): TimestampDetails | null {
   if (typeof raw === "string" && !raw.trim()) return null;
   const num = typeof raw === "string" ? Number(raw.trim()) : raw;
   if (Number.isNaN(num) || !Number.isFinite(num)) return null;
 
   // Determine if seconds (<= 10 digits) or milliseconds (> 10 digits)
-  const isMs = num > 9999999999;
+  const isMs = unit === "milliseconds" || (unit === "auto" && Math.abs(num) > 9999999999);
   const ms = isMs ? num : num * 1000;
   const date = new Date(ms);
 
@@ -316,7 +321,7 @@ export function parseTimestampToDetails(raw: string | number): TimestampDetails 
 
   return {
     seconds: Math.floor(ms / 1000),
-    milliseconds: ms,
+    milliseconds: date.getTime(),
     utcDateString: date.toUTCString(),
     localDateString: date.toLocaleString(),
     isoString: date.toISOString(),
@@ -328,7 +333,7 @@ export function parseDateStringToTimestamp(dateInput: string): TimestampDetails 
   if (!dateInput.trim()) return null;
   const date = new Date(dateInput);
   if (Number.isNaN(date.getTime())) return null;
-  return parseTimestampToDetails(date.getTime());
+  return parseTimestampToDetails(date.getTime(), "milliseconds");
 }
 
 // ==========================================
@@ -424,64 +429,23 @@ export function decodeJwtToken(token: string): JwtDecodedResult | null {
 // 8. SQL FORMATTER (Tokenizer-Based)
 // ==========================================
 export function formatSqlQuery(sql: string): string {
-  const trimmed = sql.trim();
-  if (!trimmed) return "";
-
-  const cleaned = trimmed
-    .replace(/\r\n/g, "\n")
-    .replace(/\t/g, " ")
-    .replace(/[ ]{2,}/g, " ");
-
-  const majorKeywords = [
-    "SELECT",
-    "FROM",
-    "WHERE",
-    "GROUP BY",
-    "ORDER BY",
-    "HAVING",
-    "LIMIT",
-    "OFFSET",
-    "UNION ALL",
-    "UNION",
-    "INSERT INTO",
-    "VALUES",
-    "UPDATE",
-    "SET",
-    "DELETE FROM",
-    "LEFT JOIN",
-    "RIGHT JOIN",
-    "INNER JOIN",
-    "FULL OUTER JOIN",
-    "CROSS JOIN",
-    "JOIN",
-    "ON",
-  ];
-
-  const majorPattern = new RegExp(
-    `\\b(${majorKeywords.map((k) => k.replace(" ", "\\s+")).join("|")})\\b`,
-    "gi"
-  );
-
-  let formatted = cleaned.replace(majorPattern, (match) => {
-    return `\n${match.toUpperCase()}`;
-  });
-
-  formatted = formatted.replace(/,\s*/g, ",\n  ");
-
-  const rawLines = formatted.split("\n").map((l) => l.trim()).filter(Boolean);
-  const resultLines: string[] = [];
-
-  for (const line of rawLines) {
-    const upper = line.toUpperCase();
-    const isMajor = majorKeywords.some((k) => upper.startsWith(k));
-    if (isMajor) {
-      resultLines.push(line);
-    } else {
-      resultLines.push(`  ${line}`);
-    }
+  if (!sql.trim()) return "";
+  // Preserve raw literals, quoted identifiers and comments, including embedded newlines.
+  // Unknown dialect constructs are left alone; this is a formatter, not a SQL validator.
+  const protectedToken = /--[^\r\n]*(?:\r?\n|$)|\/\*[\s\S]*?(?:\*\/|$)|\$([A-Za-z_]\w*|)\$[\s\S]*?\$\1\$|'(?:''|\\[\s\S]|[^'])*(?:'|$)|"(?:""|\\[\s\S]|[^"])*(?:"|$)|`(?:``|\\[\s\S]|[^`])*(?:`|$)|\[(?:\]\]|[^\]])*(?:\]|$)/g;
+  const major = /\b(SELECT|FROM|WHERE|GROUP[ \t]+BY|ORDER[ \t]+BY|HAVING|LIMIT|OFFSET|UNION[ \t]+ALL|UNION|INSERT[ \t]+INTO|VALUES|UPDATE|SET|DELETE[ \t]+FROM|LEFT[ \t]+JOIN|RIGHT[ \t]+JOIN|INNER[ \t]+JOIN|FULL[ \t]+OUTER[ \t]+JOIN|CROSS[ \t]+JOIN|JOIN|ON)\b/gi;
+  const formatCode = (segment: string) => segment
+    .replace(major, (keyword) => "\n" + keyword.toUpperCase())
+    .replace(/,[ \t]*/g, ",\n  ");
+  let result = "", last = 0;
+  for (const token of sql.matchAll(protectedToken)) {
+    const index = token.index!;
+    result += formatCode(sql.slice(last, index)) + token[0];
+    last = index + token[0].length;
   }
-
-  return resultLines.join("\n");
+  result += formatCode(sql.slice(last));
+  // Only trim outer whitespace; never trim the interior of protected tokens.
+  return result.trimStart().trimEnd();
 }
 
 // ==========================================
@@ -708,8 +672,8 @@ export function calculateDiscount(
   formattedTaxAmount: string;
 } | null {
   if (
-    Number.isNaN(originalPrice) ||
-    Number.isNaN(discountPercentage) ||
+    ![originalPrice, discountPercentage, taxPercentage].every(Number.isFinite) ||
+    discountPercentage > 100 ||
     originalPrice <= 0 ||
     discountPercentage < 0 ||
     taxPercentage < 0
@@ -721,6 +685,7 @@ export function calculateDiscount(
   const discountedPrice = Math.max(0, originalPrice - savings);
   const taxAmount = (discountedPrice * taxPercentage) / 100;
   const finalPrice = discountedPrice + taxAmount;
+  if (![savings, discountedPrice, taxAmount, finalPrice].every(Number.isFinite)) return null;
 
   return {
     savings: Number(savings.toFixed(2)),
@@ -777,3 +742,42 @@ export function convertCgpaToPercentage(
   };
 }
 
+
+// Native component encoding preserves reserved characters and Unicode.
+export function transformUrlComponent(value: string, mode: "encode" | "decode", formStyle = false): string | null {
+  try {
+    if (value.length > 250_000) return null;
+    if (mode === "encode") {
+      const encoded = encodeURIComponent(value);
+      return formStyle ? encoded.replace(/%20/g, "+") : encoded;
+    }
+    return decodeURIComponent(formStyle ? value.replace(/\+/g, " ") : value);
+  } catch { return null; }
+}
+export function normalizeOpaqueHex(value: string): string | null {
+  let h = value.trim().replace(/^#/, "");
+  if (/^[\da-f]{3}$/i.test(h)) h = h.split("").map(c=>c+c).join("");
+  return /^[\da-f]{6}$/i.test(h) ? "#" + h.toLowerCase() : null;
+}
+export function contrastRatio(foreground: string, background: string): number | null {
+  const a = normalizeOpaqueHex(foreground), b = normalizeOpaqueHex(background);
+  if (!a || !b) return null;
+  const luminance = (hex:string) => {
+    const [r,g,b] = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16) / 255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);
+    return 0.2126*r + 0.7152*g + 0.0722*b;
+  };
+  const x=luminance(a), y=luminance(b);
+  return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);
+}
+export function parsePdfPageSelection(input: string, count: number): number[] | null {
+  if (!Number.isInteger(count) || count < 1 || count > 300 || input.length > 1500) return null;
+  const result = new Set<number>();
+  for(const part of input.split(",")) {
+    const match = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if (!match) return null;
+    const from = Number(match[1]), to = Number(match[2] || match[1]);
+    if (!Number.isSafeInteger(from)||!Number.isSafeInteger(to)||from<1||to>count||from>to) return null;
+    for(let i=from;i<=to;i++) result.add(i-1);
+  }
+  return [...result];
+}

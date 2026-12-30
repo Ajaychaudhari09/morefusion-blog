@@ -1,6 +1,6 @@
 /**
  * Pure TypeScript Client-Side QR Code Generator
- * Conforms to ISO/IEC 18004 (Model 2)
+ * QR Model 2 byte encoding, versions 1–6, error-correction level M.
  * Zero external dependencies, 100% offline, privacy safe.
  */
 
@@ -9,7 +9,6 @@ export interface QROptions {
   size?: number;
   darkColor?: string;
   lightColor?: string;
-  errorCorrectionLevel?: "L" | "M" | "Q" | "H";
 }
 
 // Polynomial Galois Field arithmetic tables for Reed-Solomon Error Correction (GF 256)
@@ -36,8 +35,8 @@ function rsGeneratorPoly(degree: number): Uint8Array {
   for (let i = 0; i < degree; i++) {
     const nextPoly = new Uint8Array(poly.length + 1);
     for (let j = 0; j < poly.length; j++) {
-      nextPoly[j] ^= gfMultiply(poly[j], EXP_TABLE[i]);
-      nextPoly[j + 1] ^= poly[j];
+      nextPoly[j] ^= poly[j];
+      nextPoly[j + 1] ^= gfMultiply(poly[j], EXP_TABLE[i]);
     }
     poly = nextPoly;
   }
@@ -63,51 +62,19 @@ function encodeByteMode(text: string): { modules: boolean[][]; size: number } {
   const utf8 = encoder.encode(text);
   const length = utf8.length;
 
-  // Determine minimum version (1 to 10)
-  // Capacity table for Byte mode (Version 1 to 6, Level M)
-  let version = 1;
-  let dataCapacity = 14; // v1-M
-  let totalDataBytes = 16;
-  let ecBytes = 10;
-  let moduleCount = 21;
-
-  if (length <= 14) {
-    version = 1;
-    dataCapacity = 14;
-    totalDataBytes = 16;
-    ecBytes = 10;
-    moduleCount = 21;
-  } else if (length <= 26) {
-    version = 2;
-    dataCapacity = 26;
-    totalDataBytes = 28;
-    ecBytes = 16;
-    moduleCount = 25;
-  } else if (length <= 42) {
-    version = 3;
-    dataCapacity = 42;
-    totalDataBytes = 44;
-    ecBytes = 26;
-    moduleCount = 29;
-  } else if (length <= 62) {
-    version = 4;
-    dataCapacity = 62;
-    totalDataBytes = 64;
-    ecBytes = 36;
-    moduleCount = 33;
-  } else if (length <= 84) {
-    version = 5;
-    dataCapacity = 84;
-    totalDataBytes = 86;
-    ecBytes = 48;
-    moduleCount = 37;
-  } else {
-    version = 6;
-    dataCapacity = 106;
-    totalDataBytes = 108;
-    ecBytes = 64;
-    moduleCount = 41;
-  }
+  const versions = [
+    { capacity: 14, dataBytes: 16, eccPerBlock: 10, blocks: 1 },
+    { capacity: 26, dataBytes: 28, eccPerBlock: 16, blocks: 1 },
+    { capacity: 42, dataBytes: 44, eccPerBlock: 26, blocks: 1 },
+    { capacity: 62, dataBytes: 64, eccPerBlock: 18, blocks: 2 },
+    { capacity: 84, dataBytes: 86, eccPerBlock: 24, blocks: 2 },
+    { capacity: 106, dataBytes: 108, eccPerBlock: 16, blocks: 4 },
+  ];
+  const index = versions.findIndex(({ capacity }) => length <= capacity);
+  if (index < 0) throw new Error("Use no more than 106 UTF-8 bytes.");
+  const version = index + 1;
+  const { dataBytes: totalDataBytes, eccPerBlock, blocks } = versions[index];
+  const moduleCount = 17 + version * 4;
 
   // Create Bit Buffer
   const bits: number[] = [];
@@ -154,13 +121,15 @@ function encodeByteMode(text: string): { modules: boolean[][]; size: number } {
     dataBytes[i] = byteVal;
   }
 
-  // Calculate Reed Solomon EC
-  const ecData = calculateErrorCorrection(dataBytes, ecBytes);
-
-  // Combined codeword
-  const codewords = new Uint8Array(totalDataBytes + ecBytes);
-  codewords.set(dataBytes);
-  codewords.set(ecData, totalDataBytes);
+  // All supported level M layouts have equal-length data blocks.
+  const blockSize = totalDataBytes / blocks;
+  const dataBlocks = Array.from({ length: blocks }, (_, i) => dataBytes.slice(i * blockSize, (i + 1) * blockSize));
+  const eccBlocks = dataBlocks.map((block) => calculateErrorCorrection(block, eccPerBlock));
+  const codewords = new Uint8Array(totalDataBytes + blocks * eccPerBlock);
+  for (let i = 0; i < blockSize; i++)
+    for (let b = 0; b < blocks; b++) codewords[i * blocks + b] = dataBlocks[b][i];
+  for (let i = 0; i < eccPerBlock; i++)
+    for (let b = 0; b < blocks; b++) codewords[totalDataBytes + i * blocks + b] = eccBlocks[b][i];
 
   // Initialize Matrix
   const matrix: boolean[][] = Array.from({ length: moduleCount }, () =>
@@ -278,26 +247,24 @@ function encodeByteMode(text: string): { modules: boolean[][]; size: number } {
 }
 
 export function generateQrSvg(text: string, options: QROptions = {}): string {
-  const { margin = 2, size = 300, darkColor = "#000000", lightColor = "#FFFFFF" } = options;
+  const { margin = 4, size = 300, darkColor = "#000000", lightColor = "#FFFFFF" } = options;
+  if (!Number.isInteger(size) || size < 64 || size > 2048 || !Number.isInteger(margin) || margin < 4 || margin > 64)
+    throw new Error("Invalid QR dimensions.");
+  if (!/^#[0-9a-f]{6}$/i.test(darkColor) || !/^#[0-9a-f]{6}$/i.test(lightColor))
+    throw new Error("Use six-digit hexadecimal colors.");
   const qr = encodeByteMode(text || "https://morefusion.in");
-  const moduleSize = size / (qr.size + margin * 2);
-
-  let paths = "";
+  const dimension = qr.size + margin * 2;
+  const paths: string[] = [];
   for (let r = 0; r < qr.size; r++) {
     for (let c = 0; c < qr.size; c++) {
-      if (qr.modules[r][c]) {
-        const x = (c + margin) * moduleSize;
-        const y = (r + margin) * moduleSize;
-        paths += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${moduleSize.toFixed(2)}" height="${moduleSize.toFixed(2)}" fill="${darkColor}" />`;
-      }
+      if (qr.modules[r][c]) paths.push(`M${c + margin} ${r + margin}h1v1h-1z`);
     }
   }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dimension} ${dimension}" width="${size}" height="${size}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="${lightColor}"/><path d="${paths.join("")}" fill="${darkColor}"/></svg>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><rect width="100%" height="100%" fill="${lightColor}"/>${paths}</svg>`;
 }
 
 export function generateQrDataUrl(text: string, options: QROptions = {}): string {
   const svg = generateQrSvg(text, options);
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
-

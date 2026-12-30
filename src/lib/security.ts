@@ -42,9 +42,16 @@ export async function checkRateLimit(identifier: string): Promise<boolean> {
   const limit = 5;
   const windowMs = 60 * 1000;
 
+  // Bound process-local state; distributed rate limiting belongs at the hosting edge.
+  if (rateLimitStore.size >= 10000) {
+    for (const [key, value] of rateLimitStore) {
+      if (now - value.lastReset >= windowMs) rateLimitStore.delete(key);
+    }
+    if (rateLimitStore.size >= 10000 && !rateLimitStore.has(identifier)) return false;
+  }
   const record = rateLimitStore.get(identifier);
 
-  if (!record || (now - record.lastReset > windowMs)) {
+  if (!record || (now - record.lastReset >= windowMs)) {
     rateLimitStore.set(identifier, { count: 1, lastReset: now });
     return true;
   }
@@ -55,4 +62,26 @@ export async function checkRateLimit(identifier: string): Promise<boolean> {
 
   record.count += 1;
   return true;
+}
+
+
+// Read bounded request bodies without trusting a user-controlled Content-Length.
+export async function readJsonBody(request: Request, limit = 32768): Promise<{body: unknown; status: 200 | 400 | 413}> {
+  if (Number(request.headers.get("content-length")) > limit) return {body: null, status: 413};
+  if (!request.body) return {body: null, status: 400};
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder("utf-8", {fatal: true});
+  let size = 0, text = "";
+  try {
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > limit) { await reader.cancel(); return {body: null, status: 413}; }
+      text += decoder.decode(value, {stream: true});
+    }
+    text += decoder.decode();
+    return {body: JSON.parse(text), status: 200};
+  } catch { return {body: null, status: 400}; }
+  finally { reader.releaseLock(); }
 }

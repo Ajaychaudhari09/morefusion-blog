@@ -1,53 +1,69 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState } from "react";
 import { Icons } from "@/lib/icons";
-import { StorageManager, type HistoryEntry } from "@/lib/storage";
 import CopyButton from "@/components/shared/CopyButton";
-import { toast } from "sonner";
+
+
+function reformatJson(source: string, indent: number) {
+  JSON.parse(source);
+  const tokens = source.match(/"(?:[^"\\]|\\[\s\S])*"|[\[\]{}:,]|[^ \t\r\n\[\]{}:,"]+/g) ?? [];
+  const output: string[] = [];
+  let depth = 0;
+  let length = 0;
+  function append(value: string) {
+    length += value.length;
+    if (length > 1_000_000) throw new Error("Formatted output is too large. Try Minify or a smaller input.");
+    output.push(value);
+  }
+  const line = () => append("\n" + " ".repeat(depth * indent));
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (!indent) { append(token); continue; }
+    if (token === "{" || token === "[") {
+      append(token);
+      depth++;
+      if (tokens[i + 1] !== "}" && tokens[i + 1] !== "]") line();
+    } else if (token === "}" || token === "]") {
+      depth--;
+      if (tokens[i - 1] !== "{" && tokens[i - 1] !== "[") line();
+      append(token);
+    } else if (token === ",") {
+      append(token);
+      line();
+    } else {
+      append(token === ":" ? ": " : token);
+    }
+  }
+  return output.join("");
+}
 
 export default function JsonFormatter() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [clearedHistory, setClearedHistory] = useState(false);
 
-  useEffect(() => {
-    setHistory(StorageManager.getHistory("json-formatter"));
-  }, []);
-
-  const formatJson = useCallback((indent: number = 2) => {
+  function formatJson(indent = 2) {
     try {
-      if (!input.trim()) return;
-      const parsed = JSON.parse(input);
-      const formatted = JSON.stringify(parsed, null, indent);
-      setOutput(formatted);
-      setError(null);
-      
-      const entry = StorageManager.saveHistory("json-formatter", {
-        toolSlug: "json-formatter",
-        input: { input: input.substring(0, 100) },
-        output: "Formatted successfully"
-      });
-      if (entry) setHistory(prev => [entry, ...prev].slice(0, 5));
-    } catch (err: any) {
-      setError(err.message || "Invalid JSON");
       setOutput("");
+      if (!input.trim()) throw new Error("Paste JSON to get started.");
+      if (input.length > 250_000) throw new Error("Input is too large. Try a JSON document under 250,000 characters.");
+      setOutput(reformatJson(input, indent));
+      setError(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Invalid JSON");
     }
-  }, [input]);
+  }
 
-  const minifyJson = useCallback(() => {
+  function clearSavedHistory() {
     try {
-      if (!input.trim()) return;
-      const parsed = JSON.parse(input);
-      const minified = JSON.stringify(parsed);
-      setOutput(minified);
-      setError(null);
-    } catch (err: any) {
-      setError(err.message || "Invalid JSON");
-      setOutput("");
+      localStorage.removeItem("morefusion_history_json-formatter");
+      setClearedHistory(true);
+    } catch {
+      setError("Browser storage is unavailable. Clear this site’s saved data in browser settings.");
     }
-  }, [input]);
+  }
 
   const clear = () => {
     setInput("");
@@ -61,30 +77,33 @@ export default function JsonFormatter() {
         {/* Input */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-black uppercase tracking-widest text-text-tertiary">Input JSON</label>
+            <label htmlFor="json-input" className="text-xs font-black uppercase tracking-widest text-text-tertiary">Input JSON</label>
             <button onClick={clear} className="text-[10px] font-black uppercase text-primary hover:underline">Clear</button>
           </div>
           <textarea
+            id="json-input"
+            aria-invalid={!!error}
+            aria-describedby={error ? "json-error" : undefined}
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => { setInput(e.target.value); setOutput(""); setError(null); }}
             placeholder='Paste your JSON here... e.g. {"name":"John","age":30}'
             className="w-full h-80 p-6 rounded-3xl bg-slate-50 border border-slate-200 focus:ring-4 focus:ring-primary/10 outline-none transition-all font-mono text-sm resize-none"
           />
-          <div className="flex gap-3">
-            <button 
-              onClick={() => formatJson(2)} 
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => formatJson(2)}
               className="btn-primary grow h-12 rounded-xl text-sm"
             >
               Prettify (2 Sp)
             </button>
-            <button 
-              onClick={() => formatJson(4)} 
+            <button
+              onClick={() => formatJson(4)}
               className="btn-primary grow h-12 rounded-xl text-sm"
             >
               Prettify (4 Sp)
             </button>
-            <button 
-              onClick={minifyJson} 
+            <button
+              onClick={() => formatJson(0)}
               className="btn-premium neumorphism grow h-12 rounded-xl text-sm border-slate-200"
             >
               Minify
@@ -95,11 +114,12 @@ export default function JsonFormatter() {
         {/* Output */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-black uppercase tracking-widest text-text-tertiary">Formatted Output</label>
-            {output && <CopyButton value={output} label="Copy Output" />}
+            <label htmlFor="json-output" className="text-xs font-black uppercase tracking-widest text-text-tertiary">Formatted Output</label>
+            {output && <div className="flex gap-2"><CopyButton value={output} label="Copy Output" /><button className="edition-button" type="button" onClick={() => { const url=URL.createObjectURL(new Blob([output],{type:"application/json"})); const a=document.createElement("a");a.href=url;a.download="formatted.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000); }}>Download JSON</button></div>}
           </div>
           <div className="relative group">
             <textarea
+              id="json-output"
               readOnly
               value={output}
               placeholder="Output will appear here..."
@@ -107,11 +127,11 @@ export default function JsonFormatter() {
             />
             {error && (
               <div className="absolute inset-0 flex items-center justify-center p-8 bg-red-500/10 backdrop-blur-[2px] rounded-3xl">
-                <div className="bg-white p-6 rounded-2xl shadow-xl border border-red-100 flex items-start gap-4 animate-in fade-in zoom-in duration-300">
-                  <Icons.alertCircle className="w-6 h-6 text-red-500 shrink-0" />
+                <div id="json-error" role="alert" className="tool-error p-4 rounded-2xl border flex items-start gap-3">
+                  <Icons.alertCircle className="w-6 h-6 shrink-0" aria-hidden="true" />
                   <div>
-                    <h4 className="font-black text-red-950 text-sm mb-1">Invalid JSON Structure</h4>
-                    <p className="text-xs text-red-700 font-medium leading-relaxed">{error}</p>
+                    <h4 className="font-black text-sm mb-1">Could not format JSON</h4>
+                    <p className="text-sm break-words font-medium leading-relaxed">{error}</p>
                   </div>
                 </div>
               </div>
@@ -120,27 +140,12 @@ export default function JsonFormatter() {
         </div>
       </div>
 
-      {/* Quick History */}
-      {history.length > 0 && (
-        <div className="p-8 skeuomorphism rounded-4xl">
-          <h4 className="text-[10px] font-black uppercase tracking-widest text-text-tertiary mb-6">Recent Formats</h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {history.map((h) => (
-              <button 
-                key={h.id} 
-                onClick={() => setInput(h.input.input)}
-                className="p-4 bg-white rounded-2xl border border-slate-100 text-left hover:border-primary/20 transition-all group"
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <Icons.history className="w-3 h-3 text-text-tertiary" />
-                  <span className="text-[10px] font-bold text-text-tertiary">{new Date(h.timestamp).toLocaleTimeString()}</span>
-                </div>
-                <p className="text-[10px] font-mono text-slate-500 truncate">{h.input.input}</p>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <p>Your input stays in this tab and is not saved by the formatter.</p>
+        <button type="button" className="text-primary underline" onClick={clearSavedHistory}>
+          {clearedHistory ? "Old saved history cleared" : "Clear old saved formatter history"}
+        </button>
+      </div>
     </div>
   );
 }

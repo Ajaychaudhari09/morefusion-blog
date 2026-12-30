@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import * as assert from "node:assert";
 import {
-  calculateLoanEmi,
+  calculateLoanEmi, transformUrlComponent, contrastRatio, parsePdfPageSelection,
   convertNumberSystem,
   calculateBmi,
   imperialToMetric,
@@ -229,5 +229,42 @@ describe("Financial & Academic Calculations Engine", () => {
     assert.notStrictEqual(mumbaiRes, null);
     if (!mumbaiRes) return;
     assert.strictEqual(mumbaiRes.percentage, 72.5);
+  });
+});
+
+
+describe("Release regression cases", () => {
+  it("encodes and decodes URL components including reserved symbols", () => {
+    const source = "C++ & Python #1";
+    const encoded = "C%2B%2B%20%26%20Python%20%231";
+    assert.strictEqual(transformUrlComponent(source,"encode"), encoded);
+    assert.strictEqual(transformUrlComponent(encoded,"decode"),source);
+    assert.strictEqual(transformUrlComponent("%ZZ","decode"),null);
+    assert.strictEqual(transformUrlComponent("a+b","decode",true),"a b");
+  });
+  it("calculates WCAG ratios and rejects invalid colors", () => {
+    assert.strictEqual(contrastRatio("#000","#fff"),21);
+    assert.strictEqual(contrastRatio("#abcd00","#abcd00"),1);
+    assert.strictEqual(contrastRatio("transparent","#fff"),null);
+  });
+  it("selects PDF ranges in order, with no duplicate pages", () => {
+    assert.deepStrictEqual(parsePdfPageSelection("3,1-2,2",3),[2,0,1]);
+    for(const invalid of ["0","4","3-1","1,","foo"]) assert.strictEqual(parsePdfPageSelection(invalid,3),null);
+  });
+  it("preserves SQL string, quoted identifier, dollar literal and comment contents", () => {
+    const literals = ["'a,  from here'","'it''s, fine'","$tag$select, $other$ from$tag$","/* from, where */",'"from, select"'];
+    const result = formatSqlQuery("select "+literals.join(",")+" from table_name");
+    for (const literal of literals) assert.ok(result.includes(literal),literal);
+  });
+  it("interprets early epoch and pre-epoch dates explicitly", () => {
+    assert.strictEqual(parseTimestampToDetails(-1000,"milliseconds")?.seconds,-1);
+    assert.strictEqual(parseTimestampToDetails(-1,"seconds")?.milliseconds,-1000);
+    assert.strictEqual(parseDateStringToTimestamp("1970-01-01T00:00:01Z")?.milliseconds,1000);
+    assert.strictEqual(parseDateStringToTimestamp("1969-12-31T23:59:59Z")?.milliseconds,-1000);
+  });
+  it("rejects impossible discounts and pathological loan inputs", () => {
+    assert.strictEqual(calculateDiscount(100,125),null);
+    assert.strictEqual(calculateDiscount(Infinity,10),null);
+    assert.strictEqual(calculateLoanEmi({principal:1000,annualInterestRate:10,termMonths:100000}),null);
   });
 });

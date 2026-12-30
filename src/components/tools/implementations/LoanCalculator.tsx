@@ -21,6 +21,7 @@ export default function LoanCalculator() {
     const p = parseFloat(loanAmount);
     const r = parseFloat(interestRate);
     const term = parseFloat(loanTerm);
+    setResult(null);
 
     if (isNaN(p) || p <= 0) {
       toast.error("Please enter a valid loan principal amount");
@@ -43,7 +44,7 @@ export default function LoanCalculator() {
     });
 
     if (!res) {
-      toast.error("Calculation error. Please check loan parameters.");
+      toast.error("Invalid loan: use a whole number of months (1–1200) and an interest rate between 0% and 1000%.");
       return;
     }
 

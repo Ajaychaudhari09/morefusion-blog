@@ -1,16 +1,33 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./compact.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "sonner";
 import ServiceWorkerRegistration from "@/components/shared/ServiceWorkerRegistration";
 
+const instrumentSerif = localFont({
+  src: [
+    { path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-display",
+  display: "swap",
+});
+const publicSans = localFont({
+  src: "./fonts/public-sans.woff2", weight: "400 600", variable: "--font-sans", display: "swap",
+});
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono.woff2", weight: "400 500", variable: "--font-mono", display: "swap", preload: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://morefusion.in"),
   applicationName: "MoreFusion",
   title: {
-    default: "MoreFusion | Free Developer Tools & Practical Insights",
+    default: "MoreFusion | Journal, Comics & Tools",
     template: "%s | MoreFusion",
   },
   description:
@@ -52,7 +69,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MoreFusion | Free Developer Tools & Technical Insights",
     description: "Free browser-native developer tools, calculators, code formatters, and practical technical guides.",
-    url: "https://morefusion.in",
     siteName: "MoreFusion",
     locale: "en_US",
     type: "website",
@@ -71,13 +87,6 @@ export const metadata: Metadata = {
     description: "Free browser-native developer tools, calculators, code formatters, and practical technical guides.",
     images: ["https://morefusion.in/logo.png"],
   },
-  alternates: {
-    canonical: "https://morefusion.in",
-    languages: {
-      en: "https://morefusion.in",
-      "x-default": "https://morefusion.in",
-    },
-  },
   other: {
     "google-adsense-account": "ca-pub-2175549685919871",
     // GEO meta tags — helps search engines understand global reach
@@ -93,8 +102,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "light",
+  themeColor: "#ECF4FC",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({
@@ -106,20 +115,13 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className="font-sans"
-      data-scroll-behavior="smooth"
+      className={`${instrumentSerif.variable} ${publicSans.variable} ${jetbrainsMono.variable} font-sans`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: 'try { const theme = localStorage.getItem("morefusion-theme"); if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme; } catch {}' }} />
         {/* hreflang for international SEO */}
-        <link rel="alternate" href="https://morefusion.in" hrefLang="en" />
-        <link rel="alternate" href="https://morefusion.in" hrefLang="x-default" />
         {/* DNS prefetch for performance */}
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-        <link rel="dns-prefetch" href="https://adservice.google.com" />
         {/* Preconnect for critical third parties */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://plus.unsplash.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://images.pexels.com" crossOrigin="anonymous" />
@@ -166,14 +168,14 @@ export default function RootLayout({
           }}
         />
         <ServiceWorkerRegistration />
-        {process.env.NODE_ENV !== "development" && (
+        {process.env.NEXT_PUBLIC_ENABLE_ADS === "1" && (
           <Script
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2175549685919871"
             strategy="lazyOnload"
             crossOrigin="anonymous"
           />
         )}
-        {process.env.NODE_ENV !== "development" && (
+        {process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "1" && (
           <>
             <Script
               src="https://www.googletagmanager.com/gtag/js?id=G-Q0VJWXHFLM"

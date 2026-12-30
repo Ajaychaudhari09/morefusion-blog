@@ -13,10 +13,14 @@ export default function TableOfContents() {
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
-    const headings = Array.from(document.querySelectorAll("h2, h3"));
-    const items = headings.map((heading) => {
-      const id = heading.id || heading.textContent?.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "";
-      if (!heading.id) heading.id = id;
+    const headings = Array.from(document.querySelectorAll(".article-body h2, .article-body h3"));
+    const seen = new Set<string>();
+    const items = headings.map((heading, index) => {
+      const base = heading.id || heading.textContent?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+      let id = base;
+      for (let suffix = index + 1; seen.has(id); suffix++) id = `${base}-${suffix}`;
+      seen.add(id);
+      if (heading.id !== id) heading.id = id;
       return {
         id,
         text: heading.textContent || "",
@@ -25,6 +29,7 @@ export default function TableOfContents() {
     });
     setToc(items);
 
+    if (typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -43,21 +48,20 @@ export default function TableOfContents() {
   if (toc.length === 0) return null;
 
   return (
-    <div className="space-y-4">
-      <h3 className="text-sm font-black uppercase tracking-widest text-text-tertiary">Table of Contents</h3>
-      <nav aria-label="Table of contents" className="flex flex-col gap-2">
+    <details className="journal-toc">
+      <summary>On this page</summary>
+      <nav aria-label="Table of contents">
         {toc.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
-            className={`text-sm font-bold transition-all hover:text-primary ${
-              activeId === item.id ? "text-primary pl-2 border-l-2 border-primary" : "text-text-secondary"
-            } ${item.level === 3 ? "ml-4 font-medium" : ""}`}
+            aria-current={activeId === item.id ? "location" : undefined}
+            className={item.level === 3 ? "journal-toc-sub" : undefined}
           >
             {item.text}
           </a>
         ))}
       </nav>
-    </div>
+    </details>
   );
 }

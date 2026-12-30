@@ -6,6 +6,28 @@ import { cn } from "@/lib/utils";
 import CopyButton from "@/components/shared/CopyButton";
 import { toast } from "sonner";
 
+const CHARSETS = {
+  uppercase: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  lowercase: "abcdefghijklmnopqrstuvwxyz",
+  numbers: "0123456789",
+  symbols: "!@#$%^&*()_+~`|}{[]:;?><,./-=",
+};
+
+function samplePassword(alphabet: string, length: number, random: Pick<Crypto, "getRandomValues">) {
+  const permitted = 256 - (256 % alphabet.length);
+  const bytes = new Uint8Array(length);
+  let password = "";
+  while (password.length < length) {
+    random.getRandomValues(bytes);
+    for (const byte of bytes) {
+      if (byte >= permitted) continue;
+      password += alphabet[byte % alphabet.length];
+      if (password.length === length) break;
+    }
+  }
+  return password;
+}
+
 export default function PasswordGenerator() {
   const [length, setLength] = useState(16);
   const [options, setOptions] = useState({
@@ -15,76 +37,31 @@ export default function PasswordGenerator() {
     symbols: true,
   });
   const [password, setPassword] = useState("");
-  const [strength, setStrength] = useState({ score: 0, label: "Very Weak", color: "bg-red-500" });
+  const [error, setError] = useState("");
+  const characters = Object.entries(CHARSETS)
+    .filter(([key]) => options[key as keyof typeof options])
+    .map(([, alphabet]) => alphabet)
+    .join("");
+  const bits = characters.length > 1 && password ? Math.floor(password.length * Math.log2(characters.length)) : 0;
+  const strength = {
+    score: Math.min(100, bits),
+    label: bits >= 80 ? "Very strong" : bits >= 60 ? "Strong" : bits >= 40 ? "Moderate" : "Weak",
+    color: bits >= 60 ? "bg-emerald-600" : bits >= 40 ? "bg-amber-600" : "bg-rose-600",
+  };
 
   const generatePassword = useCallback(() => {
-    const charset = {
-      uppercase: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
-      lowercase: "abcdefghijklmnopqrstuvwxyz",
-      numbers: "0123456789",
-      symbols: "!@#$%^&*()_+~`|}{[]:;?><,./-=",
-    };
-
-    let characters = "";
-    if (options.uppercase) characters += charset.uppercase;
-    if (options.lowercase) characters += charset.lowercase;
-    if (options.numbers) characters += charset.numbers;
-    if (options.symbols) characters += charset.symbols;
-
-    if (!characters) {
+    try {
+      setPassword(samplePassword(characters, length, globalThis.crypto));
+      setError("");
+    } catch {
       setPassword("");
-      return;
+      setError("Secure randomness is not available. Open this tool in a supported browser.");
     }
-
-    let result = "";
-    const array = new Uint32Array(length);
-    window.crypto.getRandomValues(array);
-
-    for (let i = 0; i < length; i++) {
-      result += characters[array[i] % characters.length];
-    }
-
-    setPassword(result);
-  }, [length, options]);
+  }, [characters, length]);
 
   useEffect(() => {
     generatePassword();
   }, [generatePassword]);
-
-  useEffect(() => {
-    if (!password) {
-      setStrength({ score: 0, label: "Select at least 1 option", color: "bg-slate-300" });
-      return;
-    }
-
-    let score = 0;
-    if (password.length >= 8) score += 20;
-    if (password.length >= 16) score += 20;
-    if (password.length >= 24) score += 10;
-    if (/[A-Z]/.test(password)) score += 15;
-    if (/[a-z]/.test(password)) score += 10;
-    if (/[0-9]/.test(password)) score += 15;
-    if (/[^A-Za-z0-9]/.test(password)) score += 10;
-
-    let label = "Weak";
-    let color = "bg-rose-500";
-
-    if (score >= 80) {
-      label = "Very Strong / Impenetrable";
-      color = "bg-emerald-600";
-    } else if (score >= 60) {
-      label = "Strong";
-      color = "bg-emerald-500";
-    } else if (score >= 40) {
-      label = "Medium";
-      color = "bg-amber-500";
-    } else {
-      label = "Weak";
-      color = "bg-rose-500";
-    }
-
-    setStrength({ score: Math.min(100, score), label, color });
-  }, [password]);
 
   const toggleOption = (key: keyof typeof options) => {
     const nextOptions = { ...options, [key]: !options[key] };
@@ -98,6 +75,7 @@ export default function PasswordGenerator() {
 
   return (
     <div className="space-y-12 max-w-2xl mx-auto animate-fade-in-up">
+      {error && <p role="alert" className="tool-error p-3">{error}</p>}
       {/* Result Display */}
       <div className="relative group">
         <div className="w-full min-h-[6rem] bg-slate-950 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 overflow-hidden border border-slate-800">
@@ -117,17 +95,17 @@ export default function PasswordGenerator() {
             >
               <Icons.refresh className="w-5 h-5" />
             </button>
-            <CopyButton
+            {password && <CopyButton
               value={password}
               className="h-12 px-5 bg-primary text-white border-none cursor-pointer"
-            />
+            />}
           </div>
         </div>
 
         {/* Strength Meter */}
         <div className="mt-4 px-2 space-y-2">
           <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
-            <span className="text-slate-500">Cryptographic Entropy</span>
+            <span className="text-slate-500">Estimated entropy: {bits} bits</span>
             <span
               className={cn(
                 "px-2.5 py-0.5 rounded-md text-white transition-colors duration-500 font-bold",
@@ -150,12 +128,13 @@ export default function PasswordGenerator() {
       <div className="p-8 bg-white border-2 border-slate-100 rounded-[3rem] space-y-8 shadow-xs">
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <label className="text-xs font-black uppercase tracking-widest text-slate-700">
+            <label htmlFor="password-length" className="text-xs font-black uppercase tracking-widest text-slate-700">
               Password Length
             </label>
             <span className="text-2xl font-black text-primary font-mono">{length}</span>
           </div>
           <input
+            id="password-length"
             type="range"
             min="6"
             max="64"
@@ -184,6 +163,7 @@ export default function PasswordGenerator() {
               <button
                 key={key}
                 type="button"
+                aria-pressed={isChecked}
                 onClick={() => toggleOption(key as keyof typeof options)}
                 className={cn(
                   "flex items-center justify-between p-5 rounded-2xl border-2 transition-all cursor-pointer",
@@ -213,7 +193,7 @@ export default function PasswordGenerator() {
           <Icons.shield className="w-5 h-5" />
         </div>
         <p className="text-xs text-slate-600 font-medium leading-relaxed">
-          <strong>Entropy Standard:</strong> Uses browser hardware-based <code>window.crypto.getRandomValues</code> CSPRNG to prevent predictability. Passwords are never logged or transmitted.
+          <strong>Entropy Standard:</strong> Uses cryptographically secure browser randomness. Selected sets are allowed characters; no set is guaranteed to appear. This tool does not save or transmit generated passwords.
         </p>
       </div>
     </div>

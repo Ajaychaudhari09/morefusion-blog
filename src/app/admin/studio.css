@@ -1,0 +1,64 @@
+.studio {
+  color-scheme: inherit;
+  --studio-surface: var(--sheet);
+  --studio-text: var(--ink);
+  --studio-border: var(--rule);
+  --studio-link: var(--forest);
+  background: var(--studio-surface);
+  color: var(--studio-text);
+  min-height: 75vh;
+  padding: clamp(32px, 5vw, 68px) max(20px, calc((100% - 1120px) / 2)) 64px;
+}
+.studio h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; }
+.studio h2 { font-size: 1.35rem; font-weight: 650; margin-bottom: 16px; }
+.studio-heading, .studio-fields { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
+.studio-heading { border-bottom: 1px solid var(--studio-border); padding-bottom: 16px; margin-bottom: 24px; }
+.studio-fields > label { flex: 1 1 220px; }
+.studio form { margin: 0; }
+.studio-form { display: grid; gap: 16px; max-width: 760px; }
+.studio-form label { display: grid; gap: 4px; font-weight: 550; }
+.studio input, .studio textarea, .studio select, .studio button {
+  border: 1px solid var(--studio-border);
+  border-radius: 3px;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: inherit;
+  background: var(--studio-surface);
+}
+.studio button { width: fit-content; background: #264d3b; color: #fff; border-color: transparent; cursor: pointer; }
+.studio button:disabled { opacity: .65; cursor: wait; }
+.studio :focus-visible { outline: 2px solid var(--studio-link); outline-offset: 3px; }
+.studio a { color: var(--studio-link); text-decoration: underline; }
+.studio-grid { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+.studio-grid li, .studio-revisions details { padding: 8px 0; border-bottom: 1px solid var(--studio-border); }
+.studio-grid small { display: block; }
+.studio .studio-checkbox { display: flex; gap: 8px; align-items: center; }
+.studio-preview, .studio-revisions { border-top: 1px solid var(--studio-border); margin-top: 16px; padding-top: 16px; overflow-wrap: anywhere; }
+.studio-preview img { max-width: 100%; }
+.studio-revisions pre { white-space: pre-wrap; }
+@media (min-width: 760px) {
+  .studio-grid { grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr); }
+}
+.studio-page-order { display: grid; gap: 8px; padding: 0; }
+.studio-page-order li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.studio-page-order img { width: 64px; max-height: 90px; object-fit: contain; }
+.studio-page-order span { flex: 1; min-width: 6rem; overflow-wrap: anywhere; }
+.studio-editor { display: grid; gap: 8px; min-width: 0; }
+.studio-editor-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.studio-editor-tools button[aria-pressed="true"] { background: #102d68; box-shadow: inset 0 0 0 2px #a4c4fc; }
+.studio-editor .tiptap { min-height: 220px; padding: 16px; border: 1px solid var(--studio-border); border-radius: 3px; overflow-wrap: anywhere; }
+.studio-editor .tiptap p, .studio-preview p { margin-block: 8px; }
+.studio-editor .tiptap h2, .studio-preview h2 { margin-block: 16px 8px; }
+.studio-editor .tiptap ul, .studio-preview ul { list-style-type: disc; padding-inline-start: 24px; margin-block: 8px; }
+.studio-editor .tiptap th, .studio-editor .tiptap td, .studio-preview th, .studio-preview td { border: 1px solid var(--studio-border); padding: 4px 8px; min-width: 44px; }
+.studio-editor .tiptap img { max-width: 100%; height: auto; }
+
+
+.studio { --studio-surface: var(--paper); --studio-link: var(--mark); }
+.studio-heading { align-items: center; background: #101b31; color: #f4f8ff; border-radius: 20px; padding: clamp(19px, 4vw, 42px); }
+.studio-heading .edition-kicker { color: #aac7f5; }
+.studio-heading h1 { margin-top: .3rem; font: 400 clamp(2.3rem,5vw,4rem)/.98 var(--display); }
+.studio-heading button { background: #edf5ff; color: #182b49; border-radius: 100px; }
+.studio-grid > :is(aside,section) { min-width: 0; border: 1px solid var(--studio-border); border-radius: 15px; padding: clamp(12px, 2vw, 24px); }
+.studio-grid small { color: var(--caption); }
+.studio input, .studio textarea, .studio select, .studio button { border-radius: 8px; }

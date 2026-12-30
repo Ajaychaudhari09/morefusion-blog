@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <main className="pt-40 pb-24 px-6 min-h-screen bg-slate-50/30">
+    <main className="information-surface pt-40 pb-24 px-6 min-h-screen bg-slate-50/30">
       <div className="max-w-4xl mx-auto">
         <header className="text-center mb-20 space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-2 glass rounded-full text-primary font-black text-xs uppercase tracking-widest">
@@ -47,7 +47,7 @@ export default function DisclaimerPage() {
             <h2 className="text-3xl font-black text-slate-900">3. Advertising & Sponsorship Disclosure</h2>
             <div className="text-slate-600 leading-relaxed text-lg font-medium space-y-4">
               <p>
-                MoreFusion displays third-party advertisements using Google AdSense to offset hosting fees and keep our tools free. 
+                MoreFusion displays third-party advertisements using Google AdSense to offset hosting fees and keep our tools free.
               </p>
               <p>
                 Google uses cookies and anonymous advertising identifiers to show targeted ads based on your general browsing patterns. These cookies do not access, view, or parse the inputs or documents processed inside our client-side utility widgets.

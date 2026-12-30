@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useId, useState, useRef } from "react";
 import { Icons } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import ResumePreview, { type ResumeData } from "./resume/ResumePreview";
@@ -13,6 +13,66 @@ const initialData: ResumeData = {
   skills: [],
   projects: [],
 };
+
+const draftKey = "mf_resume_data";
+
+function hasTextFields(value: unknown, fields: string[]) {
+  return !!value && typeof value === "object" && fields.every((key) => {
+    const field = (value as Record<string, unknown>)[key];
+    return typeof field === "string" && field.length <= 4000;
+  });
+}
+
+function readDraft(raw: string): ResumeData {
+  if (raw.length > 500_000) throw new Error("Saved draft is too large.");
+  const draft = JSON.parse(raw);
+  const rows = (value: unknown, fields: string[]) =>
+    Array.isArray(value) && value.length <= 100 && value.every((row) => hasTextFields(row, fields));
+  if (!draft || !hasTextFields(draft.personal, Object.keys(initialData.personal)) ||
+    !rows(draft.experience, ["id", "company", "position", "startDate", "endDate", "description"]) ||
+    !rows(draft.education, ["id", "school", "degree", "year", "description"]) ||
+    !rows(draft.projects, ["id", "name", "link", "description"]) ||
+    !Array.isArray(draft.skills) || draft.skills.length > 100 ||
+    !draft.skills.every((skill: unknown) => typeof skill === "string" && skill.length <= 200)) {
+    throw new Error("Saved draft has an invalid format.");
+  }
+  return draft;
+}
+
+function printResume(preview: HTMLElement, title: string, template: "modern" | "classic") {
+  const frame = document.createElement("iframe");
+  frame.title = "Printable resume";
+  Object.assign(frame.style, { position: "fixed", width: "1px", height: "1px", border: "0", opacity: "0", pointerEvents: "none" });
+  frame.setAttribute("aria-hidden", "true");
+  document.body.append(frame);
+  try {
+    const doc = frame.contentDocument;
+    const target = frame.contentWindow;
+    if (!doc || !target) throw new Error("Print preview unavailable.");
+    doc.title = title;
+    doc.documentElement.lang = "en";
+    const style = doc.createElement("style");
+    style.textContent = `
+      @page { size: A4; margin: 16mm; }
+      body { color: #172033; margin: 0; font: 10.5pt/1.45 ${template === "classic" ? "Georgia, serif" : "Arial, sans-serif"}; overflow-wrap: anywhere; }
+      header { padding-bottom: 10px; border-bottom: 2px solid #0d5665; }
+      h1 { margin: 0 0 4px; font-size: 23pt; line-height: 1.15; }
+      h2 { margin: 14px 0 5px; font-size: 12pt; color: #0d5665; break-after: avoid; }
+      h3 { margin: 6px 0 2px; font-size: 11pt; break-after: avoid; }
+      p { margin: 4px 0; white-space: pre-wrap; orphans: 2; widows: 2; }
+      span + span { margin-inline-start: 8px; }
+    `;
+    doc.head.append(style);
+    doc.body.append(doc.importNode(preview, true));
+    target.addEventListener("afterprint", () => frame.remove(), { once: true });
+    target.focus();
+    target.print();
+    window.setTimeout(() => frame.remove(), 600_000);
+  } catch (error) {
+    frame.remove();
+    throw error;
+  }
+}
 
 const STEPS = [
   { id: 1, title: "Personal", icon: <Icons.user className="w-4 h-4" /> },
@@ -28,50 +88,75 @@ export default function ResumeBuilder() {
   const [template, setTemplate] = useState<"modern" | "classic">("modern");
   const previewRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const saved = localStorage.getItem("mf_resume_data");
-    if (saved) setData(JSON.parse(saved));
-  }, []);
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    localStorage.setItem("mf_resume_data", JSON.stringify(data));
-  }, [data]);
-
-  const handleExport = async () => {
+  function handleDraft(action: "save" | "load" | "clear") {
     try {
-      const html2canvas = (await import("html2canvas")).default;
-      const { jsPDF } = await import("jspdf");
-
-      if (previewRef.current) {
-        toast.info("Preparing your PDF...");
-        const canvas = await html2canvas(previewRef.current, { 
-          scale: 3,
-          useCORS: true,
-          logging: false 
-        });
-        const imgData = canvas.toDataURL("image/png");
-        const pdf = new jsPDF("p", "mm", "a4");
-        const pdfWidth = pdf.internal.pageSize.getWidth();
-        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-        pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
-        pdf.save(`${data.personal.fullName || "Resume"}.pdf`);
-        toast.success("Download started!");
+      setError("");
+      if (action === "save") {
+        const draft = JSON.stringify(data);
+        readDraft(draft);
+        localStorage.setItem(draftKey, draft);
+        setNotice("Draft saved on this browser. Use Clear saved draft when working on a shared device.");
+      } else if (action === "clear") {
+        localStorage.removeItem(draftKey);
+        setNotice("Saved draft cleared. Your current edits are still in this tab.");
+      } else {
+        const raw = localStorage.getItem(draftKey);
+        if (!raw) { setNotice("No saved draft found on this browser."); return; }
+        setData(readDraft(raw));
+        setNotice("Saved draft loaded.");
       }
-    } catch (e) {
-      toast.error("Failed to export PDF. Check console for details.");
-      console.error(e);
+    } catch {
+      setNotice("");
+      setError("Could not use the saved draft. Your current edits were not changed.");
+    }
+  }
+
+  const handleExport = () => {
+    setNotice("");
+    if (!data.personal.fullName.trim()) {
+      setStep(1);
+      setError("Enter your full name before exporting.");
+      return;
+    }
+    if (data.personal.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.personal.email.trim())) {
+      setStep(1);
+      setError("Enter a valid email address or leave it blank.");
+      return;
+    }
+    if (!previewRef.current) return;
+    try {
+      setError("");
+      printResume(previewRef.current, data.personal.fullName.trim() + " — Resume", template);
+      setNotice("Choose Save as PDF in your browser’s print dialog.");
+    } catch {
+      setError("The print dialog could not be opened in this browser.");
     }
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+    <div className="grid min-w-0 grid-cols-1 lg:grid-cols-2 gap-8 items-start">
       {/* Editor Side */}
       <div className="space-y-10">
+        <div className="space-y-3">
+          <p className="text-sm">Your edits are not saved unless you choose Save draft. Saved drafts stay in this browser.</p>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" className="text-primary underline" onClick={() => handleDraft("save")}>Save draft</button>
+            <button type="button" className="text-primary underline" onClick={() => handleDraft("load")}>Replace edits with saved draft</button>
+            <button type="button" className="text-primary underline" onClick={() => handleDraft("clear")}>Clear saved draft</button>
+          </div>
+          {notice && <p role="status" className="text-sm">{notice}</p>}
+          {error && <p role="alert" className="tool-error p-3">{error}</p>}
+        </div>
         {/* Progress Bar */}
         <div className="flex justify-between items-center bg-slate-100 p-2 rounded-2xl">
           {STEPS.map((s) => (
             <button
               key={s.id}
+              aria-label={s.title}
+              aria-pressed={step === s.id}
               onClick={() => setStep(s.id)}
               className={cn(
                 "flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
@@ -85,7 +170,7 @@ export default function ResumeBuilder() {
         </div>
 
         {/* Form Sections */}
-        <div className="min-h-[500px]">
+        <div className="min-w-0">
           {step === 1 && <PersonalInfo data={data} setData={setData} />}
           {step === 2 && <ExperienceInfo data={data} setData={setData} />}
           {step === 3 && <EducationInfo data={data} setData={setData} />}
@@ -94,7 +179,7 @@ export default function ResumeBuilder() {
         </div>
 
         {/* Navigation */}
-        <div className="flex items-center justify-between pt-8 border-t border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-8 border-t border-slate-100">
           <button
             disabled={step === 1}
             onClick={() => setStep(step - 1)}
@@ -112,7 +197,7 @@ export default function ResumeBuilder() {
               </button>
             ) : (
               <button onClick={handleExport} className="btn-premium neumorphism h-12 px-8 text-sm">
-                Finish & Export <Icons.download className="w-4 h-4" />
+                Print / Save PDF <Icons.download className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -120,7 +205,7 @@ export default function ResumeBuilder() {
       </div>
 
       {/* Preview Side */}
-      <div className="sticky top-32 space-y-6">
+      <div className="min-w-0 lg:sticky lg:top-24 space-y-6">
         <div className="flex items-center justify-between p-4 skeuomorphism rounded-2xl">
           <div className="flex gap-2 p-1 bg-slate-100 rounded-xl">
             <button
@@ -136,26 +221,17 @@ export default function ResumeBuilder() {
               Classic
             </button>
           </div>
-          <button onClick={handleExport} className="w-10 h-10 neumorphism flex items-center justify-center text-primary hover:scale-110 transition-all">
+          <button onClick={handleExport} aria-label="Print or save resume PDF" className="w-10 h-10 neumorphism flex items-center justify-center text-primary hover:scale-110 transition-all">
             <Icons.download className="w-5 h-5" />
           </button>
         </div>
 
-        {/* A4 Preview Container */}
-        <div className="bg-slate-200 p-8 rounded-4xl overflow-hidden shadow-inner flex justify-center">
-          <div 
-            className="bg-white shadow-2xl origin-top transition-transform duration-500 w-[210mm] min-h-[297mm]"
-            style={{ transform: "scale(0.4)", marginBottom: "-140%" }}
-          >
-            <div ref={previewRef}>
-              <ResumePreview data={data} template={template} />
-            </div>
+        <div className="bg-slate-200 p-2 sm:p-4 rounded-3xl shadow-inner">
+          <div ref={previewRef} className="resume-paper bg-white overflow-hidden break-words">
+            <ResumePreview data={data} template={template} />
           </div>
         </div>
-
-        <p className="text-center text-[10px] font-bold text-text-tertiary uppercase tracking-widest">
-          Live A4 Preview (Export to see full quality)
-        </p>
+        <p className="text-center text-xs">Live preview. Print uses a readable, paginated A4 layout.</p>
       </div>
     </div>
   );
@@ -164,10 +240,13 @@ export default function ResumeBuilder() {
 // --- Internal Sub-Components ---
 
 function Input({ label, ...props }: any) {
+  const id = useId();
   return (
     <div className="space-y-2">
-      <label className="text-[10px] font-black uppercase tracking-widest text-text-tertiary">{label}</label>
+      <label htmlFor={id} className="text-[10px] font-black uppercase tracking-widest text-text-tertiary">{label}</label>
       <input
+        id={id}
+        maxLength={300}
         {...props}
         className="w-full h-12 px-5 rounded-xl bg-slate-50 border border-slate-100 outline-none focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-900"
       />
@@ -188,14 +267,16 @@ function PersonalInfo({ data, setData }: any) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Input label="Full Name" name="fullName" value={data.personal.fullName} onChange={handleChange} placeholder="John Doe" />
         <Input label="Job Title" name="jobTitle" value={data.personal.jobTitle} onChange={handleChange} placeholder="Software Engineer" />
-        <Input label="Email" name="email" value={data.personal.email} onChange={handleChange} placeholder="john@example.com" />
-        <Input label="Phone" name="phone" value={data.personal.phone} onChange={handleChange} placeholder="+1 234 567 890" />
+        <Input label="Email" type="email" name="email" value={data.personal.email} onChange={handleChange} placeholder="john@example.com" />
+        <Input label="Phone" type="tel" name="phone" value={data.personal.phone} onChange={handleChange} placeholder="+1 234 567 890" />
         <Input label="Location" name="location" value={data.personal.location} onChange={handleChange} placeholder="New York, NY" />
         <Input label="Portfolio/Website" name="website" value={data.personal.website} onChange={handleChange} placeholder="https://johndoe.me" />
       </div>
       <div className="space-y-3">
-        <label className="text-[10px] font-black uppercase tracking-widest text-text-tertiary">Professional Summary</label>
+        <label htmlFor="resume-summary" className="text-[10px] font-black uppercase tracking-widest text-text-tertiary">Professional Summary</label>
         <textarea
+          id="resume-summary"
+          maxLength={4000}
           name="summary"
           value={data.personal.summary}
           onChange={handleChange}
@@ -209,7 +290,10 @@ function PersonalInfo({ data, setData }: any) {
 }
 
 function ExperienceInfo({ data, setData }: any) {
-  const add = () => setData({ ...data, experience: [...data.experience, { id: Math.random().toString(), company: "", position: "", startDate: "", endDate: "", description: "" }] });
+  const add = () => {
+    if (data.experience.length >= 100) { toast.error("A draft can contain up to 100 jobs."); return; }
+    setData({ ...data, experience: [...data.experience, { id: Math.random().toString(), company: "", position: "", startDate: "", endDate: "", description: "" }] });
+  };
   const update = (id: string, updates: any) => setData({ ...data, experience: data.experience.map((ex: any) => ex.id === id ? { ...ex, ...updates } : ex) });
   const remove = (id: string) => setData({ ...data, experience: data.experience.filter((ex: any) => ex.id !== id) });
 
@@ -240,6 +324,8 @@ function ExperienceInfo({ data, setData }: any) {
           <div className="space-y-2">
             <label className="text-[10px] font-black uppercase tracking-widest text-text-tertiary">Description</label>
             <textarea
+              aria-label="Work description"
+              maxLength={4000}
               value={ex.description}
               onChange={(e: any) => update(ex.id, { description: e.target.value })}
               placeholder="Highlight your impact and achievements..."
@@ -253,7 +339,10 @@ function ExperienceInfo({ data, setData }: any) {
 }
 
 function EducationInfo({ data, setData }: any) {
-  const add = () => setData({ ...data, education: [...data.education, { id: Math.random().toString(), school: "", degree: "", year: "", description: "" }] });
+  const add = () => {
+    if (data.education.length >= 100) { toast.error("A draft can contain up to 100 education entries."); return; }
+    setData({ ...data, education: [...data.education, { id: Math.random().toString(), school: "", degree: "", year: "", description: "" }] });
+  };
   const update = (id: string, updates: any) => setData({ ...data, education: data.education.map((ed: any) => ed.id === id ? { ...ed, ...updates } : ed) });
   const remove = (id: string) => setData({ ...data, education: data.education.filter((ed: any) => ed.id !== id) });
 
@@ -279,7 +368,13 @@ function EducationInfo({ data, setData }: any) {
 
 function SkillsInfo({ data, setData }: any) {
   const [skill, setSkill] = useState("");
-  const add = () => { if (skill) setData({ ...data, skills: [...data.skills, skill] }); setSkill(""); };
+  const add = () => {
+    const trimmed = skill.trim();
+    if (!trimmed || data.skills.includes(trimmed)) return;
+    if (data.skills.length >= 100) { toast.error("A draft can contain up to 100 skills."); return; }
+    setData({ ...data, skills: [...data.skills, trimmed] });
+    setSkill("");
+  };
   const remove = (index: number) => setData({ ...data, skills: data.skills.filter((_: any, i: number) => i !== index) });
 
   return (
@@ -290,6 +385,8 @@ function SkillsInfo({ data, setData }: any) {
       </div>
       <div className="flex gap-4">
         <input
+          aria-label="New skill"
+          maxLength={200}
           value={skill}
           onChange={(e) => setSkill(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && add()}
@@ -301,7 +398,7 @@ function SkillsInfo({ data, setData }: any) {
       <div className="flex flex-wrap gap-3">
         {data.skills.map((s: string, i: number) => (
           <span key={i} className="px-5 py-3 bg-white border border-slate-100 shadow-sm rounded-xl font-black text-xs text-slate-900 flex items-center gap-3 group animate-in zoom-in duration-300">
-            {s} 
+            {s}
             <button onClick={() => remove(i)} className="text-slate-300 hover:text-red-500 transition-colors"><Icons.close className="w-3 h-3" /></button>
           </span>
         ))}
@@ -311,7 +408,10 @@ function SkillsInfo({ data, setData }: any) {
 }
 
 function ProjectsInfo({ data, setData }: any) {
-  const add = () => setData({ ...data, projects: [...data.projects, { id: Math.random().toString(), name: "", link: "", description: "" }] });
+  const add = () => {
+    if (data.projects.length >= 100) { toast.error("A draft can contain up to 100 projects."); return; }
+    setData({ ...data, projects: [...data.projects, { id: Math.random().toString(), name: "", link: "", description: "" }] });
+  };
   const update = (id: string, updates: any) => setData({ ...data, projects: data.projects.map((p: any) => p.id === id ? { ...p, ...updates } : p) });
   const remove = (id: string) => setData({ ...data, projects: data.projects.filter((p: any) => p.id !== id) });
 
@@ -329,6 +429,8 @@ function ProjectsInfo({ data, setData }: any) {
             <Input label="Live Link / GitHub" value={p.link} onChange={(e: any) => update(p.id, { link: e.target.value })} placeholder="https://..." />
           </div>
           <textarea
+            aria-label="Project description"
+            maxLength={4000}
             value={p.description}
             onChange={(e: any) => update(p.id, { description: e.target.value })}
             placeholder="What was your role and what did the project achieve?"

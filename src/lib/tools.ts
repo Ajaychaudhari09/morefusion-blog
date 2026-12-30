@@ -1,12 +1,12 @@
-export type ToolCategory = 
-  | 'calculator' 
-  | 'developer' 
-  | 'generator' 
-  | 'formatter' 
-  | 'converter' 
-  | 'seo' 
-  | 'writing' 
-  | 'productivity' 
+export type ToolCategory =
+  | 'calculator'
+  | 'developer'
+  | 'generator'
+  | 'formatter'
+  | 'converter'
+  | 'seo'
+  | 'writing'
+  | 'productivity'
   | 'analysis';
 
 export interface Tool {
@@ -78,10 +78,10 @@ export const TOOLS_REGISTRY: Tool[] = [
     isTrending: true,
     difficulty: 'Intermediate',
     instructions: '1. Paste your raw JSON code into the editor.\n2. Click "Format" to prettify and validate.\n3. Copy the clean code or download it as a .json file.',
-    explanation: 'A JSON Formatter takes unstructured JSON data and reformats it with consistent indentation and syntax highlighting, making it human-readable and easier to debug.',
+    explanation: 'A JSON Formatter takes unstructured JSON data and reformats it with consistent indentation, making it human-readable and easier to debug.',
     seo: {
       title: 'Online JSON Formatter & Validator | MoreFusion DevTools',
-      description: 'Clean and format your JSON code instantly with syntax highlighting.',
+      description: 'Clean and format your JSON code with consistent indentation.',
       keywords: ['json formatter', 'json validator', 'beautify json']
     }
   },
@@ -124,7 +124,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   // RESUME
   {
     slug: 'resume-builder',
-    title: 'AI Resume Builder',
+    title: 'Resume Builder',
     description: 'Create a professional resume in minutes.',
     shortDescription: 'ATS-friendly resume maker.',
     category: 'analysis',
@@ -132,13 +132,13 @@ export const TOOLS_REGISTRY: Tool[] = [
     icon: 'fileUser',
     isTrending: true,
     difficulty: 'Advanced',
-    processingLocation: 'server',
-    instructions: '1. Enter your personal and contact details.\n2. Add your professional experience and education.\n3. Choose a template and download your ATS-ready resume.',
-    explanation: 'Our AI Resume Builder uses industry-standard formatting to ensure your resume passes Applicant Tracking Systems (ATS) while highlighting your key achievements.',
+    processingLocation: 'local',
+    instructions: '1. Enter your personal and contact details.\n2. Add your professional experience and education.\n3. Choose a template and download your resume.',
+    explanation: 'Create a structured resume and export it as a PDF from your browser.',
     seo: {
-      title: 'Free AI Resume Builder | MoreFusion Careers',
+      title: 'Free Resume Builder | MoreFusion Careers',
       description: 'Build a modern, ATS-friendly resume with our multi-step builder.',
-      keywords: ['resume builder', 'cv maker', 'ai resume']
+      keywords: ['resume builder', 'cv maker', 'resume PDF']
     }
   },
   // UTILITY
@@ -328,7 +328,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     slug: 'jwt-debugger',
     title: 'JWT Debugger',
-    description: 'Decode and verify JSON Web Tokens.',
+    description: 'Decode JSON Web Token headers and payloads; does not verify signatures.',
     shortDescription: 'JWT decoder & debugger.',
     category: 'developer',
     tags: ['dev', 'security'],
@@ -336,7 +336,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     difficulty: 'Advanced',
     seo: {
       title: 'JWT Decoder & Debugger | MoreFusion DevTools',
-      description: 'Inspect and verify JSON Web Tokens (JWT) headers and payloads.',
+      description: 'Inspect JWT headers and payloads without authenticating the token.',
       keywords: ['jwt debugger', 'decode jwt', 'jwt tool']
     }
   },
@@ -344,7 +344,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     slug: 'markdown-previewer',
     title: 'Markdown Live Preview',
     description: 'Write Markdown and see the rendered HTML in real-time.',
-    shortDescription: 'Real-time MDX/MD editor.',
+    shortDescription: 'Markdown editor with GFM preview.',
     category: 'writing',
     tags: ['dev', 'writing'],
     icon: 'fileJson',
@@ -366,7 +366,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     difficulty: 'Easy',
     seo: {
       title: 'Online Text Case Converter | MoreFusion Tools',
-      description: 'Convert text to any case format instantly. Supports camelCase, snake_case, etc.',
+      description: 'Convert text to common case formats. Supports camelCase, snake_case, etc.',
       keywords: ['case converter', 'text casing', 'camelcase converter']
     }
   },
@@ -447,35 +447,35 @@ export const TOOLS_REGISTRY: Tool[] = [
   },
   {
     slug: 'resume-analyzer',
-    title: 'AI Resume Analyzer',
-    description: 'Get instant feedback on your resume with AI-powered analysis.',
-    shortDescription: 'ATS score and resume feedback.',
+    title: 'Resume Analyzer',
+    description: 'Check your resume text for common sections, keywords, and contact details.',
+    shortDescription: 'Rule-based resume feedback.',
     category: 'analysis',
-    tags: ['career', 'jobs', 'ai'],
+    tags: ['career', 'jobs'],
     icon: 'search',
     isTrending: true,
     difficulty: 'Intermediate',
-    processingLocation: 'server',
+    processingLocation: 'local',
     seo: {
-      title: 'Free AI Resume Analyzer | MoreFusion Careers',
-      description: 'Check your resume ATS score and get professional feedback instantly.',
+      title: 'Free Resume Analyzer | MoreFusion Careers',
+      description: 'Get rule-based feedback on your resume structure and wording.',
       keywords: ['resume analyzer', 'ats checker', 'resume feedback']
     }
   },
   {
     slug: 'cover-letter-generator',
-    title: 'AI Cover Letter Generator',
+    title: 'Cover Letter Generator',
     description: 'Generate personalized cover letters for your job applications.',
-    shortDescription: 'AI job application assistant.',
+    shortDescription: 'Draft a cover letter from your own details.',
     category: 'analysis',
-    tags: ['career', 'jobs', 'ai'],
+    tags: ['career', 'jobs', 'writing'],
     icon: 'fileText',
     difficulty: 'Intermediate',
-    processingLocation: 'server',
+    processingLocation: 'local',
     seo: {
-      title: 'AI Cover Letter Generator | MoreFusion Careers',
-      description: 'Create winning cover letters tailored to any job description.',
-      keywords: ['cover letter generator', 'ai cover letter', 'job application']
+      title: 'Cover Letter Generator | MoreFusion Careers',
+      description: 'Build a private, browser-based cover letter draft using a reusable template.',
+      keywords: ['cover letter generator', 'cover letter template', 'job application']
     }
   },
   {
@@ -487,7 +487,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     tags: ['career', 'social'],
     icon: 'user',
     difficulty: 'Easy',
-    processingLocation: 'server',
+    processingLocation: 'local',
     seo: {
       title: 'Free LinkedIn Bio Generator | MoreFusion Careers',
       description: 'Generate a professional LinkedIn bio to attract recruiters.',
@@ -554,6 +554,20 @@ export const TOOLS_REGISTRY: Tool[] = [
       description: 'Safe and private note-taking tool that stores data locally in your browser.',
       keywords: ['notes app', 'online notes', 'private notepad']
     }
+  },
+  {
+    slug: 'url-encoder', title: 'URL Encoder & Decoder', description: 'Percent-encode or decode an individual URL component and form data.',
+    shortDescription: 'Encode query values and decode URL components.', category: 'converter', tags: ['dev','url','encoding'],
+    icon: 'code', difficulty: 'Easy', isNew: true,
+    instructions: '1. Choose Encode or Decode.\n2. Paste one URL component.\n3. Copy the result; enable form-style spaces only when needed.',
+    seo: {title:'URL Encoder and Decoder | MoreFusion', description:'Encode and decode URL components, Unicode text, and query values in your browser.', keywords:['url encoder','url decoder','percent encoding']}
+  },
+  {
+    slug: 'contrast-checker', title: 'Color Contrast Checker', description:'Calculate the WCAG contrast ratio of two opaque colors.',
+    shortDescription:'Test text contrast against WCAG AA and AAA thresholds.', category:'developer', tags:['design','accessibility','color'],
+    icon:'activity', difficulty:'Easy', isNew:true,
+    instructions:'1. Enter foreground and background HEX colors.\n2. Check the ratio and AA or AAA thresholds.\n3. Swap colors or try new values.',
+    seo:{title:'WCAG Color Contrast Checker | MoreFusion',description:'Check color contrast ratios for normal and large text with WCAG AA and AAA thresholds.',keywords:['contrast checker','wcag contrast','accessibility']}
   }
 ];
 

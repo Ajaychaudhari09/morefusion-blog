@@ -20,14 +20,15 @@ export default function DiscountCalculator() {
   const calculate = () => {
     const price = parseFloat(originalPrice);
     const discount = parseFloat(discountPercentage);
-    const tax = parseFloat(taxPercentage) || 0;
+    const tax = taxPercentage.trim() ? Number(taxPercentage) : 0;
+    setResult(null);
 
     if (isNaN(price) || price <= 0) {
       toast.error("Please enter a valid original price");
       return;
     }
-    if (isNaN(discount) || discount < 0) {
-      toast.error("Please enter a valid discount percentage");
+    if (!Number.isFinite(discount) || discount < 0 || discount > 100) {
+      toast.error("Discount must be between 0 and 100%.");
       return;
     }
 

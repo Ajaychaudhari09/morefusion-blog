@@ -9,75 +9,31 @@ interface PdfFile {
   id: string;
   name: string;
   size: number;
-  arrayBuffer: ArrayBuffer;
+  file: File;
 }
 
-// Dynamically load pdf-lib from CDN or window
-async function loadPdfLib(): Promise<any> {
-  if (typeof window !== "undefined" && (window as any).PDFLib) {
-    return (window as any).PDFLib;
-  }
-  return new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
-    script.onload = () => {
-      if ((window as any).PDFLib) {
-        resolve((window as any).PDFLib);
-      } else {
-        reject(new Error("pdf-lib failed to initialize."));
-      }
-    };
-    script.onerror = () => reject(new Error("Failed to load PDF processing engine."));
-    document.head.appendChild(script);
-  });
-}
+const MiB = 1024 * 1024;
 
 export default function MergePdfClient() {
   const [files, setFiles] = useState<PdfFile[]>([]);
   const [isMerging, setIsMerging] = useState(false);
   const [dragActive, setDragActive] = useState(false);
 
-  const handleFiles = async (fileList: FileList) => {
-    const pdfsArray = Array.from(fileList).filter(
-      (file) => file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")
-    );
-    if (pdfsArray.length === 0) {
-      toast.error("Please select valid PDF documents.");
-      return;
-    }
+  const [error, setError] = useState("");
 
-    try {
-      const newFiles: PdfFile[] = [];
-
-      for (let i = 0; i < pdfsArray.length; i++) {
-        const file = pdfsArray[i];
-        await new Promise<void>((resolve) => {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            try {
-              const arrayBuffer = e.target?.result as ArrayBuffer;
-              newFiles.push({
-                id: Math.random().toString(36).substring(2, 9),
-                name: file.name,
-                size: file.size,
-                arrayBuffer,
-              });
-            } catch (err) {
-              console.error(err);
-            } finally {
-              resolve();
-            }
-          };
-          reader.readAsArrayBuffer(file);
-        });
-      }
-
-      if (newFiles.length > 0) {
-        setFiles((prev) => [...prev, ...newFiles]);
-        toast.success(`Loaded ${newFiles.length} PDF(s) successfully.`);
-      }
-    } catch (err: any) {
-      toast.error(err.message || "Failed to load PDF document.");
+  const handleFiles = (fileList: FileList) => {
+    if (isMerging || fileList.length === 0) return;
+    const pending = Array.from(fileList);
+    if (pending.some((file) => (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") || file.size === 0)) {
+      setError("Choose nonempty PDF files only.");
+    } else if (pending.some((file) => file.size > 25 * MiB)) {
+      setError("Each PDF must be 25 MB or smaller.");
+    } else if (files.length + pending.length > 20 ||
+      [...files.map((item) => item.file), ...pending].reduce((sum, file) => sum + file.size, 0) > 75 * MiB) {
+      setError("Choose up to 20 PDFs, with a combined size of at most 75 MB.");
+    } else {
+      setError("");
+      setFiles([...files, ...pending.map((file) => ({ id: crypto.randomUUID(), name: file.name, size: file.size, file }))]);
     }
   };
 
@@ -129,6 +85,7 @@ export default function MergePdfClient() {
 
   const clearAll = () => {
     setFiles([]);
+    setError("");
     toast.info("Cleared workspace.");
   };
 
@@ -138,51 +95,63 @@ export default function MergePdfClient() {
       return;
     }
 
+    if (isMerging) return;
+    setError("");
     setIsMerging(true);
     toast.info("Merging PDF files locally in browser...");
 
     try {
-      const PDFLib = await loadPdfLib();
-      const mergedPdf = await PDFLib.PDFDocument.create();
+      const { PDFDocument } = await import("pdf-lib");
+      const mergedPdf = await PDFDocument.create();
 
+      let totalPages = 0;
       for (let i = 0; i < files.length; i++) {
         const fileObj = files[i];
-        const srcPdf = await PDFLib.PDFDocument.load(fileObj.arrayBuffer, {
-          ignoreEncryption: true,
-        });
+        let srcPdf: Awaited<ReturnType<typeof PDFDocument.load>>;
+        try {
+          srcPdf = await PDFDocument.load(await fileObj.file.arrayBuffer());
+        } catch {
+          setError("Could not open “" + fileObj.name + "”. Remove it or use a valid, unlocked PDF.");
+          return;
+        }
+        totalPages += srcPdf.getPageCount();
+        if (!srcPdf.getPageCount() || totalPages > 300) {
+          setError("Choose nonempty PDFs with no more than 300 pages combined.");
+          return;
+        }
         const pageIndices = srcPdf.getPageIndices();
         const copiedPages = await mergedPdf.copyPages(srcPdf, pageIndices);
-        copiedPages.forEach((page: any) => mergedPdf.addPage(page));
+        copiedPages.forEach((page) => mergedPdf.addPage(page));
       }
 
       const mergedPdfBytes = await mergedPdf.save();
-      const blob = new Blob([mergedPdfBytes], { type: "application/pdf" });
+      const blob = new Blob([Uint8Array.from(mergedPdfBytes)], { type: "application/pdf" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
       link.download = "morefusion-merged.pdf";
       link.click();
-      URL.revokeObjectURL(link.href);
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 
       toast.success("PDFs merged successfully! Check your downloads.");
     } catch (error) {
       console.error("PDF merge failed:", error);
-      toast.error("Failed to merge PDF files. Ensure files are not password-encrypted.");
+      setError("Could not merge these PDFs. Try fewer or smaller files.");
     } finally {
       setIsMerging(false);
     }
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div className="mf-pdf-editor">
       {/* Upload and list column */}
-      <div className="lg:col-span-8 space-y-8">
+      <div className="mf-pdf-stage">
         {/* Drag and Drop Zone */}
         <div
           onDragEnter={handleDrag}
           onDragOver={handleDrag}
           onDragLeave={handleDrag}
           onDrop={handleDrop}
-          className={`relative border-2 border-dashed p-12 rounded-[2.5rem] text-center transition-all duration-500 ${
+          className={`mf-pdf-drop ${
             dragActive
               ? "border-primary bg-primary/5 scale-[0.99] shadow-2xl"
               : "border-slate-800 bg-white/5 hover:border-primary/45"
@@ -195,51 +164,57 @@ export default function MergePdfClient() {
             accept=".pdf,application/pdf"
             onChange={(e) => {
               if (e.target.files) handleFiles(e.target.files);
+              e.currentTarget.value = "";
             }}
-            className="hidden"
+            className="sr-only"
+            aria-describedby="merge-pdf-limit"
+            disabled={isMerging}
           />
 
-          <div className="max-w-md mx-auto space-y-6">
-            <div className="w-20 h-20 bg-primary/10 text-primary flex items-center justify-center rounded-3xl mx-auto shadow-inner">
-              <Icons.download className="w-10 h-10 animate-bounce" />
+          <div className="mf-pdf-drop-copy">
+            <div className="mf-pdf-drop-icon">
+              <Icons.download className="w-6 h-6" />
             </div>
             <div>
               <label
                 htmlFor="pdf-upload-files"
                 className="text-2xl font-black text-white cursor-pointer hover:text-primary transition-colors tracking-tight block mb-2"
               >
-                Upload PDF Documents
+                Choose PDF files
               </label>
               <p className="text-slate-400 font-medium text-lg">
                 or drag and drop multiple files here
               </p>
             </div>
-            <p className="text-slate-500 text-xs uppercase tracking-widest font-black">
-              Supports standard PDFs (Local Assembly Only)
+            <p id="merge-pdf-limit" className="text-slate-400 text-sm">
+              Up to 20 PDFs, 25 MB per file, 75 MB total and 300 pages. Files stay in this browser.
             </p>
           </div>
         </div>
 
+        {error && <p role="alert" className="break-words rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-rose-200">{error}</p>}
+
         {/* Listing uploaded PDFs */}
         {files.length > 0 && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
+          <div className="mf-pdf-stack">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-2xl font-black text-white tracking-tight">
                 Documents to Merge ({files.length})
               </h3>
               <button
                 onClick={clearAll}
+                disabled={isMerging}
                 className="btn-premium px-5 py-2.5 rounded-xl border-rose-900/30 text-rose-500 hover:bg-rose-500/10 text-sm font-bold bg-transparent cursor-pointer"
               >
                 <Icons.trash className="w-4 h-4 mr-2" /> Clear All
               </button>
             </div>
 
-            <div className="space-y-4">
+            <div className="mf-pdf-stack">
               {files.map((fileObj, idx) => (
                 <GlassCard
                   key={fileObj.id}
-                  className="flex items-center justify-between p-6 border-white/10 relative overflow-hidden group hover:border-primary/20 hover:shadow-lg transition-all duration-300"
+                  className="flex flex-wrap items-center justify-between gap-2 p-6 border-white/10 relative overflow-hidden group hover:border-primary/20 hover:shadow-lg transition-all duration-300"
                 >
                   <div className="flex items-center gap-6 min-w-0 pr-12">
                     <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 shrink-0">
@@ -262,7 +237,7 @@ export default function MergePdfClient() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => moveUp(idx)}
-                      disabled={idx === 0}
+                      disabled={isMerging || idx === 0}
                       aria-label="Move Up"
                       className="w-8 h-8 rounded-lg bg-white/5 text-slate-400 hover:bg-primary hover:text-white disabled:opacity-20 disabled:pointer-events-none transition-all flex items-center justify-center border border-white/5 cursor-pointer"
                     >
@@ -270,7 +245,7 @@ export default function MergePdfClient() {
                     </button>
                     <button
                       onClick={() => moveDown(idx)}
-                      disabled={idx === files.length - 1}
+                      disabled={isMerging || idx === files.length - 1}
                       aria-label="Move Down"
                       className="w-8 h-8 rounded-lg bg-white/5 text-slate-400 hover:bg-primary hover:text-white disabled:opacity-20 disabled:pointer-events-none transition-all flex items-center justify-center border border-white/5 cursor-pointer"
                     >
@@ -278,6 +253,7 @@ export default function MergePdfClient() {
                     </button>
                     <button
                       onClick={() => removeFile(fileObj.id)}
+                      disabled={isMerging}
                       aria-label="Delete File"
                       className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-600 hover:text-white transition-all flex items-center justify-center border border-rose-500/20 cursor-pointer"
                     >
@@ -292,21 +268,21 @@ export default function MergePdfClient() {
       </div>
 
       {/* Merging console */}
-      <div className="lg:col-span-4 sticky top-32">
-        <GlassCard className="p-8 md:p-10 space-y-10 border-white/10">
+      <div className="mf-pdf-settings">
+        <GlassCard className="p-5 space-y-4 border-white/10">
           <div className="space-y-2">
             <h3 className="text-2xl font-black text-white tracking-tight">
-              Action Panel
+              Download
             </h3>
             <p className="text-sm font-bold text-slate-400">
-              Process document assembly.
+              Join your PDFs in the order shown.
             </p>
           </div>
 
-          <div className="space-y-4 text-xs font-semibold text-slate-400 leading-relaxed">
+          <div className="mf-pdf-stack text-xs font-semibold text-slate-400 leading-relaxed">
             <p className="flex gap-2">
               <Icons.check className="w-4 h-4 text-primary shrink-0" />
-              <span>Drag files to order pages correctly</span>
+              <span>Use the arrows to change the file order</span>
             </p>
             <p className="flex gap-2">
               <Icons.check className="w-4 h-4 text-primary shrink-0" />
@@ -314,7 +290,7 @@ export default function MergePdfClient() {
             </p>
             <p className="flex gap-2">
               <Icons.check className="w-4 h-4 text-primary shrink-0" />
-              <span>Runs 100% locally on your machine</span>
+              <span>No files are sent to a server</span>
             </p>
           </div>
 
@@ -322,7 +298,7 @@ export default function MergePdfClient() {
             {isMerging ? (
               <button
                 disabled
-                className="w-full h-16 bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 font-black text-sm uppercase tracking-widest rounded-2xl"
+                className="w-full min-h-12 bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 font-black text-sm uppercase tracking-widest rounded-2xl"
               >
                 <Icons.loader className="w-5 h-5 animate-spin mr-2 text-primary" />
                 Merging PDFs...
@@ -331,7 +307,7 @@ export default function MergePdfClient() {
               <LiquidButton
                 onClick={executeMerge}
                 disabled={files.length < 2}
-                className="w-full h-16 text-lg rounded-2xl shadow-xl shadow-primary/25 disabled:opacity-40 disabled:pointer-events-none"
+                className="mf-pdf-submit w-full min-h-12 text-base rounded-xl disabled:opacity-40 disabled:pointer-events-none"
               >
                 Merge Documents
                 <Icons.zap className="w-5 h-5 ml-2" />

@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useRef } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Icons } from "@/lib/icons";
 import { toast } from "sonner";
 
@@ -29,80 +31,15 @@ interface UserProfile {
 2. Sanitized HTML output
 3. Quick copy tools`;
 
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-function parseMarkdownToHtml(md: string): string {
-  // First escape raw HTML to prevent XSS
-  let text = escapeHtml(md);
-
-  // Fenced code blocks ```lang ... ```
-  text = text.replace(/```([\s\S]*?)```/gm, (_, code) => {
-    return `<pre class="bg-slate-900 text-slate-100 p-4 rounded-2xl overflow-x-auto text-xs font-mono my-4 border border-slate-800"><code>${code.trim()}</code></pre>`;
-  });
-
-  // Inline code `code`
-  text = text.replace(/`([^`]+)`/g, '<code class="bg-slate-100 text-primary px-1.5 py-0.5 rounded-md font-mono text-xs font-bold">$1</code>');
-
-  // Headings
-  text = text.replace(/^### (.*$)/gm, '<h3 class="text-lg font-black text-slate-900 mt-6 mb-2 tracking-tight">$1</h3>');
-  text = text.replace(/^## (.*$)/gm, '<h2 class="text-xl font-black text-slate-900 mt-8 mb-3 tracking-tight border-b pb-1 border-slate-100">$1</h2>');
-  text = text.replace(/^# (.*$)/gm, '<h1 class="text-2xl sm:text-3xl font-black text-slate-950 mt-4 mb-4 tracking-tight">$1</h1>');
-
-  // Blockquotes
-  text = text.replace(/^> (.*$)/gm, '<blockquote class="border-l-4 border-primary pl-4 py-2 italic text-slate-600 bg-slate-50/70 rounded-r-2xl my-3 font-medium text-sm">$1</blockquote>');
-
-  // Bold & Italic
-  text = text.replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>');
-  text = text.replace(/\*\*(.*?)\*\*/g, '<strong class="font-black text-slate-900">$1</strong>');
-  text = text.replace(/\*(.*?)\*/g, '<em class="italic text-slate-700">$1</em>');
-
-  // Links [text](url) - only allow safe http/https
-  text = text.replace(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-primary underline font-bold hover:text-primary-dark">$1</a>');
-
-  // Lists (- item, * item)
-  text = text.replace(/^[*-] (.*$)/gm, '<li class="ml-5 list-disc text-slate-700 my-1 text-sm">$1</li>');
-
-  // Numbered lists (1. item)
-  text = text.replace(/^\d+\.\s(.*$)/gm, '<li class="ml-5 list-decimal text-slate-700 my-1 text-sm">$1</li>');
-
-  // Horizontal Rules (--- or ***)
-  text = text.replace(/^(?:---|===|\*\*\*)$/gm, '<hr class="my-6 border-slate-200" />');
-
-  // Paragraphs
-  const blocks = text.split(/\n{2,}/);
-  const formattedBlocks = blocks.map((b) => {
-    const trimmed = b.trim();
-    if (!trimmed) return "";
-    if (
-      trimmed.startsWith("<h") ||
-      trimmed.startsWith("<pre") ||
-      trimmed.startsWith("<blockquote") ||
-      trimmed.startsWith("<li") ||
-      trimmed.startsWith("<hr")
-    ) {
-      return trimmed;
-    }
-    return `<p class="text-slate-700 leading-relaxed text-sm my-3 font-medium">${trimmed.replace(/\n/g, "<br/>")}</p>`;
-  });
-
-  return formattedBlocks.join("\n");
-}
-
 export default function MarkdownPreviewer() {
   const [input, setInput] = useState(SAMPLE_MD);
 
-  const previewHtml = useMemo(() => parseMarkdownToHtml(input), [input]);
+  const previewRef = useRef<HTMLDivElement>(null);
 
   const copyHtml = () => {
-    navigator.clipboard.writeText(previewHtml);
-    toast.success("Parsed HTML copied to clipboard!");
+    const html = previewRef.current?.innerHTML;
+    if (!html) return;
+    void navigator.clipboard.writeText(html).then(() => toast.success("Parsed HTML copied to clipboard!"), () => toast.error("Clipboard unavailable."));
   };
 
   const copyRawMarkdown = () => {
@@ -172,8 +109,7 @@ export default function MarkdownPreviewer() {
           </div>
           <div
             className="w-full flex-1 min-h-[420px] p-6 sm:p-8 rounded-3xl bg-white border-2 border-slate-100 overflow-y-auto shadow-xs"
-            dangerouslySetInnerHTML={{ __html: previewHtml }}
-          />
+            ref={previewRef}><ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml components={{img: ({alt}) => <span>[Image: {alt ?? "external image"}]</span>}}>{input}</ReactMarkdown></div>
         </div>
       </div>
 
